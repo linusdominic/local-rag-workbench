@@ -24,6 +24,17 @@ def test_refusal_is_recognised_whatever_the_punctuation_or_case() -> None:
     assert is_refusal("  Not in the documents. [1]")
     assert not is_refusal("Not in the documents, but the limit is 100 [1].")
     assert not is_refusal("The limit is 100 [1].")
+    assert not is_refusal("")
+    assert not is_refusal("[1] [2]")
+
+
+def test_the_refusal_sentence_repeated_per_excerpt_is_still_a_refusal() -> None:
+    assert is_refusal("[1] Not in the documents. [2] Not in the documents. [3] Not in the documents.")
+    assert is_refusal("Not in the documents.\nNot in the documents.")
+    assert not is_refusal("Not in the documents. Not in the")  # cut off mid-sentence: not the sentence repeated
+    assert not is_refusal("[1] Not in the documents. [2] The preview has no long-term memory.")
+    checks = check_answer("[1] Not in the documents. [2] Not in the documents.", 8)
+    assert checks.refusal and checks.refusal_with_citation and checks.flagged
 
 
 def test_a_good_answer_passes() -> None:

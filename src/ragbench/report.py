@@ -557,10 +557,11 @@ def write_eval_report(result: dict[str, Any], path: Path) -> None:
         for name, entry in block.items():
             if not name.startswith("hnsw_ef_search_"):
                 continue
+            path_label = "HNSW" if entry["planner_uses_the_index"] else "the planner chooses a sequential scan"
             hnsw_rows.append(
                 [
                     strategy,
-                    f"HNSW, ef_search = {name.removeprefix('hnsw_ef_search_')}",
+                    f"{path_label}, ef_search = {name.removeprefix('hnsw_ef_search_')}",
                     pct(entry["recall_at_10"]),
                     pct(entry["recall_at_10_answerable"]) if entry["recall_at_10_answerable"] is not None else "",
                     pct(entry["recall_at_10_unanswerable"]) if entry["recall_at_10_unanswerable"] is not None else "",
@@ -590,29 +591,67 @@ def write_eval_report(result: dict[str, Any], path: Path) -> None:
         "",
     ]
     if hnsw.get("end_to_end"):
+        end_to_end = hnsw["end_to_end"]
         parts += [
             "What the approximation costs downstream: the answerable test questions again, with an exact scan in "
-            "place of the index.",
+            "place of the index for the dense list.",
             "",
             table(
                 [
                     "configuration",
-                    "hit@5 with the index",
-                    "hit@5 with an exact scan",
-                    "MRR@10 with the index",
-                    "MRR@10 with an exact scan",
+                    "hit@1, index",
+                    "hit@1, exact",
+                    "hit@5, index",
+                    "hit@5, exact",
+                    "MRR@10, index",
+                    "MRR@10, exact",
                     "questions whose evidence rank differs",
                 ],
                 [
                     [
                         config_label(row["config"]),
+                        pct(row["hit_at_1_index"]),
+                        pct(row["hit_at_1_exact"]),
                         pct(row["hit_at_5_index"]),
                         pct(row["hit_at_5_exact"]),
                         num(row["mrr_at_10_index"]),
                         num(row["mrr_at_10_exact"]),
                         f"{row['questions_whose_rank_differs']} of {row['questions']}",
                     ]
-                    for row in hnsw["end_to_end"]
+                    for row in end_to_end["rows"]
+                ],
+            ),
+            "",
+            "The chunking comparison again, with exact scans on both sides:",
+            "",
+            table(
+                [
+                    "comparison",
+                    "a",
+                    "b",
+                    "hit@5 a",
+                    "hit@5 b",
+                    "only a hit",
+                    "only b hit",
+                    "p",
+                    "hit@5",
+                    "MRR@10 b minus a (95% interval)",
+                ],
+                [
+                    [
+                        c["name"],
+                        config_label(c["a"]),
+                        config_label(c["b"]),
+                        pct(c["hit_at_5_a"]),
+                        pct(c["hit_at_5_b"]),
+                        c["only_a_hit"],
+                        c["only_b_hit"],
+                        f"{c['mcnemar_p']:.3f}",
+                        _verdict(c),
+                        f"{c['mrr_at_10_difference']:+.3f} ({interval(c['mrr_at_10_difference_ci95'], percent=False)})"
+                        + ("*" if c["mrr_significant"] else ""),
+                    ]
+                    for c in end_to_end["comparisons"]
                 ],
             ),
             "",

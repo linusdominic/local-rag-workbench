@@ -66,9 +66,17 @@ def cited_numbers(answer: str) -> list[int]:
 
 
 def is_refusal(answer: str) -> bool:
-    """True when the answer, without citation markers and punctuation, is the refusal sentence."""
-    stripped = _NOT_WORD.sub(" ", _CITATION_GROUP.sub(" ", answer)).strip().lower()
-    return stripped == _REFUSAL_KEY
+    """True when the answer, without citation markers and punctuation, is the refusal sentence.
+
+    The sentence may be repeated. With several excerpts the model sometimes writes it
+    once per excerpt ("[1] Not in the documents. [2] Not in the documents."), which says
+    the same thing as writing it once.
+    """
+    words = _NOT_WORD.sub(" ", _CITATION_GROUP.sub(" ", answer)).lower().split()
+    key = _REFUSAL_KEY.split()
+    if not words or len(words) % len(key) != 0:
+        return False
+    return all(words[start : start + len(key)] == key for start in range(0, len(words), len(key)))
 
 
 @dataclass(frozen=True)

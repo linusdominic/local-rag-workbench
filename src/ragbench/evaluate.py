@@ -60,7 +60,7 @@ from ragbench.scoring import Span, covers
 from ragbench.tuned import config_key, load_tuned
 
 Connection = psycopg.Connection[tuple[object, ...]]
-HNSW_EF_SEARCH_VALUES = (40, 100, 400)
+HNSW_EF_SEARCH_VALUES = (40, 100, 200, 400)
 
 
 def share(count: int, total: int) -> float:
@@ -451,6 +451,18 @@ def dense_ids(
     return ids, (time.perf_counter() - started) * 1000.0
 
 
+def plan_uses_hnsw(connection: Connection, embedding: list[float], strategy: str, settings: tuple[str, ...]) -> bool:
+    """Whether the planner answers the dense statement through the HNSW index under these settings."""
+    parameters = {"strategy": strategy, "document": None, "candidates": 10, "embedding": vector_literal(embedding)}
+    with connection.cursor() as cursor:
+        for statement in settings:
+            cursor.execute(statement.encode())
+        cursor.execute(("EXPLAIN " + DENSE_SQL).encode(), parameters)
+        plan = "\n".join(str(row[0]) for row in cursor.fetchall())
+    connection.rollback()
+    return "hnsw" in plan
+
+
 def evaluate_hnsw(deps: Deps, questions: list[Question]) -> dict[str, Any]:
     """Recall@10 of the index against brute force, and the latency of both, over every evaluation question."""
     vectors = deps.embedder.embed([question.question for question in questions])
@@ -470,11 +482,13 @@ def evaluate_hnsw(deps: Deps, questions: list[Question]) -> dict[str, Any]:
         entry: dict[str, Any] = {"exact": summarize([ms for _, ms in exact])}
         for ef_search in HNSW_EF_SEARCH_VALUES:
             settings = (f"SET LOCAL hnsw.ef_search = {ef_search}", "SET LOCAL hnsw.iterative_scan = strict_order")
+            uses_index = plan_uses_hnsw(deps.connection, vectors[0], strategy, settings)
             indexed = [dense_ids(deps.connection, vector, strategy, settings) for vector in vectors]
             recalls = [len(set(a) & set(b)) / 10.0 for (a, _), (b, _) in zip(indexed, exact, strict=True)]
             on_topic = [r for r, flag in zip(recalls, answerable, strict=True) if flag]
             off_topic = [r for r, flag in zip(recalls, answerable, strict=True) if not flag]
             entry[f"hnsw_ef_search_{ef_search}"] = {
+                "planner_uses_the_index": uses_index,
                 "recall_at_10": round(sum(recalls) / len(recalls), 4),
                 "recall_at_10_answerable": round(sum(on_topic) / len(on_topic), 4) if on_topic else None,
                 "recall_at_10_unanswerable": round(sum(off_topic) / len(off_topic), 4) if off_topic else None,
@@ -485,17 +499,21 @@ def evaluate_hnsw(deps: Deps, questions: list[Question]) -> dict[str, Any]:
     return report
 
 
-def hnsw_end_to_end(
-    deps: Deps, test: list[Question], evalset: EvalSet, retrieval: dict[str, Any]
-) -> list[dict[str, Any]]:
+def hnsw_end_to_end(deps: Deps, test: list[Question], evalset: EvalSet, retrieval: dict[str, Any]) -> dict[str, Any]:
     """Does the approximate index change the retrieval metrics? The same test questions through an exact scan."""
     answerable = [question for question in test if question.answerable]
     rows = []
-    for combination in (("section", "dense", False), FULL):
+    exact_scores: dict[str, Scores] = {}
+    for combination in (
+        ("page_window", "dense", False),
+        ("page_window", "hybrid", True),
+        ("section", "dense", False),
+        FULL,
+    ):
         key = config_key(*combination)
-        exact = score(
-            answerable, run_retrieval(deps, answerable, config_for(deps, *combination, exact=True)), evalset.gold
-        )
+        traces = run_retrieval(deps, answerable, config_for(deps, *combination, exact=True))
+        exact = score(answerable, traces, evalset.gold)
+        exact_scores[key] = exact
         indexed_ranks = retrieval["ranks"][key]
         summary = exact.summary()
         indexed = retrieval["configs"][key]["overall"]
@@ -503,8 +521,11 @@ def hnsw_end_to_end(
             {
                 "config": key,
                 "questions": len(answerable),
+                "hit_at_1_index": indexed["hit_at_1"],
+                "hit_at_1_exact": summary["hit_at_1"],
                 "hit_at_5_index": indexed["hit_at_5"],
                 "hit_at_5_exact": summary["hit_at_5"],
+                "hit_at_5_exact_ci95": summary["hit_at_5_ci95"],
                 "mrr_at_10_index": indexed["mrr_at_10"],
                 "mrr_at_10_exact": summary["mrr_at_10"],
                 "questions_whose_rank_differs": sum(
@@ -512,7 +533,20 @@ def hnsw_end_to_end(
                 ),
             }
         )
-    return rows
+    comparisons = []
+    for name, a, b in (
+        ("chunking, dense only, exact scan", ("page_window", "dense", False), ("section", "dense", False)),
+        ("chunking, hybrid + rerank, exact scan", ("page_window", "hybrid", True), FULL),
+    ):
+        comparisons.append(
+            {
+                "name": name,
+                "a": config_key(*a),
+                "b": config_key(*b),
+                **compare(exact_scores[config_key(*a)], exact_scores[config_key(*b)]),
+            }
+        )
+    return {"rows": rows, "comparisons": comparisons}
 
 
 # --- the run ---------------------------------------------------------------------------

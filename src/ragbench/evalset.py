@@ -11,6 +11,7 @@ from typing import Any
 
 import yaml
 
+from ragbench.answer import is_refusal
 from ragbench.config import ROOT
 
 QUESTIONS_PATH = ROOT / "eval" / "questions.yaml"
@@ -150,7 +151,13 @@ def assign_splits(strata: dict[str, str]) -> dict[str, str]:
 
 
 def contains_expected_fact(answer: str, must_include: tuple[str, ...]) -> bool:
-    """Every must_include pattern is found in the answer, ignoring case."""
+    """Every must_include pattern is found in the answer, ignoring case. A refusal never contains the fact.
+
+    Without the second rule the refusal sentence "Not in the documents." would satisfy
+    the pattern of every question whose expected answer is "no" or "not".
+    """
+    if is_refusal(answer):
+        return False
     return all(re.search(pattern, answer, flags=re.IGNORECASE) for pattern in must_include)
 
 

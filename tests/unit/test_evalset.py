@@ -182,6 +182,15 @@ def test_contains_expected_fact_needs_every_pattern() -> None:
     assert contains_expected_fact("use the ADOT sdk", (r"adot|Open ?Telemetry",))
 
 
+def test_a_refusal_never_contains_the_expected_fact() -> None:
+    yes_or_no = (r"\b(no|not)\b|doesn.t",)
+    assert contains_expected_fact("No, it is not available on that endpoint [1].", yes_or_no)
+    assert not contains_expected_fact("Not in the documents.", yes_or_no)
+    assert not contains_expected_fact("[1] Not in the documents. [2] Not in the documents.", yes_or_no)
+    # An answer that goes on after the refusal sentence is judged by what it says.
+    assert contains_expected_fact("Not in the documents. [6] The preview does not provide it.", yes_or_no)
+
+
 def test_unanswerable_notes_record_the_check(questions: list[Question]) -> None:
     for question in (q for q in questions if not q.answerable):
         assert question.note is not None and "Absence check: /" in question.note, question.id
