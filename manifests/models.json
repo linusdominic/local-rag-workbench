@@ -1,0 +1,35 @@
+{
+  "note": "Weights are downloaded by `make models` from the pinned revision and verified. They are not redistributed.",
+  "files": [
+    {
+      "name": "bge-m3-Q8_0.gguf",
+      "role": "embedding",
+      "repository": "gpustack/bge-m3-GGUF",
+      "revision": "2d48f1737679ad900d5c26c5aad5410e9c70fdca",
+      "url": "https://huggingface.co/gpustack/bge-m3-GGUF/resolve/2d48f1737679ad900d5c26c5aad5410e9c70fdca/bge-m3-Q8_0.gguf",
+      "sha256": "950f4a8e5e19477a6d3c26d2f162233c20002c601f75e4b002e3239997821167",
+      "bytes": 634553760,
+      "license": "MIT"
+    },
+    {
+      "name": "bge-reranker-v2-m3-Q8_0.gguf",
+      "role": "reranker",
+      "repository": "gpustack/bge-reranker-v2-m3-GGUF",
+      "revision": "3093af03b1a635e67b084b1d8c03c5f5e020fd05",
+      "url": "https://huggingface.co/gpustack/bge-reranker-v2-m3-GGUF/resolve/3093af03b1a635e67b084b1d8c03c5f5e020fd05/bge-reranker-v2-m3-Q8_0.gguf",
+      "sha256": "a43c7c9b11a4c1517e5bf95151960e1621d1b72f7a493364b01e386cf1aaa1d3",
+      "bytes": 635676416,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "qwen2.5-3b-instruct-q4_k_m.gguf",
+      "role": "answer",
+      "repository": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+      "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/7dabda4d13d513e3e842b20f0d435c732f172cbe/qwen2.5-3b-instruct-q4_k_m.gguf",
+      "sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "bytes": 2104932768,
+      "license": "Qwen Research License"
+    }
+  ]
+}

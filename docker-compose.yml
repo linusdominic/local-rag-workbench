@@ -1,0 +1,34 @@
+# PostgreSQL 17 with pgvector. The only container in this repository.
+# The three models run as native llama-server processes (see `make models-up`), not here.
+name: local-rag-workbench
+
+services:
+  db:
+    # Tag and digest of the image the numbers in results/ were measured with.
+    image: pgvector/pgvector:pg17@sha256:b513c48566e4777cd3370451400000c78eda6a08131d68f4c31d4a76f27bd8fd
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag # a throwaway database on loopback, not a secret
+      POSTGRES_DB: rag
+    command:
+      - postgres
+      - -c
+      - shared_buffers=512MB
+      - -c
+      - maintenance_work_mem=512MB
+      - -c
+      - max_parallel_maintenance_workers=2
+    ports:
+      - "127.0.0.1:${RAG_PG_PORT:-45710}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    shm_size: 1gb
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:

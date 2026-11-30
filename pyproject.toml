@@ -1,0 +1,73 @@
+[project]
+name = "local-rag-workbench"
+version = "0.1.0"
+description = "Question answering over two AWS guides on one machine, with a measurement of what each retrieval stage contributes"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Linus Dominic Nathaniel" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.38,<1",
+    "httpx>=0.28,<1",
+    "psycopg[binary]>=3.2,<4",
+    "pypdfium2>=4.30,<6",
+    "pypdf>=5.1,<7",
+    "pyyaml>=6.0,<7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+    "ruff>=0.14",
+    "mypy>=1.18",
+    "types-PyYAML>=6.0",
+    "fpdf2>=2.8,<3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragbench"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+addopts = "-q --strict-markers"
+markers = ["db: needs the PostgreSQL container (make up)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = [".run", "corpus", "models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF", "PT"]
+ignore = [
+    "S101", # assert is how pytest works
+    "S311", # random is used for seeded, reproducible resampling, never for secrets
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/ragbench/retrieval.py" = [
+    "S608", # the statements are joined from fixed fragments in this file; every value is a bound parameter
+]
+"tests/**" = [
+    "PT018", # one assertion per behaviour reads better here than one per comparison
+    "S608",  # SQL built from fixed test tables
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src/ragbench"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["pypdfium2.*"]
+ignore_missing_imports = true

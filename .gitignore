@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Model weights and the AWS PDFs are downloaded by `make models` and `make corpus`
+# and verified against manifests/. They are never committed.
+models/
+corpus/
+
+# Run artefacts: pid files, server logs, the parse cache
+.run/
+
+# Local environment
+.env
+.DS_Store

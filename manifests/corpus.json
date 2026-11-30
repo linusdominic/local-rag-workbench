@@ -1,0 +1,27 @@
+{
+  "note": "The snapshot every number in results/ and the README was measured on. AWS rebuilds these PDFs daily, so `make corpus` on another day downloads a different file and warns about it.",
+  "files": [
+    {
+      "id": "bedrock-ug",
+      "title": "Amazon Bedrock User Guide",
+      "name": "bedrock-ug.pdf",
+      "url": "https://docs.aws.amazon.com/pdfs/bedrock/latest/userguide/bedrock-ug.pdf",
+      "sha256": "a3934701a5007c8b254acaa515d50bd49ffdc0ab2e0ecc2b0e0fc06766540599",
+      "bytes": 74843330,
+      "pages": 6649,
+      "downloaded": "2026-11-30",
+      "last_modified": "Mon, 30 Nov 2026 06:22:45 GMT"
+    },
+    {
+      "id": "bedrock-agentcore-dg",
+      "title": "Amazon Bedrock AgentCore Developer Guide",
+      "name": "bedrock-agentcore-dg.pdf",
+      "url": "https://docs.aws.amazon.com/pdfs/bedrock-agentcore/latest/devguide/bedrock-agentcore-dg.pdf",
+      "sha256": "579764fa05f37c76be503b764086fa809fc40bcad2c41f18891df43f5bb9b0c1",
+      "bytes": 32478551,
+      "pages": 4171,
+      "downloaded": "2026-11-30",
+      "last_modified": "Mon, 30 Nov 2026 06:24:11 GMT"
+    }
+  ]
+}
