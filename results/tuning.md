@@ -2,7 +2,7 @@
 
 Written by `make tune`. Every number here is from the dev split (68 questions: 56 answerable, 12 unanswerable). The test split is not touched by this command.
 
-Chosen: section chunks of 256 tokens, 50 candidates (N), 8 excerpts in the prompt (K), fusion constant 10.
+Chosen: section chunks of 256 tokens, 50 candidates (N), 5 excerpts in the prompt (K), fusion constant 10.
 
 ## Section chunk size
 
@@ -22,10 +22,10 @@ Rule: MRR@10, then hit@5, of hybrid without rerank; ties to the value closest to
 
 | k | hit@1 | hit@5 | MRR@10 |  |
 | --- | --- | --- | --- | --- |
-| 10 | 26.8% | 53.6% | 0.383 | chosen |
-| 30 | 17.9% | 53.6% | 0.317 |  |
-| 60 | 16.1% | 53.6% | 0.306 |  |
-| 100 | 16.1% | 53.6% | 0.306 |  |
+| 10 | 26.8% | 53.6% | 0.381 | chosen |
+| 30 | 17.9% | 53.6% | 0.315 |  |
+| 60 | 16.1% | 53.6% | 0.304 |  |
+| 100 | 14.3% | 53.6% | 0.295 |  |
 
 ## Candidates passed to the reranker (N)
 
@@ -33,10 +33,10 @@ Rule: hit@5, then MRR@10, of hybrid+rerank; ties to the smaller N.
 
 | N | hit@1 | hit@5 | MRR@10 |  |
 | --- | --- | --- | --- | --- |
-| 10 | 51.8% | 62.5% | 0.567 |  |
+| 10 | 51.8% | 60.7% | 0.558 |  |
 | 20 | 55.4% | 69.6% | 0.617 |  |
-| 30 | 53.6% | 71.4% | 0.607 |  |
-| 50 | 51.8% | 73.2% | 0.602 | chosen |
+| 30 | 53.6% | 71.4% | 0.605 |  |
+| 50 | 51.8% | 73.2% | 0.604 | chosen |
 
 ## Excerpts in the prompt (K)
 
@@ -44,9 +44,9 @@ Rule: share of answers that contain the expected fact; ties to the smaller K. Th
 
 | K | contains the expected fact | refused by the model | flagged by the checks | mean prompt tokens | mean seconds per answer |  |
 | --- | --- | --- | --- | --- | --- | --- |
-| 3 | 69.6% | 14.3% | 12.5% | 1,201 | 1.72 |  |
-| 5 | 73.2% | 5.4% | 7.1% | 1,947 | 2.09 |  |
-| 8 | 75.0% | 8.9% | 10.7% | 2,858 | 2.93 | chosen |
+| 3 | 67.9% | 16.1% | 14.3% | 1,201 | 1.57 |  |
+| 5 | 73.2% | 8.9% | 10.7% | 1,945 | 2.24 | chosen |
+| 8 | 73.2% | 10.7% | 12.5% | 2,845 | 3.07 |  |
 
 ## Abstention cut-offs
 
@@ -60,11 +60,11 @@ Rule: refuse the most unanswerable questions while wrongly refusing at most 5% o
 | page_window, keyword, rerank | rerank | -6.2203 | 1 of 12 | 1 of 56 | 2.6263 | 12 of 12 | 36 of 56 |
 | page_window, hybrid | dense | 0.5038 | 3 of 12 | 1 of 56 | 0.6464 | 10 of 12 | 24 of 56 |
 | page_window, hybrid, rerank | rerank | -7.7967 | 0 of 12 | 0 of 56 | 2.6263 | 12 of 12 | 24 of 56 |
-| section, dense | dense | 0.4776 | 3 of 12 | 0 of 56 | 0.5621 | 5 of 12 | 5 of 56 |
-| section, dense, rerank | rerank | -5.8588 | 1 of 12 | 1 of 56 | 3.4128 | 12 of 12 | 25 of 56 |
+| section, dense | dense | 0.4835 | 3 of 12 | 0 of 56 | 0.5621 | 5 of 12 | 5 of 56 |
+| section, dense, rerank | rerank | -5.9381 | 1 of 12 | 1 of 56 | 3.4128 | 12 of 12 | 25 of 56 |
 | section, keyword | keyword | 1.4500 | 3 of 12 | 2 of 56 | 1.4500 | 3 of 12 | 2 of 56 |
 | section, keyword, rerank | rerank | -5.8858 | 1 of 12 | 2 of 56 | 2.9500 | 12 of 12 | 36 of 56 |
-| section, hybrid | dense | 0.4776 | 3 of 12 | 0 of 56 | 0.5621 | 5 of 12 | 5 of 56 |
+| section, hybrid | dense | 0.4835 | 3 of 12 | 0 of 56 | 0.5621 | 5 of 12 | 5 of 56 |
 | section, hybrid, rerank | rerank | -5.7353 | 1 of 12 | 1 of 56 | 3.4128 | 12 of 12 | 25 of 56 |
 
 The balanced rule maximises the share of unanswerable questions refused plus the share of answerable questions kept. It was the first rule tried and is not used: to catch near-miss questions, whose passages score as high as those of answerable questions, it refuses a large share of the answerable ones.

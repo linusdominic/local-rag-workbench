@@ -3,7 +3,7 @@
   "tuned": true,
   "section_target_tokens": 256,
   "candidates": 50,
-  "final_k": 8,
+  "final_k": 5,
   "rrf_k": 10,
   "cutoffs": {
     "page_window/dense/no-rerank": 0.503822,
@@ -12,9 +12,9 @@
     "page_window/hybrid/rerank": -7.796653,
     "page_window/keyword/no-rerank": 0.95,
     "page_window/keyword/rerank": -6.220273,
-    "section/dense/no-rerank": 0.477594,
-    "section/dense/rerank": -5.858824,
-    "section/hybrid/no-rerank": 0.477594,
+    "section/dense/no-rerank": 0.483497,
+    "section/dense/rerank": -5.938063,
+    "section/hybrid/no-rerank": 0.483497,
     "section/hybrid/rerank": -5.735281,
     "section/keyword/no-rerank": 1.45,
     "section/keyword/rerank": -5.885794
