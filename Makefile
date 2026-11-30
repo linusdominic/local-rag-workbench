@@ -36,7 +36,7 @@ corpus: ## Download the two AWS guides and compare them with the measured snapsh
 
 # --- the stack ----------------------------------------------------------------------
 
-.PHONY: up down db-up models-up models-down status clean
+.PHONY: up stop down db-up models-up models-down status clean
 up: db-up models-up ## Start PostgreSQL (Docker) and the three model servers (native llama-server), wait until healthy
 
 db-up: ## Start PostgreSQL with pgvector on 127.0.0.1 (port 45710) and apply the migrations
@@ -52,6 +52,9 @@ models-down: ## Stop the three model servers
 status: ## Show what is running
 	@$(PY) -m ragbench.supervisor status
 	@$(COMPOSE) ps --format 'db: {{.State}} ({{.Status}})' db
+
+stop: models-down ## Stop the model servers and the database container; the ingested data stays for the next `make up`
+	$(COMPOSE) stop db
 
 down: models-down ## Stop the model servers and remove the database container and its volume
 	$(COMPOSE) down -v --remove-orphans

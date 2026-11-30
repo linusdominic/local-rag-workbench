@@ -71,6 +71,7 @@ make corpus     # the two PDFs from docs.aws.amazon.com, compared with the measu
 make up         # PostgreSQL in Docker, three llama-server processes, waits until healthy
 make ingest     # parse, chunk both ways, embed, store. Safe to re-run
 make eval       # the evaluation on the test split; writes results/eval.json and results/eval.md
+make stop       # stop the model servers and the database, keep the ingested data
 make down       # stop the model servers, remove the database container and its volume
 ```
 
