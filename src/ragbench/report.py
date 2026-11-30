@@ -160,7 +160,16 @@ def write_tuning_report(result: dict[str, Any], path: Path) -> None:
         f"Rule: {result['cutoffs']['rule']}. One cut-off per configuration, on that configuration's own signal.",
         "",
         table(
-            ["configuration", "signal", "cut-off", "unanswerable refused", "answerable wrongly refused"],
+            [
+                "configuration",
+                "signal",
+                "cut-off",
+                "unanswerable refused",
+                "answerable wrongly refused",
+                "balanced rule: cut-off",
+                "balanced rule: unanswerable refused",
+                "balanced rule: answerable wrongly refused",
+            ],
             [
                 [
                     config_label(row["config"]),
@@ -168,10 +177,17 @@ def write_tuning_report(result: dict[str, Any], path: Path) -> None:
                     f"{row['cutoff']:.4f}",
                     f"{row['unanswerable_refused']} of {row['unanswerable']}",
                     f"{row['answerable_wrongly_refused']} of {row['answerable']}",
+                    f"{row['balanced_rule']['cutoff']:.4f}",
+                    f"{row['balanced_rule']['unanswerable_refused']} of {row['unanswerable']}",
+                    f"{row['balanced_rule']['answerable_wrongly_refused']} of {row['answerable']}",
                 ]
                 for row in result["cutoffs"]["rows"]
             ],
         ),
+        "",
+        "The balanced rule maximises the share of unanswerable questions refused plus the share of answerable "
+        "questions kept. It was the first rule tried and is not used: to catch near-miss questions, whose passages "
+        "score as high as those of answerable questions, it refuses a large share of the answerable ones.",
         "",
         f"With {questions['dev_unanswerable']} unanswerable dev questions each cut-off is a coarse estimate. "
         "The test split shows how well it carries over.",

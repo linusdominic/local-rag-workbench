@@ -13,8 +13,10 @@ Five choices, each by a rule fixed before the numbers were seen:
    search with reranking; ties go to the smaller N, which reranks faster.
 4. Excerpts in the prompt K, from 3, 5 and 8: the highest share of answers that contain
    the expected fact; ties go to the smaller K.
-5. One abstention cut-off per configuration: the value that maximises the share of
-   unanswerable questions refused plus the share of answerable questions kept.
+5. One abstention cut-off per configuration: among the values that wrongly refuse at
+   most 5% of the answerable dev questions, the one that refuses the most unanswerable
+   questions. (The rule first tried, a balanced one, is reported next to it. See
+   abstain.py for why it was replaced, on the dev split, before the test split was run.)
 
 Writes config/retrieval.json (the chosen values, read by everything else) and
 results/tuning.json and results/tuning.md (the dev numbers behind each choice).
@@ -29,7 +31,7 @@ from typing import Any
 
 import psycopg
 
-from ragbench.abstain import choose_cutoff, signal_name
+from ragbench.abstain import MAX_WRONG_REFUSAL_SHARE, balanced_cutoff, choose_cutoff, refused, signal_name
 from ragbench.config import load_settings
 from ragbench.db import connect, migrate
 from ragbench.evalcore import (
@@ -235,9 +237,8 @@ def tune_cutoffs(deps: Deps, dev: list[Question]) -> tuple[dict[str, float], lis
                 traces = run_retrieval(deps, dev, config)
                 good = [best_signal(traces[q.id].ranked, signal) for q in answerable]
                 bad = [best_signal(traces[q.id].ranked, signal) for q in unanswerable]
-                cutoff, _ = choose_cutoff(good, bad)
-                refused = sum(1 for s in bad if s is None or s < cutoff)
-                kept = sum(1 for s in good if s is not None and s >= cutoff)
+                cutoff = choose_cutoff(good, bad)
+                balanced, _ = balanced_cutoff(good, bad)
                 key = config_key(chunking, search, rerank)
                 cutoffs[key] = round(cutoff, 6)
                 rows.append(
@@ -246,12 +247,21 @@ def tune_cutoffs(deps: Deps, dev: list[Question]) -> tuple[dict[str, float], lis
                         "signal": signal,
                         "cutoff": round(cutoff, 6),
                         "unanswerable": len(bad),
-                        "unanswerable_refused": refused,
+                        "unanswerable_refused": refused(bad, cutoff),
                         "answerable": len(good),
-                        "answerable_wrongly_refused": len(good) - kept,
+                        "answerable_wrongly_refused": refused(good, cutoff),
+                        "balanced_rule": {
+                            "cutoff": round(balanced, 6),
+                            "unanswerable_refused": refused(bad, balanced),
+                            "answerable_wrongly_refused": refused(good, balanced),
+                        },
+                        "dev_scores": {
+                            "answerable": [None if s is None else round(s, 4) for s in good],
+                            "unanswerable": [None if s is None else round(s, 4) for s in bad],
+                        },
                     }
                 )
-                print(f"tune: cut-off {rows[-1]}")
+                print(f"tune: cut-off { {k: v for k, v in rows[-1].items() if k != 'dev_scores'} }")
     return cutoffs, rows
 
 
@@ -308,7 +318,10 @@ def main() -> None:
             "rows": final_k_rows,
         },
         "cutoffs": {
-            "rule": "maximise unanswerable refused + answerable kept; ties to the lower cut-off",
+            "rule": (
+                f"refuse the most unanswerable questions while wrongly refusing at most "
+                f"{MAX_WRONG_REFUSAL_SHARE:.0%} of the answerable ones; ties to the lower cut-off"
+            ),
             "rows": cutoff_rows,
         },
         "seconds": round(time.perf_counter() - started, 1),

@@ -29,10 +29,15 @@ Both layers, counted separately.
   similarity for dense and hybrid search without it, and the best `ts_rank_cd` for
   keyword search alone. Fused scores are not used: a reciprocal rank says where a
   candidate stood in its list and nothing about how good the list was.
-- One cut-off per configuration, chosen on the dev split as the value that maximises
-  the share of unanswerable questions refused plus the share of answerable questions
-  kept. Ties go to the lower value, which refuses less. The cut-offs are in
-  `config/retrieval.json`.
+- One cut-off per configuration, chosen on the dev split: among the values that wrongly
+  refuse at most 5% of the answerable dev questions, the one that refuses the most
+  unanswerable questions. The cut-offs are in `config/retrieval.json`.
+- The first rule tried was a balanced one: maximise the share of unanswerable questions
+  refused plus the share of answerable questions kept. On the dev split it refused 24 of
+  56 answerable questions with reranking on page windows, to catch near-miss questions
+  whose passages score as high as those of answerable ones. It was replaced on the dev
+  split, before the test split was run. `results/tuning.md` shows both rules side by
+  side.
 - The model still gets the instruction to refuse, and code checks every answer: a
   refusal must not carry a citation, an answer must carry one, and every citation must
   point at an excerpt that was supplied.
@@ -53,6 +58,8 @@ of answerable questions the rule refuses wrongly.
 - The dev split has few unanswerable questions, so the chosen value is a coarse
   estimate. The evaluation shows how it carries over to the test split, split into plain
   misses and near misses.
-- A cut-off trades wrong refusals for wrong answers. The rule that picks it weighs the
-  two equally. A deployment that fears wrong answers more would pick a higher value from
-  the same dev numbers.
+- A cut-off trades wrong refusals for wrong answers. The 5% cap says that refusing a
+  question the system could answer is the costlier mistake, because the answer model is
+  a second layer behind the rule. A deployment that fears wrong answers more would raise
+  the cap and read the new cut-off off the same dev scores, which are stored in
+  `results/tuning.json`.
