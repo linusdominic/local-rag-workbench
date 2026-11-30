@@ -60,6 +60,7 @@ from ragbench.scoring import Span, covers
 from ragbench.tuned import config_key, load_tuned
 
 Connection = psycopg.Connection[tuple[object, ...]]
+HNSW_EF_SEARCH_VALUES = (40, 100, 400)
 
 
 def share(count: int, total: int) -> float:
@@ -89,7 +90,9 @@ def evaluate_retrieval(
 
     def pair(
         name: str, question: str, a: tuple[str, str, bool], b: tuple[str, str, bool], kind: str | None = None
-    ) -> dict[str, Any]:
+    ) -> dict[str, Any] | None:
+        if kind is not None and kind not in scores[config_key(*a)].kinds:
+            return None  # no question of this kind was located in this download of the PDFs
         return {
             "name": name,
             "question": question,
@@ -99,7 +102,7 @@ def evaluate_retrieval(
             **compare(scores[config_key(*a)], scores[config_key(*b)], kind),
         }
 
-    comparisons = [
+    candidates = [
         pair("chunking, dense only", "1", ("page_window", "dense", False), ("section", "dense", False)),
         pair("chunking, hybrid", "1", ("page_window", "hybrid", False), ("section", "hybrid", False)),
         pair("chunking, hybrid + rerank", "1", ("page_window", "hybrid", True), ("section", "hybrid", True)),
@@ -135,7 +138,7 @@ def evaluate_retrieval(
         "questions": len(answerable),
         "configs": {key: value.report() for key, value in scores.items()},
         "ranks": {key: dict(zip(value.ids, value.ranks, strict=True)) for key, value in scores.items()},
-        "comparisons": comparisons,
+        "comparisons": [comparison for comparison in candidates if comparison is not None],
     }
     return report, traces
 
@@ -441,24 +444,65 @@ def dense_ids(
 def evaluate_hnsw(deps: Deps, questions: list[Question]) -> dict[str, Any]:
     """Recall@10 of the index against brute force, and the latency of both, over every evaluation question."""
     vectors = deps.embedder.embed([question.question for question in questions])
-    report: dict[str, Any] = {"questions": len(questions), "k": 10, "strategies": {}}
+    answerable = [question.answerable for question in questions]
+    report: dict[str, Any] = {
+        "questions": len(questions),
+        "answerable": sum(answerable),
+        "unanswerable": len(answerable) - sum(answerable),
+        "k": 10,
+        "strategies": {},
+    }
     for strategy in CHUNKINGS:
         for vector in vectors[:5]:  # warm the cache for both access paths
             dense_ids(deps.connection, vector, strategy, EXACT_SETTINGS)
             dense_ids(deps.connection, vector, strategy, ("SET LOCAL hnsw.ef_search = 100",))
         exact = [dense_ids(deps.connection, vector, strategy, EXACT_SETTINGS) for vector in vectors]
         entry: dict[str, Any] = {"exact": summarize([ms for _, ms in exact])}
-        for ef_search in (40, 100):
+        for ef_search in HNSW_EF_SEARCH_VALUES:
             settings = (f"SET LOCAL hnsw.ef_search = {ef_search}", "SET LOCAL hnsw.iterative_scan = strict_order")
             indexed = [dense_ids(deps.connection, vector, strategy, settings) for vector in vectors]
             recalls = [len(set(a) & set(b)) / 10.0 for (a, _), (b, _) in zip(indexed, exact, strict=True)]
+            on_topic = [r for r, flag in zip(recalls, answerable, strict=True) if flag]
+            off_topic = [r for r, flag in zip(recalls, answerable, strict=True) if not flag]
             entry[f"hnsw_ef_search_{ef_search}"] = {
                 "recall_at_10": round(sum(recalls) / len(recalls), 4),
+                "recall_at_10_answerable": round(sum(on_topic) / len(on_topic), 4) if on_topic else None,
+                "recall_at_10_unanswerable": round(sum(off_topic) / len(off_topic), 4) if off_topic else None,
                 "queries_with_full_recall": sum(1 for r in recalls if r == 1.0),
                 **summarize([ms for _, ms in indexed]),
             }
         report["strategies"][strategy] = entry
     return report
+
+
+def hnsw_end_to_end(
+    deps: Deps, test: list[Question], evalset: EvalSet, retrieval: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """Does the approximate index change the retrieval metrics? The same test questions through an exact scan."""
+    answerable = [question for question in test if question.answerable]
+    rows = []
+    for combination in (("section", "dense", False), FULL):
+        key = config_key(*combination)
+        exact = score(
+            answerable, run_retrieval(deps, answerable, config_for(deps, *combination, exact=True)), evalset.gold
+        )
+        indexed_ranks = retrieval["ranks"][key]
+        summary = exact.summary()
+        indexed = retrieval["configs"][key]["overall"]
+        rows.append(
+            {
+                "config": key,
+                "questions": len(answerable),
+                "hit_at_5_index": indexed["hit_at_5"],
+                "hit_at_5_exact": summary["hit_at_5"],
+                "mrr_at_10_index": indexed["mrr_at_10"],
+                "mrr_at_10_exact": summary["mrr_at_10"],
+                "questions_whose_rank_differs": sum(
+                    1 for qid, rank in zip(exact.ids, exact.ranks, strict=True) if indexed_ranks[qid] != rank
+                ),
+            }
+        )
+    return rows
 
 
 # --- the run ---------------------------------------------------------------------------
@@ -490,6 +534,40 @@ def machine_report(connection: Connection) -> dict[str, Any]:
 
 
 DETERMINISTIC_PARTS = ("retrieval", "abstention_signals")
+
+
+def compare_with_previous(result: dict[str, Any], path: Path) -> dict[str, Any] | None:
+    """How this run differs from the eval.json it is about to replace, when the two are comparable.
+
+    Comparable means: same settings, same PDFs, same questions. Retrieval ranks and
+    abstention signals are compared exactly, answers as text.
+    """
+    if not path.exists():
+        return None
+    previous = json.loads(path.read_text(encoding="utf-8"))
+    current = json.loads(json.dumps(result))
+    same_inputs = (
+        previous.get("settings") == current["settings"]
+        and previous.get("questions") == current["questions"]
+        and [d["sha256"] for d in previous.get("corpus", {}).get("documents", [])]
+        == [d["sha256"] for d in current["corpus"]["documents"]]
+    )
+    if not same_inputs or "answer_rows" not in previous:
+        return None
+    compared = identical = 0
+    for name, rows in current["answer_rows"].items():
+        before = {row["id"]: row["answer"] for row in previous["answer_rows"].get(name, [])}
+        for row in rows:
+            if row["id"] in before:
+                compared += 1
+                identical += before[row["id"]] == row["answer"]
+    return {
+        "previous_generated": previous.get("generated"),
+        "retrieval_identical": previous["retrieval"] == current["retrieval"],
+        "signals_identical": previous["abstention_signals"] == current["abstention_signals"],
+        "answers_compared": compared,
+        "answers_identical": identical,
+    }
 
 
 def main() -> None:
@@ -586,12 +664,22 @@ def main() -> None:
         result["latency"] = evaluate_latency(settings, deps, test, generate_ms)
         result["ingest"] = ingest_report(connection)
         result["hnsw"] = evaluate_hnsw(deps, evalset.questions)
+        result["hnsw"]["end_to_end"] = hnsw_end_to_end(deps, test, evalset, retrieval)
     tuning_path = settings.root / "results" / "tuning.json"
     result["tuning"] = json.loads(tuning_path.read_text(encoding="utf-8")) if tuning_path.exists() else None
     result["seconds"] = round(time.perf_counter() - started, 1)
 
     results_dir = settings.root / "results"
     results_dir.mkdir(exist_ok=True)
+    result["repeat"] = compare_with_previous(result, results_dir / "eval.json")
+    if result["repeat"] is not None:
+        repeat = result["repeat"]
+        print(
+            f"eval: against the previous results/eval.json ({repeat['previous_generated']}): retrieval ranks "
+            f"{'identical' if repeat['retrieval_identical'] else 'DIFFERENT'}, abstention signals "
+            f"{'identical' if repeat['signals_identical'] else 'DIFFERENT'}, "
+            f"{repeat['answers_identical']} of {repeat['answers_compared']} answers identical"
+        )
     (results_dir / "eval.json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_eval_report(result, results_dir / "eval.md")
     full = retrieval["configs"][config_key(*FULL)]["overall"]

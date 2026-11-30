@@ -422,22 +422,22 @@ def build_document(doc_id: str, title: str, pages: list[list[Line]], outline: li
             continue
 
         if is_code:
+            continues = builder.kind == "code" and (
+                (gap is not None and 0 < gap <= CODE_MAX_GAP) or (previous is not None and not same_page)
+            )
+            if continues:
+                blank = max(0, round(gap / CODE_LINE_HEIGHT) - 1) if gap is not None else 0
+                code_left = min(code_left, line.x)
+                builder.add(line, _code_text(line, code_left), "\n" * (blank + 1))
+                continue
             run = _run(kept, index, lambda item: item.mono and item.size <= CODE_FONT_SIZE)
             run_left = min(item.x for item in run)
             if builder.kind == "table" and run_left >= TABLE_NESTED_CODE_MIN_X:
                 builder.add(line, text, "\n")  # code inside a table cell stays with its table
                 continue
-            continues = builder.kind == "code" and (
-                (gap is not None and 0 < gap <= CODE_MAX_GAP) or (previous is not None and not same_page)
-            )
-            if not continues:
-                builder.open("code")
-                code_left = run_left
-                builder.add(line, _code_text(line, code_left), "\n")
-            else:
-                blank = max(0, round(gap / CODE_LINE_HEIGHT) - 1) if gap is not None else 0
-                code_left = min(code_left, line.x)
-                builder.add(line, _code_text(line, code_left), "\n" * (blank + 1))
+            builder.open("code")
+            code_left = run_left
+            builder.add(line, _code_text(line, code_left), "\n")
             continue
 
         if builder.kind == "table" and line.x >= TABLE_CELL_MIN_X:

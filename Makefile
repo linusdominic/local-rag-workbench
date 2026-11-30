@@ -36,7 +36,7 @@ corpus: ## Download the two AWS guides and compare them with the measured snapsh
 
 # --- the stack ----------------------------------------------------------------------
 
-.PHONY: up down db-up models-up models-down status
+.PHONY: up down db-up models-up models-down status clean
 up: db-up models-up ## Start PostgreSQL (Docker) and the three model servers (native llama-server), wait until healthy
 
 db-up: ## Start PostgreSQL with pgvector on 127.0.0.1 (port 45710) and apply the migrations
@@ -55,6 +55,9 @@ status: ## Show what is running
 
 down: models-down ## Stop the model servers and remove the database container and its volume
 	$(COMPOSE) down -v --remove-orphans
+
+clean: models-down ## Remove run artefacts in .run/ (logs, pid files, the parse cache)
+	rm -rf .run
 
 # --- the work -----------------------------------------------------------------------
 

@@ -491,17 +491,20 @@ def write_eval_report(result: dict[str, Any], path: Path) -> None:
     hnsw = result["hnsw"]
     hnsw_rows = []
     for strategy, block in hnsw["strategies"].items():
+        exact = block["exact"]
         hnsw_rows.append(
-            [strategy, "exact scan", "100.0%", "", f"{block['exact']['p50_ms']:.1f}", f"{block['exact']['p95_ms']:.1f}"]
+            [strategy, "exact scan", "100.0%", "100.0%", "100.0%", f"{exact['p50_ms']:.1f}", f"{exact['p95_ms']:.1f}"]
         )
-        for ef_search in (40, 100):
-            entry = block[f"hnsw_ef_search_{ef_search}"]
+        for name, entry in block.items():
+            if not name.startswith("hnsw_ef_search_"):
+                continue
             hnsw_rows.append(
                 [
                     strategy,
-                    f"HNSW, ef_search = {ef_search}",
+                    f"HNSW, ef_search = {name.removeprefix('hnsw_ef_search_')}",
                     pct(entry["recall_at_10"]),
-                    f"{entry['queries_with_full_recall']} of {hnsw['questions']}",
+                    pct(entry["recall_at_10_answerable"]) if entry["recall_at_10_answerable"] is not None else "",
+                    pct(entry["recall_at_10_unanswerable"]) if entry["recall_at_10_unanswerable"] is not None else "",
                     f"{entry['p50_ms']:.1f}",
                     f"{entry['p95_ms']:.1f}",
                 ]
@@ -509,10 +512,82 @@ def write_eval_report(result: dict[str, Any], path: Path) -> None:
     parts += [
         "## 5. HNSW index against an exact scan",
         "",
-        f"Top 10 by cosine distance for all {hnsw['questions']} evaluation questions (no labels are involved, so both "
-        "splits are used). Recall@10 is the share of the exact top 10 that the index returned.",
+        f"Top 10 by cosine distance for all {hnsw['questions']} evaluation questions ({hnsw['answerable']} answerable, "
+        f"{hnsw['unanswerable']} unanswerable; no labels are involved, so both splits are used). Recall@10 is the "
+        "share of the exact top 10 that the index returned. The system runs with ef_search = 100.",
         "",
-        table(["chunking", "access path", "recall@10", "queries with all 10", "p50 ms", "p95 ms"], hnsw_rows),
+        table(
+            [
+                "chunking",
+                "access path",
+                "recall@10",
+                "recall@10, answerable questions",
+                "recall@10, unanswerable questions",
+                "p50 ms",
+                "p95 ms",
+            ],
+            hnsw_rows,
+        ),
         "",
     ]
+    if hnsw.get("end_to_end"):
+        parts += [
+            "What the approximation costs downstream: the answerable test questions again, with an exact scan in "
+            "place of the index.",
+            "",
+            table(
+                [
+                    "configuration",
+                    "hit@5 with the index",
+                    "hit@5 with an exact scan",
+                    "MRR@10 with the index",
+                    "MRR@10 with an exact scan",
+                    "questions whose evidence rank differs",
+                ],
+                [
+                    [
+                        config_label(row["config"]),
+                        pct(row["hit_at_5_index"]),
+                        pct(row["hit_at_5_exact"]),
+                        num(row["mrr_at_10_index"]),
+                        num(row["mrr_at_10_exact"]),
+                        f"{row['questions_whose_rank_differs']} of {row['questions']}",
+                    ]
+                    for row in hnsw["end_to_end"]
+                ],
+            ),
+            "",
+        ]
+    repeat = result.get("repeat")
+    if repeat:
+        parts += [
+            "## Repeatability",
+            "",
+            f"This run replaced a `results/eval.json` written on {repeat['previous_generated']} with the same "
+            "settings, the same PDFs and the same questions. Compared with that run: the rank of the evidence for "
+            "every question in every configuration is "
+            + ("identical" if repeat["retrieval_identical"] else "NOT identical")
+            + ", the abstention scores are "
+            + ("identical" if repeat["signals_identical"] else "NOT identical")
+            + f", and {repeat['answers_identical']} of {repeat['answers_compared']} answers are the same text.",
+            "",
+        ]
     path.write_text("\n".join(parts), encoding="utf-8")
+
+
+def main() -> None:
+    """Render the Markdown reports again from the JSON files in results/."""
+    import json
+
+    from ragbench.config import ROOT
+
+    results = ROOT / "results"
+    for name, writer in (("tuning", write_tuning_report), ("eval", write_eval_report)):
+        source = results / f"{name}.json"
+        if source.exists():
+            writer(json.loads(source.read_text(encoding="utf-8")), results / f"{name}.md")
+            print(f"wrote results/{name}.md")
+
+
+if __name__ == "__main__":
+    main()

@@ -302,3 +302,31 @@ def locate_evidence(question: Question, texts: dict[str, str]) -> list[tuple[str
             return None
         spans.append((question.document, first, first + len(quote)))
     return spans
+
+
+def main() -> None:
+    """Print what the question file holds: counts per kind and split, and the word overlap per kind."""
+    from collections import Counter
+
+    from ragbench.config import load_settings
+    from ragbench.parse import corpus_documents
+
+    questions = load_questions({document.id for document in corpus_documents(load_settings())})
+    counts = Counter((question.kind, question.split) for question in questions)
+    print(f"{len(questions)} questions")
+    for kind in KINDS:
+        members = [question for question in questions if question.kind == kind]
+        line = f"  {kind:<14} {len(members):>3}  dev {counts[(kind, 'dev')]:>2}  test {counts[(kind, 'test')]:>2}"
+        if kind != "unanswerable":
+            overlaps = [content_overlap(question.question, question.evidence) for question in members]
+            line += f"  mean share of question words found in the evidence {sum(overlaps) / len(overlaps):.2f}"
+        else:
+            subkinds = Counter(question.subkind for question in members)
+            line += f"  outside {subkinds['outside']}, near_miss {subkinds['near_miss']}"
+        print(line)
+    dev = sum(1 for question in questions if question.split == "dev")
+    print(f"  dev {dev}, test {len(questions) - dev}")
+
+
+if __name__ == "__main__":
+    main()
