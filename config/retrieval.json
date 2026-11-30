@@ -1,0 +1,9 @@
+{
+  "note": "Placeholder values. `make tune` replaces this file with the values chosen on the dev split.",
+  "tuned": false,
+  "section_target_tokens": 384,
+  "candidates": 30,
+  "final_k": 5,
+  "rrf_k": 60,
+  "cutoffs": {}
+}

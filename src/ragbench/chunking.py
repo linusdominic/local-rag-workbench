@@ -30,7 +30,8 @@ SECTION = "section"
 WINDOW_WORDS = 180
 OVERLAP_WORDS = 40
 
-# Chosen on the dev split from 256, 384 and 512 (see results/tuning.md).
+# Default target. The value used by `make ingest` is the one in config/retrieval.json,
+# chosen on the dev split by `make tune`.
 SECTION_TARGET_TOKENS = 384
 # A block larger than this is split. The encoders' batch size (supervisor.py) is set above it.
 MAX_CHUNK_TOKENS = 1024
