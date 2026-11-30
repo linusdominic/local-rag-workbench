@@ -39,7 +39,7 @@ corpus: ## Download the two AWS guides and compare them with the measured snapsh
 .PHONY: up down db-up models-up models-down status
 up: db-up models-up ## Start PostgreSQL (Docker) and the three model servers (native llama-server), wait until healthy
 
-db-up: ## Start PostgreSQL with pgvector on 127.0.0.1:$(RAG_PG_PORT) and apply the migrations
+db-up: ## Start PostgreSQL with pgvector on 127.0.0.1 (port 45710) and apply the migrations
 	$(COMPOSE) up -d --wait db
 	$(PY) -m ragbench.db migrate
 
@@ -58,14 +58,14 @@ down: models-down ## Stop the model servers and remove the database container an
 
 # --- the work -----------------------------------------------------------------------
 
-.PHONY: parse ingest serve ask tune eval
+.PHONY: parse ingest serve ask tune eval eval-check screenshot
 parse: ## Parse the PDFs and print pages, characters and sections per document
 	$(PY) -m ragbench.parse
 
 ingest: ## Parse, chunk (both strategies), embed and store. Safe to re-run: it only does what is missing
 	$(PY) -m ragbench.ingest
 
-serve: ## Serve the API and the web page on http://127.0.0.1:$(RAG_API_PORT)
+serve: ## Serve the API and the web page on http://127.0.0.1:45714
 	uv run uvicorn ragbench.api:app --host 127.0.0.1 --port $(RAG_API_PORT)
 
 ask: ## Ask one question on the command line: make ask Q="..."
@@ -76,6 +76,12 @@ tune: ## Choose chunk size, candidate counts, fusion constant and cut-offs on th
 
 eval: ## Run the evaluation on the TEST split; writes results/eval.json and results/eval.md
 	$(PY) -m ragbench.evaluate
+
+eval-check: ## Re-run retrieval on the test split and check it is identical to results/eval.json (writes nothing)
+	$(PY) -m ragbench.evaluate --retrieval-only --compare results/eval.json
+
+screenshot: ## Save docs/screenshot.png from the running page, with the Google Chrome that is already installed
+	uv run --with playwright python scripts/screenshot.py
 
 # --- quality ------------------------------------------------------------------------
 

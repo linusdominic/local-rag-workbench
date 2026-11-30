@@ -1,6 +1,15 @@
 from __future__ import annotations
 
-from ragbench.answer import REFUSAL, SYSTEM_PROMPT, Excerpt, build_user_prompt, check_answer, cited_numbers, is_refusal
+from ragbench.answer import (
+    REFUSAL,
+    REMINDER,
+    SYSTEM_PROMPT,
+    Excerpt,
+    build_user_prompt,
+    check_answer,
+    cited_numbers,
+    is_refusal,
+)
 
 
 def test_citations_are_read_in_every_common_form() -> None:
@@ -56,7 +65,7 @@ def test_checks_serialise() -> None:
     assert payload["flagged"] is False and payload["citations"] == [1]
 
 
-def test_prompt_numbers_the_excerpts_and_puts_the_question_last() -> None:
+def test_prompt_numbers_the_excerpts_then_the_question_then_the_reminder() -> None:
     excerpts = [
         Excerpt(1, "Example Guide", "Example Guide > Alpha", 3, 3, "Alpha text."),
         Excerpt(2, "Example Guide", "", 4, 5, "  Beta text.\n"),
@@ -66,8 +75,11 @@ def test_prompt_numbers_the_excerpts_and_puts_the_question_last() -> None:
         "Excerpts:\n\n"
         "[1] Example Guide > Alpha (page 3)\nAlpha text.\n\n"
         "[2] Example Guide (pages 4-5)\nBeta text.\n\n"
-        "Question: What is alpha?"
+        "Question: What is alpha?\n\n"
+        "Write the answer and put the excerpt number in square brackets after each sentence."
     )
+    assert prompt.endswith(REMINDER)
+    assert REFUSAL not in REMINDER  # repeating the refusal rule last made the model refuse too often
 
 
 def test_system_prompt_states_the_rules_the_checks_rely_on() -> None:

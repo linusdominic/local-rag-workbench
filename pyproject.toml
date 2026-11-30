@@ -8,6 +8,7 @@ authors = [{ name = "Linus Dominic Nathaniel" }]
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115,<1",
+    "pydantic>=2.9,<3",
     "uvicorn>=0.38,<1",
     "httpx>=0.28,<1",
     "psycopg[binary]>=3.2,<4",
@@ -39,6 +40,10 @@ default-groups = ["dev"]
 testpaths = ["tests/unit"]
 addopts = "-q --strict-markers"
 markers = ["db: needs the PostgreSQL container (make up)"]
+filterwarnings = [
+    # fastapi.testclient imports starlette's test client, which warns about the httpx it is given.
+    "ignore:Using `httpx` with `starlette.testclient`",
+]
 
 [tool.ruff]
 line-length = 120

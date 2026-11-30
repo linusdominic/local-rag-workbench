@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>local-rag-workbench</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #1c2330; --muted: #5d6878; --line: #d9dee6;
+    --accent: #1f5fbf; --accent-ink: #ffffff; --soft: #eef2f8; --warn: #a15c00; --warn-bg: #fff4e0;
+    --ok: #1d6b3a; --ok-bg: #e6f4ea; --bad: #a32020; --bad-bg: #fdecec;
+    --embed: #7a5cc2; --search: #1f8a8a; --rerank: #c27a1f; --generate: #1f5fbf;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161d; --panel: #1a202a; --ink: #e4e8ef; --muted: #9aa5b5; --line: #2c3542;
+      --accent: #6ea6f5; --accent-ink: #0d1420; --soft: #222a36; --warn: #f0b860; --warn-bg: #3a2c12;
+      --ok: #7fd49b; --ok-bg: #173323; --bad: #f19090; --bad-bg: #3a1a1a;
+      --embed: #a995e6; --search: #5cc7c7; --rerank: #e6a95c; --generate: #6ea6f5;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 18px 20px 6px; max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 2px; }
+  header p { margin: 0; color: var(--muted); }
+  main { max-width: 1280px; margin: 0 auto; padding: 12px 20px 40px; }
+  .ask { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .ask-row { display: flex; gap: 10px; }
+  textarea { flex: 1; min-height: 58px; resize: vertical; padding: 10px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: inherit; }
+  button { font: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--soft); color: var(--ink);
+    padding: 8px 14px; cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; min-width: 84px; }
+  button:disabled { opacity: .6; cursor: progress; }
+  .options { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; align-items: center; color: var(--muted); }
+  .options label { display: inline-flex; align-items: center; gap: 6px; }
+  select { font: inherit; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); max-width: 100%; }
+  .samples { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .samples button { font-size: 13px; padding: 4px 10px; color: var(--muted); }
+  .columns { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+  .columns.two { grid-template-columns: 1fr 1fr; }
+  @media (max-width: 860px) { .columns.two { grid-template-columns: 1fr; } .ask-row { flex-direction: column; } }
+  .col { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
+  .col h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 8px; }
+  .config { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 12px; color: var(--muted); }
+  .config label { display: inline-flex; align-items: center; gap: 6px; }
+  .answer { font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .answer a.cite { display: inline-block; padding: 0 5px; border-radius: 5px; background: var(--soft); color: var(--accent);
+    text-decoration: none; font-weight: 600; font-size: 13px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.bad { background: var(--bad-bg); color: var(--bad); }
+  .timing { margin: 12px 0 4px; }
+  .bar { display: flex; height: 16px; border-radius: 5px; overflow: hidden; background: var(--soft); }
+  .bar span { display: block; height: 100%; min-width: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+  .s-embed { background: var(--embed); } .s-search { background: var(--search); }
+  .s-rerank { background: var(--rerank); } .s-generate { background: var(--generate); }
+  h3 { font-size: 14px; margin: 16px 0 6px; }
+  .excerpt { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+  .excerpt.cited { border-color: var(--accent); }
+  .excerpt.flash { box-shadow: 0 0 0 3px var(--soft); }
+  .excerpt-head { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+  .excerpt-head .n { font-weight: 700; color: var(--accent); }
+  .excerpt-head .path { flex: 1 1 240px; overflow-wrap: anywhere; font-size: 13.5px; }
+  .excerpt-head a { color: var(--accent); font-size: 13px; white-space: nowrap; }
+  .scores { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 6px 0 2px; }
+  .score { font: 12px var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--soft); color: var(--muted); }
+  details { margin-top: 6px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  pre { font: 12.5px/1.45 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px;
+    overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0 0; }
+  .muted { color: var(--muted); }
+  .error { color: var(--bad); background: var(--bad-bg); padding: 8px 10px; border-radius: 8px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>local-rag-workbench</h1>
+  <p>Questions over the Amazon Bedrock User Guide and the AgentCore Developer Guide, answered on this machine. Every answer is shown with its evidence.</p>
+</header>
+<main>
+  <section class="ask">
+    <div class="ask-row">
+      <textarea id="question" placeholder="Ask about Amazon Bedrock or AgentCore" aria-label="Question"></textarea>
+      <button id="ask" class="primary">Ask</button>
+    </div>
+    <div class="options">
+      <label>Document
+        <select id="document"><option value="">both guides</option></select>
+      </label>
+      <label><input type="checkbox" id="compare"> compare with a second configuration</label>
+      <span id="status" class="muted"></span>
+    </div>
+    <div class="samples" id="samples"></div>
+  </section>
+
+  <div class="columns" id="columns">
+    <section class="col" data-col="a">
+      <h2>Configuration A</h2>
+      <div class="config">
+        <label>chunking <select class="chunking"><option value="section">section</option><option value="page_window">page_window</option></select></label>
+        <label>search <select class="search"><option value="hybrid">dense + keyword</option><option value="dense">dense only</option><option value="keyword">keyword only</option></select></label>
+        <label><input type="checkbox" class="rerank" checked> rerank</label>
+        <label><input type="checkbox" class="abstain" checked> abstain below cut-off</label>
+      </div>
+      <div class="result muted">No question asked yet.</div>
+    </section>
+    <section class="col hidden" data-col="b">
+      <h2>Configuration B</h2>
+      <div class="config">
+        <label>chunking <select class="chunking"><option value="section">section</option><option value="page_window" selected>page_window</option></select></label>
+        <label>search <select class="search"><option value="hybrid">dense + keyword</option><option value="dense" selected>dense only</option><option value="keyword">keyword only</option></select></label>
+        <label><input type="checkbox" class="rerank"> rerank</label>
+        <label><input type="checkbox" class="abstain" checked> abstain below cut-off</label>
+      </div>
+      <div class="result muted">The common baseline: fixed windows per page, dense search only.</div>
+    </section>
+  </div>
+</main>
+
+<script>
+"use strict";
+const SAMPLES = [
+  "What is the default timeout of a batch inference job?",
+  "How many characters follow the tooluse_ prefix?",
+  "How long does a cloud browsing session last by default?",
+  "¿Qué lenguajes admite el Code Interpreter de AgentCore?",
+  "What is the capital of Australia?"
+];
+const STAGES = ["embed", "search", "rerank", "generate"];
+const $ = (selector, root = document) => root.querySelector(selector);
+
+function el(tag, attributes = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    if (name === "class") node.className = value;
+    else if (name === "text") node.textContent = value;
+    else node.setAttribute(name, value);
+  }
+  for (const child of children) node.append(child);
+  return node;
+}
+
+function fmt(value, digits = 3) {
+  return value === null || value === undefined ? "-" : Number(value).toFixed(digits);
+}
+
+function pages(excerpt) {
+  return excerpt.page_start === excerpt.page_end ? `p. ${excerpt.page_start}` : `pp. ${excerpt.page_start}-${excerpt.page_end}`;
+}
+
+function pdfLink(excerpt) {
+  return `/pdf/${encodeURIComponent(excerpt.document)}#page=${excerpt.page_start}`;
+}
+
+function renderAnswer(data, column) {
+  const cited = new Map(data.excerpts.filter(e => e.cited_as !== null).map(e => [e.cited_as, e]));
+  const box = el("div", { class: "answer" });
+  const pattern = /\[(\d+(?:\s*[,;]\s*\d+)*)\]/g;
+  let last = 0;
+  for (const match of data.answer.matchAll(pattern)) {
+    box.append(data.answer.slice(last, match.index));
+    for (const piece of match[1].split(/[,;]/)) {
+      const number = Number(piece.trim());
+      const excerpt = cited.get(number);
+      if (excerpt) {
+        const link = el("a", { class: "cite", href: pdfLink(excerpt), target: "_blank", rel: "noopener",
+          title: `${excerpt.section_path || excerpt.document}, ${pages(excerpt)}` , text: `[${number}]` });
+        link.addEventListener("mouseenter", () => flash(column, number, true));
+        link.addEventListener("mouseleave", () => flash(column, number, false));
+        box.append(link);
+      } else {
+        box.append(`[${number}]`);
+      }
+    }
+    last = match.index + match[0].length;
+  }
+  box.append(data.answer.slice(last));
+  return box;
+}
+
+function flash(column, number, on) {
+  const target = $(`.excerpt[data-cited="${number}"]`, column);
+  if (target) target.classList.toggle("flash", on);
+}
+
+function renderBadges(data) {
+  const row = el("div", { class: "badges" });
+  const add = (text, kind = "") => row.append(el("span", { class: `badge ${kind}`, text }));
+  if (data.refused_by === "retrieval") {
+    const a = data.abstention;
+    add(a && a.score !== null
+      ? `refused before the model: best ${a.signal} score ${fmt(a.score)} is below the cut-off ${fmt(a.cutoff)}`
+      : "refused before the model: nothing was retrieved", "warn");
+  } else if (data.refused_by === "model") {
+    add("the model said the excerpts do not contain the answer", "warn");
+  } else if (data.abstention) {
+    add(`best ${data.abstention.signal} score ${fmt(data.abstention.score)} >= cut-off ${fmt(data.abstention.cutoff)}`, "ok");
+  }
+  const c = data.checks;
+  if (!c.flagged) add("answer checks passed", "ok");
+  if (c.invalid_citations.length) add(`cites excerpts that were not supplied: ${c.invalid_citations.join(", ")}`, "bad");
+  if (c.no_citation) add("no citation", "bad");
+  if (c.only_citations) add("only citation markers", "bad");
+  if (c.refusal_with_citation) add("refusal with a citation", "bad");
+  add(`${data.config.chunking}, ${data.config.search}${data.config.rerank ? ", rerank" : ""}, N=${data.config.candidates}, K=${data.config.final_k}`);
+  if (data.usage.prompt_tokens) add(`${data.usage.prompt_tokens} prompt tokens, ${data.usage.completion_tokens} generated`);
+  return row;
+}
+
+function renderTiming(data) {
+  const timings = data.timings_ms;
+  const present = STAGES.filter(stage => timings[stage] !== undefined);
+  const total = present.reduce((sum, stage) => sum + timings[stage], 0) || 1;
+  const bar = el("div", { class: "bar", role: "img", "aria-label": "time per stage" });
+  const legend = el("div", { class: "legend" });
+  for (const stage of present) {
+    const segment = el("span", { class: `s-${stage}`, title: `${stage}: ${timings[stage].toFixed(0)} ms` });
+    segment.style.width = `${(100 * timings[stage] / total).toFixed(2)}%`;
+    bar.append(segment);
+    legend.append(el("span", {}, el("i", { class: `s-${stage}` }), `${stage} ${timings[stage].toFixed(0)} ms`));
+  }
+  legend.append(el("span", { text: `total ${timings.total.toFixed(0)} ms` }));
+  return el("div", { class: "timing" }, bar, legend);
+}
+
+function renderExcerpt(excerpt, position) {
+  const node = el("div", { class: "excerpt" + (excerpt.cited_as !== null ? " cited" : "") });
+  if (excerpt.cited_as !== null) node.dataset.cited = String(excerpt.cited_as);
+  const head = el("div", { class: "excerpt-head" });
+  head.append(el("span", { class: "n", text: excerpt.cited_as !== null ? `[${excerpt.cited_as}]` : `#${position}` }));
+  head.append(el("span", { class: "path", text: excerpt.section_path || `${excerpt.document} (page window, no section)` }));
+  head.append(el("a", { href: pdfLink(excerpt), target: "_blank", rel: "noopener", text: `${excerpt.document}, ${pages(excerpt)}` }));
+  node.append(head);
+  const scores = el("div", { class: "scores" });
+  const score = (label, rank, value, digits) => {
+    const missing = value === null || value === undefined;
+    const hasRank = rank !== null && rank !== undefined;
+    const text = !hasRank && missing ? `${label} -` : `${label}${hasRank ? " #" + rank : ""}${missing ? "" : " · " + fmt(value, digits)}`;
+    scores.append(el("span", { class: "score", text }));
+  };
+  score("dense", excerpt.dense_rank, excerpt.dense_score, 3);
+  score("keyword", excerpt.keyword_rank, excerpt.keyword_score, 3);
+  score("fused", excerpt.fused_rank, excerpt.fused_score, 4);
+  score("rerank", excerpt.rerank_rank, excerpt.rerank_score, 2);
+  scores.append(el("span", { class: "score", text: `${excerpt.tokens} tokens` }));
+  node.append(scores);
+  const preview = excerpt.text.length > 260 ? excerpt.text.slice(0, 260) + " ..." : excerpt.text;
+  node.append(el("details", {}, el("summary", { text: preview.replace(/\s+/g, " ") }), el("pre", { text: excerpt.text })));
+  return node;
+}
+
+function renderResult(data, column) {
+  const out = el("div", { class: "result" });
+  out.append(renderAnswer(data, column), renderBadges(data), renderTiming(data));
+  out.append(el("h3", { text: `Excerpts (${data.excerpts.length} shown, in final order)` }));
+  if (!data.excerpts.length) out.append(el("p", { class: "muted", text: "Nothing was retrieved." }));
+  data.excerpts.forEach((excerpt, index) => out.append(renderExcerpt(excerpt, index + 1)));
+  const parameters = JSON.stringify(data.sql.parameters, null, 2);
+  out.append(el("details", {}, el("summary", { text: "SQL" }),
+    el("pre", { text: `${data.sql.settings.join(";\n")};\n\n${data.sql.statement}\n\n-- parameters\n${parameters}` })));
+  out.append(el("details", {}, el("summary", { text: "Prompt" }),
+    el("pre", { text: data.prompt ? `--- system ---\n${data.prompt.system}\n\n--- user ---\n${data.prompt.user}` : "The answer model was not called." })));
+  return out;
+}
+
+function configOf(column) {
+  return {
+    chunking: $(".chunking", column).value,
+    search: $(".search", column).value,
+    rerank: $(".rerank", column).checked,
+    abstain: $(".abstain", column).checked
+  };
+}
+
+async function run(column, question) {
+  const target = $(".result", column);
+  target.replaceWith(el("div", { class: "result muted", text: "Working..." }));
+  const body = { question, document: $("#document").value || null, ...configOf(column) };
+  try {
+    const response = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
+    $(".result", column).replaceWith(renderResult(data, column));
+  } catch (error) {
+    $(".result", column).replaceWith(el("div", { class: "result error", text: String(error.message || error) }));
+  }
+}
+
+async function askAll() {
+  const question = $("#question").value.trim();
+  if (!question) return;
+  const button = $("#ask");
+  button.disabled = true;
+  const columns = [...document.querySelectorAll(".col:not(.hidden)")];
+  // One after the other: the two configurations share the same model servers.
+  for (const column of columns) await run(column, question);
+  button.disabled = false;
+}
+
+async function loadDocuments() {
+  try {
+    const data = await (await fetch("/documents")).json();
+    for (const item of data.documents) {
+      $("#document").append(el("option", { value: item.id, text: `${item.title} (${item.pages.toLocaleString()} pages)` }));
+    }
+    const chunks = data.documents.reduce((sum, d) => sum + d.chunks.section + d.chunks.page_window, 0);
+    $("#status").textContent = `${data.documents.length} documents, ${chunks.toLocaleString()} chunks indexed`;
+  } catch (error) {
+    $("#status").textContent = "the API could not list the documents";
+  }
+}
+
+$("#ask").addEventListener("click", askAll);
+$("#question").addEventListener("keydown", event => {
+  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) askAll();
+});
+$("#compare").addEventListener("change", event => {
+  $('[data-col="b"]').classList.toggle("hidden", !event.target.checked);
+  $("#columns").classList.toggle("two", event.target.checked);
+});
+for (const sample of SAMPLES) {
+  const button = el("button", { type: "button", text: sample });
+  button.addEventListener("click", () => { $("#question").value = sample; askAll(); });
+  $("#samples").append(button);
+}
+// A link can carry a question: /?q=...&compare=1 fills the box, and &run=1 asks it at once.
+const query = new URLSearchParams(location.search);
+if (query.get("compare") === "1") {
+  $("#compare").checked = true;
+  $("#compare").dispatchEvent(new Event("change"));
+}
+if (query.get("q")) {
+  $("#question").value = query.get("q");
+  if (query.get("run") === "1") loadDocuments().then(askAll);
+  else loadDocuments();
+} else {
+  loadDocuments();
+}
+</script>
+</body>
+</html>

@@ -61,7 +61,7 @@ def test_ask_answers_with_a_citation_and_shows_its_work(deps: Deps) -> None:
     }  # fmt: skip
     assert set(payload["timings_ms"]) == {"embed", "search", "rerank", "generate", "total"}
     assert payload["sql"]["statement"].startswith("WITH dense AS")
-    assert payload["prompt"]["user"].endswith(f"Question: {QUESTION}")
+    assert f"Question: {QUESTION}" in payload["prompt"]["user"]
     assert "[1] Example Guide > Alpha > Alpha details (page 3)" in payload["prompt"]["user"]
     assert [e["cited_as"] for e in payload["excerpts"][:3]] == [1, 2, 3]
     first = payload["excerpts"][0]
