@@ -468,6 +468,22 @@ def write_eval_report(result: dict[str, Any], path: Path) -> None:
             answer_rows,
         ),
         "",
+        *[
+            f"{title.capitalize()}: {block['fact_without_covering_citation']} delivered answers contain the expected "
+            f"fact without citing a covering excerpt; for "
+            f"{block['fact_without_covering_citation_but_evidence_in_prompt']} of them the evidence was among the "
+            "excerpts and the model cited a different one. Flags among delivered answers: "
+            + (
+                ", ".join(f"{name.replace('_', ' ')} {count}" for name, count in block["flag_reasons"].items())
+                or "none"
+            )
+            + "."
+            for title, block in (
+                ("full", result["answers"]["full"]["overall"]),
+                ("baseline", result["answers"]["baseline"]["overall"]),
+            )
+        ],
+        "",
         "### Contains the expected fact, by kind",
         "",
         table(

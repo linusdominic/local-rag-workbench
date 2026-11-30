@@ -187,6 +187,16 @@ def evaluate_answers(
             "refused_by_rule": rule_refuses,
             "refused_by_model": result.checks.refusal,
             "flagged": result.checks.flagged,
+            "flag_reasons": [
+                name
+                for name, raised in (
+                    ("no_citation", result.checks.no_citation),
+                    ("only_citations", result.checks.only_citations),
+                    ("invalid_citation", bool(result.checks.invalid_citations)),
+                    ("refusal_with_citation", result.checks.refusal_with_citation),
+                )
+                if raised
+            ],
             "answer": result.answer,
         }
         if question.answerable:
@@ -238,7 +248,17 @@ def evaluate_answers(
         flagged = sum(1 for r in delivered if r["flagged"])
         # What the model wrote for every question, also the ones the rule would have refused.
         model_correct = sum(1 for r in group if r["contains_expected_fact"])
+        uncovered = [r for r in delivered if r["contains_expected_fact"] and not r["cited_evidence"]]
+        reasons: dict[str, int] = {}
+        for r in delivered:
+            for reason in r["flag_reasons"]:
+                reasons[reason] = reasons.get(reason, 0) + 1
         return {
+            "fact_without_covering_citation": len(uncovered),
+            "fact_without_covering_citation_but_evidence_in_prompt": sum(
+                1 for r in uncovered if r["evidence_in_prompt"]
+            ),
+            "flag_reasons": dict(sorted(reasons.items())),
             "questions": total,
             "answered": len(delivered),
             "contains_expected_fact": correct,

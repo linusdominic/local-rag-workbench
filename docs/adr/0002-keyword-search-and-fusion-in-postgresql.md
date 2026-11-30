@@ -59,3 +59,8 @@ and reciprocal rank fusion in the same SQL statement as the two searches
   strategies would return neighbours from the wrong strategy and lose them to the WHERE
   clause. With a document filter the iterative scan of pgvector 0.8 keeps reading the
   graph until the limit is filled.
+- The evaluation measured what the approximate index costs on this corpus. Through the
+  index the full configuration finds the evidence in the top 5 for 65.1% of the test
+  questions, with an exact scan for 72.1%, and the exact scan takes about 60 ms. The
+  index stays the path the system uses, because that is what was declared before the test
+  split was run. The README says that an exact scan is the better choice at this size.
