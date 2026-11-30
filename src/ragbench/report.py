@@ -1,9 +1,19 @@
-"""Render results/tuning.json and results/eval.json as Markdown. No number is computed here."""
+"""Render results/tuning.json and results/eval.json as Markdown.
+
+The numbers are the ones in the JSON files. The one table worked out here is the dev
+trade-off of the abstention cut-off, which re-applies the cut-off rule to the dev scores
+stored in tuning.json at several caps.
+"""
 
 from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+
+from ragbench.abstain import choose_cutoff, refused
+
+TRADE_OFF_CONFIGS = ("page_window/dense/no-rerank", "section/hybrid/rerank")
+TRADE_OFF_CAPS = (0.0, 0.05, 0.10, 0.20, 0.30, 0.50)
 
 KIND_LABELS = {
     "exact_term": "exact term",
@@ -192,7 +202,36 @@ def write_tuning_report(result: dict[str, Any], path: Path) -> None:
         f"With {questions['dev_unanswerable']} unanswerable dev questions each cut-off is a coarse estimate. "
         "The test split shows how well it carries over.",
         "",
+        "### The trade-off behind the cap",
+        "",
+        "The same rule at other caps, on the dev scores of two configurations. A higher cap refuses more "
+        "unanswerable questions and more answerable ones.",
+        "",
     ]
+    for row in result["cutoffs"]["rows"]:
+        if row["config"] not in TRADE_OFF_CONFIGS:
+            continue
+        good = row["dev_scores"]["answerable"]
+        bad = row["dev_scores"]["unanswerable"]
+        trade_rows = []
+        for cap in TRADE_OFF_CAPS:
+            cutoff = choose_cutoff(good, bad, cap)
+            trade_rows.append(
+                [
+                    f"{cap:.0%}",
+                    f"{cutoff:.4f}",
+                    f"{refused(bad, cutoff)} of {len(bad)}",
+                    f"{refused(good, cutoff)} of {len(good)}",
+                ]
+            )
+        parts += [
+            f"{config_label(row['config'])} (signal: best {row['signal']} score)",
+            "",
+            table(
+                ["cap on wrong refusals", "cut-off", "unanswerable refused", "answerable wrongly refused"], trade_rows
+            ),
+            "",
+        ]
     path.write_text("\n".join(parts), encoding="utf-8")
 
 
@@ -384,6 +423,10 @@ def write_eval_report(result: dict[str, Any], path: Path) -> None:
                     _outcome_row("answerable (a refusal here is wrong)", block["answerable"]),
                 ],
             ),
+            "",
+            f"Of the {block['answerable']['refused_before_the_model']} answerable questions the rule refused, "
+            f"{block['answerable_refused_with_evidence_in_prompt']} had their evidence among the "
+            f"{result['settings']['final_k']} excerpts the model would have been given.",
             "",
         ]
     parts += [

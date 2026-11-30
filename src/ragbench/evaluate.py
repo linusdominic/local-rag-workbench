@@ -155,7 +155,12 @@ def cited_evidence(question: Question, result: AskResult, gold: list[Span]) -> b
 
 
 def evaluate_answers(
-    deps: Deps, test: list[Question], evalset: EvalSet, traces: dict[str, RetrievalTrace], key: str
+    deps: Deps,
+    test: list[Question],
+    evalset: EvalSet,
+    traces: dict[str, RetrievalTrace],
+    key: str,
+    ranks: dict[str, int | None],
 ) -> tuple[dict[str, Any], dict[str, Any], list[float], list[dict[str, Any]]]:
     """Run the answer stage for one configuration. Returns (abstention, answers, generate ms, per-question rows)."""
     cutoff = deps.tuned.cutoffs[key]
@@ -185,6 +190,8 @@ def evaluate_answers(
             "answer": result.answer,
         }
         if question.answerable:
+            rank = ranks[question.id]
+            row["evidence_in_prompt"] = rank is not None and rank <= len(result.used)
             row["contains_expected_fact"] = contains_expected_fact(result.answer, question.must_include)
             row["cited_evidence"] = cited_evidence(question, result, evalset.gold[question.id])
         rows.append(row)
@@ -217,6 +224,9 @@ def evaluate_answers(
         "unanswerable_outside": outcome([r for r in unanswerable if r["subkind"] == "outside"]),
         "unanswerable_near_miss": outcome([r for r in unanswerable if r["subkind"] == "near_miss"]),
         "answerable": outcome(answerable),
+        "answerable_refused_with_evidence_in_prompt": sum(
+            1 for r in answerable if r["refused_by_rule"] and r["evidence_in_prompt"]
+        ),
     }
 
     def answer_quality(group: list[dict[str, Any]]) -> dict[str, Any]:
@@ -648,7 +658,9 @@ def main() -> None:
         generate_ms: list[float] = []
         for name, combination in (("full", FULL), ("baseline", BASELINE)):
             key = config_key(*combination)
-            abstention, answers, timings, rows = evaluate_answers(deps, test, evalset, traces[key], key)
+            abstention, answers, timings, rows = evaluate_answers(
+                deps, test, evalset, traces[key], key, retrieval["ranks"][key]
+            )
             result["abstention"][name] = abstention
             result["answers"][name] = answers
             result["answer_rows"][name] = rows

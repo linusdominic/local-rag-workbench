@@ -1,9 +1,22 @@
 {
-  "note": "Placeholder values. `make tune` replaces this file with the values chosen on the dev split.",
-  "tuned": false,
-  "section_target_tokens": 384,
-  "candidates": 30,
-  "final_k": 5,
-  "rrf_k": 60,
-  "cutoffs": {}
+  "note": "Chosen on the dev split by `make tune`. The dev numbers are in results/tuning.md.",
+  "tuned": true,
+  "section_target_tokens": 256,
+  "candidates": 50,
+  "final_k": 8,
+  "rrf_k": 10,
+  "cutoffs": {
+    "page_window/dense/no-rerank": 0.503822,
+    "page_window/dense/rerank": -5.613173,
+    "page_window/hybrid/no-rerank": 0.503822,
+    "page_window/hybrid/rerank": -7.796653,
+    "page_window/keyword/no-rerank": 0.95,
+    "page_window/keyword/rerank": -6.220273,
+    "section/dense/no-rerank": 0.477594,
+    "section/dense/rerank": -5.858824,
+    "section/hybrid/no-rerank": 0.477594,
+    "section/hybrid/rerank": -5.735281,
+    "section/keyword/no-rerank": 1.45,
+    "section/keyword/rerank": -5.885794
+  }
 }
