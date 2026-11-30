@@ -282,17 +282,29 @@ function configOf(column) {
   };
 }
 
+const UNREACHABLE = location.protocol === "file:"
+  ? "This page was opened as a file. Run `make serve` and open http://127.0.0.1:45714 instead."
+  : "The API is not running. Start it with `make up` and `make serve`, then ask again.";
+
 async function run(column, question) {
   const target = $(".result", column);
   target.replaceWith(el("div", { class: "result muted", text: "Working..." }));
   const body = { question, document: $("#document").value || null, ...configOf(column) };
+  const fail = text => $(".result", column).replaceWith(el("div", { class: "result error", text }));
+  let response;
   try {
-    const response = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    response = await fetch("/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  } catch (error) {
+    // fetch rejects only when no response arrived at all: nothing is listening.
+    fail(UNREACHABLE);
+    return;
+  }
+  try {
     const data = await response.json();
     if (!response.ok) throw new Error(typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail));
     $(".result", column).replaceWith(renderResult(data, column));
   } catch (error) {
-    $(".result", column).replaceWith(el("div", { class: "result error", text: String(error.message || error) }));
+    fail(String(error.message || error));
   }
 }
 
@@ -316,7 +328,7 @@ async function loadDocuments() {
     const chunks = data.documents.reduce((sum, d) => sum + d.chunks.section + d.chunks.page_window, 0);
     $("#status").textContent = `${data.documents.length} documents, ${chunks.toLocaleString()} chunks indexed`;
   } catch (error) {
-    $("#status").textContent = "the API could not list the documents";
+    $("#status").textContent = location.protocol === "file:" ? UNREACHABLE : "the API could not list the documents";
   }
 }
 
