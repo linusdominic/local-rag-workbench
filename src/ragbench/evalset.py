@@ -152,3 +152,153 @@ def assign_splits(strata: dict[str, str]) -> dict[str, str]:
 def contains_expected_fact(answer: str, must_include: tuple[str, ...]) -> bool:
     """Every must_include pattern is found in the answer, ignoring case."""
     return all(re.search(pattern, answer, flags=re.IGNORECASE) for pattern in must_include)
+
+
+# --- the paraphrase check -------------------------------------------------------------
+
+_TOKEN = re.compile(r"[a-z0-9]+")
+_STOP_WORDS = frozenset(
+    {
+        "a",
+        "about",
+        "after",
+        "all",
+        "also",
+        "an",
+        "and",
+        "any",
+        "are",
+        "as",
+        "at",
+        "be",
+        "been",
+        "before",
+        "between",
+        "both",
+        "but",
+        "by",
+        "can",
+        "could",
+        "do",
+        "does",
+        "each",
+        "for",
+        "from",
+        "get",
+        "had",
+        "has",
+        "have",
+        "how",
+        "if",
+        "in",
+        "into",
+        "is",
+        "it",
+        "its",
+        "may",
+        "might",
+        "more",
+        "most",
+        "must",
+        "my",
+        "need",
+        "needs",
+        "new",
+        "no",
+        "not",
+        "of",
+        "on",
+        "once",
+        "one",
+        "only",
+        "or",
+        "other",
+        "our",
+        "out",
+        "over",
+        "same",
+        "should",
+        "so",
+        "some",
+        "such",
+        "than",
+        "that",
+        "the",
+        "their",
+        "them",
+        "then",
+        "there",
+        "these",
+        "they",
+        "this",
+        "those",
+        "through",
+        "to",
+        "too",
+        "under",
+        "up",
+        "use",
+        "used",
+        "using",
+        "was",
+        "were",
+        "what",
+        "when",
+        "where",
+        "which",
+        "while",
+        "who",
+        "why",
+        "will",
+        "with",
+        "without",
+        "would",
+        "you",
+        "your",
+    }
+)
+PARAPHRASE_MAX_OVERLAP = 0.25
+
+
+def content_words(text: str) -> set[str]:
+    """Lower-cased words of three letters or more, without stop words, cut to a crude stem."""
+    words = set()
+    for token in _TOKEN.findall(text.lower()):
+        if len(token) < 3 or token in _STOP_WORDS:
+            continue
+        for suffix in ("ing", "ed", "es", "s"):
+            if token.endswith(suffix) and len(token) - len(suffix) >= 3:
+                token = token[: -len(suffix)]
+                break
+        words.add(token)
+    return words
+
+
+def content_overlap(question: str, evidence: tuple[str, ...]) -> float:
+    """Share of the question's content words that also occur in its evidence quotes."""
+    asked = content_words(question)
+    if not asked:
+        return 0.0
+    return len(asked & content_words(" ".join(evidence))) / len(asked)
+
+
+# --- evidence quotes to character spans -------------------------------------------------
+
+
+def locate_evidence(question: Question, texts: dict[str, str]) -> list[tuple[str, int, int]] | None:
+    """(document, start, end) of every evidence quote, or None when a quote is not found exactly once.
+
+    On the measured snapshot every quote is found once (a unit test checks it). On a
+    newer download of the PDFs some sentences will have changed; those questions are
+    skipped by the evaluation and counted.
+    """
+    if question.document is None:
+        return []
+    text = texts[question.document]
+    spans = []
+    for quote in question.evidence:
+        first = text.find(quote)
+        if first == -1 or text.find(quote, first + 1) != -1:
+            return None
+        spans.append((question.document, first, first + len(quote)))
+    return spans
