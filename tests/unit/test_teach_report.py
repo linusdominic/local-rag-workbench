@@ -189,6 +189,7 @@ def test_the_report_is_written_from_the_numbers(tmp_path: Path) -> None:
                 "from_version": "v000",
                 "version": "v001",
                 "edit_summary": ["quote_first on (reason)"],
+                "diagnosis": "",
                 "edits_dropped": ["instructions for rewrite: 300 tokens, the bound is 200"],
                 "validation_before": {"correct": 50, "questions": 126},
                 "validation_after": {"correct": 60, "questions": 126},
@@ -225,7 +226,8 @@ def test_the_report_is_written_from_the_numbers(tmp_path: Path) -> None:
     text = path.read_text()
     assert "| all questions | 1 of 4 (25.0%) |" in text and "| 3 of 4 (75.0%) |" in text
     assert "2 are correct only after teaching and 0 only before" in text
-    assert "| 1 | any | v000 | quote_first on (reason) | 50 of 126 | 60 of 126 | accepted as v001 | 0.3100 |" in text
+    assert "| 1 | any | v000 | quote_first on | 50 of 126 | 60 of 126 | accepted as v001 | 0.3100 |" in text
+    assert "Of 1 coaching rounds 1 were accepted, 0 rejected." in text
     assert "The first form of the loop" not in text
     assert "Round 1, edits dropped by code: instructions for rewrite" in text
     assert "| total | 3.2100 |" in text and "Claude Opus 5.5 (`claude-opus-5-5`)" in text

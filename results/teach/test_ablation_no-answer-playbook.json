@@ -1,0 +1,4938 @@
+{
+  "generated": "2026-12-01T06:32:51Z",
+  "label": "ablation no-answer-playbook",
+  "split": "test",
+  "playbook": "v004",
+  "cache_used": true,
+  "seconds": 233.9,
+  "summary": {
+    "questions": 106,
+    "accuracy": {
+      "n": 106,
+      "count": 52,
+      "share": 0.4906,
+      "ci95": [
+        0.3962,
+        0.5849
+      ]
+    },
+    "fact_accuracy": {
+      "n": 106,
+      "count": 75,
+      "share": 0.7075,
+      "ci95": [
+        0.6226,
+        0.7925
+      ]
+    },
+    "by_kind": {
+      "exact_term": {
+        "accuracy": {
+          "n": 27,
+          "count": 18,
+          "share": 0.6667,
+          "ci95": [
+            0.4815,
+            0.8519
+          ]
+        },
+        "fact_accuracy": {
+          "n": 27,
+          "count": 24,
+          "share": 0.8889,
+          "ci95": [
+            0.7407,
+            1.0
+          ]
+        }
+      },
+      "paraphrase": {
+        "accuracy": {
+          "n": 34,
+          "count": 9,
+          "share": 0.2647,
+          "ci95": [
+            0.1176,
+            0.4118
+          ]
+        },
+        "fact_accuracy": {
+          "n": 34,
+          "count": 19,
+          "share": 0.5588,
+          "ci95": [
+            0.3824,
+            0.7353
+          ]
+        }
+      },
+      "multi_section": {
+        "accuracy": {
+          "n": 11,
+          "count": 1,
+          "share": 0.0909,
+          "ci95": [
+            0.0,
+            0.2727
+          ]
+        },
+        "fact_accuracy": {
+          "n": 11,
+          "count": 6,
+          "share": 0.5455,
+          "ci95": [
+            0.2727,
+            0.8182
+          ]
+        }
+      },
+      "cross_lingual": {
+        "accuracy": {
+          "n": 14,
+          "count": 7,
+          "share": 0.5,
+          "ci95": [
+            0.2143,
+            0.7857
+          ]
+        },
+        "fact_accuracy": {
+          "n": 14,
+          "count": 9,
+          "share": 0.6429,
+          "ci95": [
+            0.3571,
+            0.8571
+          ]
+        }
+      },
+      "unanswerable": {
+        "accuracy": {
+          "n": 20,
+          "count": 17,
+          "share": 0.85,
+          "ci95": [
+            0.7,
+            1.0
+          ]
+        },
+        "fact_accuracy": {
+          "n": 20,
+          "count": 17,
+          "share": 0.85,
+          "ci95": [
+            0.7,
+            1.0
+          ]
+        }
+      }
+    },
+    "answerable": {
+      "accuracy": {
+        "n": 86,
+        "count": 35,
+        "share": 0.407,
+        "ci95": [
+          0.3023,
+          0.5116
+        ]
+      },
+      "wrongly_refused": 8,
+      "contains_fact": 59,
+      "cited_covering": 39,
+      "fact_without_covering_citation": 24,
+      "flagged": 3
+    },
+    "unanswerable": {
+      "refused": {
+        "n": 20,
+        "count": 17,
+        "share": 0.85,
+        "ci95": [
+          0.7,
+          1.0
+        ]
+      }
+    },
+    "ceilings": {
+      "evidence_in_front": {
+        "n": 86,
+        "count": 61,
+        "share": 0.7093,
+        "ci95": [
+          0.6163,
+          0.8023
+        ]
+      },
+      "accuracy_with_evidence_in_front": {
+        "n": 61,
+        "count": 35,
+        "share": 0.5738,
+        "ci95": [
+          0.459,
+          0.6885
+        ]
+      },
+      "accuracy_if_every_one_were_right": 0.7642
+    }
+  },
+  "cost": {
+    "questions": 106,
+    "latency_ms": {
+      "p50": 1962.1,
+      "p95": 3712.1
+    },
+    "mean_latency_ms": 2203.6,
+    "student_calls_per_question": 1.0,
+    "answer_prompt_tokens": {
+      "mean": 1814.2,
+      "p95": 3823.8
+    },
+    "student_prompt_tokens_per_question": 1814.2,
+    "mean_ms_by_stage": {
+      "embed": 1.1,
+      "generate": 2037.4,
+      "rerank": 11.7,
+      "search": 153.4
+    }
+  },
+  "reruns": [],
+  "rows": [
+    {
+      "id": "et-001",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[2] The default value is 24 hours. The maximum is 168 hours.",
+      "refused_by": null,
+      "citations": [
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 4.085409641265869,
+      "student_calls": 1,
+      "prompt_tokens": 1918,
+      "answer_prompt_tokens": 1918,
+      "completion_tokens": 22,
+      "timings_ms": {
+        "embed": 0.7,
+        "search": 301.7,
+        "rerank": 15.7,
+        "generate": 1688.3
+      },
+      "total_ms": 2006.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the default value of timeoutDurationInHours for CreateModelInvocationJob, and what is the maximum?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14540,
+        14582,
+        21090,
+        14537,
+        12925
+      ]
+    },
+    {
+      "id": "et-003",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] You send a DeleteServiceSpecificCredential request to an IAM endpoint.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 7.539275169372559,
+      "student_calls": 1,
+      "prompt_tokens": 1098,
+      "answer_prompt_tokens": 1098,
+      "completion_tokens": 17,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 90.1,
+        "rerank": 15.8,
+        "generate": 1318.2
+      },
+      "total_ms": 1424.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "To which kind of endpoint do I send a DeleteServiceSpecificCredential request when deleting an Amazon Bedrock API key?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        20929,
+        20927,
+        20925,
+        20926,
+        16794
+      ]
+    },
+    {
+      "id": "et-004",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] Search is served from the Amazon Bedrock web index. [2] Fetch is served from the Amazon Bedrock cache. [3] Search and Fetch are served from the Amazon Bedrock web index and cache respectively. [4] Not in the documents.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 2,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 7.152458667755127,
+      "student_calls": 1,
+      "prompt_tokens": 1022,
+      "answer_prompt_tokens": 1022,
+      "completion_tokens": 55,
+      "timings_ms": {
+        "embed": 1.9,
+        "search": 235.9,
+        "rerank": 12.3,
+        "generate": 1638.5
+      },
+      "total_ms": 1888.6,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What happens to Search and Fetch when external_web_access is set to false in Amazon Bedrock Web Search?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12736,
+        12733,
+        12747,
+        12746,
+        12750
+      ]
+    },
+    {
+      "id": "et-005",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[2] [4] For Converse and ConverseStream calls, you set requestMetadata in the request body for Converse and through the requestMetadata field in the request body for ConverseStream. [4]",
+      "refused_by": null,
+      "citations": [
+        2,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 5.340246677398682,
+      "student_calls": 1,
+      "prompt_tokens": 1165,
+      "answer_prompt_tokens": 1165,
+      "completion_tokens": 45,
+      "timings_ms": {
+        "embed": 2.0,
+        "search": 91.3,
+        "rerank": 10.3,
+        "generate": 1624.3
+      },
+      "total_ms": 1728.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Where do I set requestMetadata for Converse and ConverseStream calls?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14858,
+        12392,
+        14861,
+        14857,
+        12371
+      ]
+    },
+    {
+      "id": "et-006",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] [2] [3] [4] [5] The aws-marketplace:ProductId condition key can be used to control subscription to specific Amazon Bedrock serverless models that have a product ID in AWS Marketplace.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 8.278966903686523,
+      "student_calls": 1,
+      "prompt_tokens": 1694,
+      "answer_prompt_tokens": 1694,
+      "completion_tokens": 47,
+      "timings_ms": {
+        "embed": 1.7,
+        "search": 87.3,
+        "rerank": 8.5,
+        "generate": 2010.0
+      },
+      "total_ms": 2107.6,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What can the aws-marketplace:ProductId condition key be used to control?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12310,
+        12206,
+        12207,
+        12311,
+        12312
+      ]
+    },
+    {
+      "id": "et-008",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[3] [5] The CreateGrantVersion operation is used for activating a grant when distributing model subscriptions through AWS License Manager. [5] After subscribing to a model, a license is automatically created, and then grants are created to share that license with other accounts in your organization. [3] To activate grants programmatically, use the CreateGrantVersion operation as described in the AWS License Manager API Reference.",
+      "refused_by": null,
+      "citations": [
+        3,
+        5
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 2,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 4.523251533508301,
+      "student_calls": 1,
+      "prompt_tokens": 1306,
+      "answer_prompt_tokens": 1306,
+      "completion_tokens": 83,
+      "timings_ms": {
+        "embed": 2.1,
+        "search": 126.4,
+        "rerank": 12.1,
+        "generate": 2374.7
+      },
+      "total_ms": 2515.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the CreateGrantVersion operation used for when distributing model subscriptions through AWS License Manager?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        21014,
+        21002,
+        20991,
+        20975,
+        20947
+      ]
+    },
+    {
+      "id": "et-009",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 9.328493118286133,
+      "student_calls": 1,
+      "prompt_tokens": 1360,
+      "answer_prompt_tokens": 1360,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 5.0,
+        "search": 119.2,
+        "rerank": 12.2,
+        "generate": 1257.3
+      },
+      "total_ms": 1393.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Does Amazon Bedrock support the aws:ResourceTag condition key on bedrock:*MarketplaceModelEndpoint actions?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19466,
+        13576,
+        19467,
+        13578,
+        13535
+      ]
+    },
+    {
+      "id": "et-010",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] Not setting provider_data_share does not cause sharing. [4] Setting provider_data_share does not cause sharing today.",
+      "refused_by": null,
+      "citations": [
+        1,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 8.76510238647461,
+      "student_calls": 1,
+      "prompt_tokens": 1771,
+      "answer_prompt_tokens": 1771,
+      "completion_tokens": 27,
+      "timings_ms": {
+        "embed": 2.7,
+        "search": 155.0,
+        "rerank": 10.6,
+        "generate": 1695.9
+      },
+      "total_ms": 1864.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Does setting the legacy provider_data_share mode cause my content to be shared with a model provider?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        13493,
+        13490,
+        13500,
+        13492,
+        13504
+      ]
+    },
+    {
+      "id": "et-013",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] [2] [4] The PutInvocationStep API stores fine-grained state checkpoints, including text and images, for each interaction.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 6.943675994873047,
+      "student_calls": 1,
+      "prompt_tokens": 1282,
+      "answer_prompt_tokens": 1282,
+      "completion_tokens": 31,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 119.2,
+        "rerank": 7.3,
+        "generate": 1703.0
+      },
+      "total_ms": 1830.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What does the PutInvocationStep API store in Amazon Bedrock session management?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19646,
+        19639,
+        19644,
+        19649,
+        19635
+      ]
+    },
+    {
+      "id": "et-015",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] [2] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 2.2894439697265625,
+      "student_calls": 1,
+      "prompt_tokens": 1394,
+      "answer_prompt_tokens": 1394,
+      "completion_tokens": 12,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 222.0,
+        "rerank": 12.2,
+        "generate": 1135.4
+      },
+      "total_ms": 1370.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which CLI command corresponds to the CreatePromptRouter API?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19399,
+        19400,
+        14991,
+        14981,
+        20991
+      ]
+    },
+    {
+      "id": "et-021",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] env supplies explicit environment values, and env_vars names variables to inherit from the execution environment.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 3.670564651489258,
+      "student_calls": 1,
+      "prompt_tokens": 2611,
+      "answer_prompt_tokens": 2611,
+      "completion_tokens": 22,
+      "timings_ms": {
+        "embed": 2.2,
+        "search": 87.8,
+        "rerank": 6.3,
+        "generate": 2230.9
+      },
+      "total_ms": 2327.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "In the multiple-server configuration of Bedrock Managed Agents, what is the difference between env and env_vars?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19706,
+        28159,
+        33423,
+        34398,
+        33426
+      ]
+    },
+    {
+      "id": "et-022",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] [2] [4] A gateway should avoid calling sts:AssumeRole on every request to prevent exceeding AWS STS request rate quotas and to cache the credentials for the session lifetime.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 4,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 3.1184885501861572,
+      "student_calls": 1,
+      "prompt_tokens": 1088,
+      "answer_prompt_tokens": 1088,
+      "completion_tokens": 42,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 218.4,
+        "rerank": 12.3,
+        "generate": 1811.9
+      },
+      "total_ms": 2043.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Why should a gateway avoid calling sts:AssumeRole on every request?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14826,
+        14885,
+        14837,
+        14840,
+        14897
+      ]
+    },
+    {
+      "id": "et-023",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "Not in the documents. [1] [2]",
+      "refused_by": "model",
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 6.064237117767334,
+      "student_calls": 1,
+      "prompt_tokens": 1587,
+      "answer_prompt_tokens": 1587,
+      "completion_tokens": 12,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 147.4,
+        "rerank": 12.7,
+        "generate": 1301.5
+      },
+      "total_ms": 1462.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "In the reranking permissions policy, to what do I scope the bedrock:Retrieve action?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        21044,
+        21045,
+        21048,
+        21043,
+        21042
+      ]
+    },
+    {
+      "id": "et-024",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] [2] [3] The environment variables are AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, and optionally AWS_SESSION_TOKEN.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 3.5832901000976562,
+      "student_calls": 1,
+      "prompt_tokens": 1615,
+      "answer_prompt_tokens": 1615,
+      "completion_tokens": 30,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 154.9,
+        "rerank": 10.2,
+        "generate": 1841.9
+      },
+      "total_ms": 2007.6,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which environment variables does listing foundation models with curl --aws-sigv4 require?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12173,
+        12176,
+        12174,
+        12266,
+        19772
+      ]
+    },
+    {
+      "id": "et-025",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1][2] A BMA session creation request must include agent.model and role_arn fields to avoid an HTTP 400.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 2,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 2.134786605834961,
+      "student_calls": 1,
+      "prompt_tokens": 1814,
+      "answer_prompt_tokens": 1814,
+      "completion_tokens": 30,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 119.4,
+        "rerank": 10.1,
+        "generate": 1970.2
+      },
+      "total_ms": 2100.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which fields must a BMA session creation request include to avoid an HTTP 400?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19728,
+        19735,
+        19719,
+        28150,
+        19722
+      ]
+    },
+    {
+      "id": "et-028",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1][2] A PaymentInstrument can have the statuses INITIATED, ACTIVE, FAILED, or DELETED.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 5.923094749450684,
+      "student_calls": 1,
+      "prompt_tokens": 1382,
+      "answer_prompt_tokens": 1382,
+      "completion_tokens": 25,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 120.7,
+        "rerank": 12.6,
+        "generate": 1685.1
+      },
+      "total_ms": 1818.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which statuses can a PaymentInstrument have?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        30823,
+        30901,
+        31063,
+        30871,
+        35147
+      ]
+    },
+    {
+      "id": "et-029",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[s1] The s3files:GetAccessPoint permission is required for S3 Files access point validation during agent runtime creation. [2]",
+      "refused_by": null,
+      "citations": [
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 7.116323471069336,
+      "student_calls": 1,
+      "prompt_tokens": 1848,
+      "answer_prompt_tokens": 1848,
+      "completion_tokens": 29,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 137.3,
+        "rerank": 13.2,
+        "generate": 1783.1
+      },
+      "total_ms": 1934.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Why is the s3files:GetAccessPoint permission required for AgentCore Runtime?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        28393,
+        28731,
+        28366,
+        28446,
+        35862
+      ]
+    },
+    {
+      "id": "et-031",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[3] During the first tool call to an MCP server target within a session, the gateway initializes a connection with the target and stores the target’s session ID. Subsequent calls reuse this stored session ID. [5]",
+      "refused_by": null,
+      "citations": [
+        3,
+        5
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 5.616878032684326,
+      "student_calls": 1,
+      "prompt_tokens": 1523,
+      "answer_prompt_tokens": 1523,
+      "completion_tokens": 46,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 102.0,
+        "rerank": 11.3,
+        "generate": 2079.6
+      },
+      "total_ms": 2193.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "During which call does a stateful MCP server return the Mcp-Session-Id header?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        28248,
+        30114,
+        27845,
+        30119,
+        27843
+      ]
+    },
+    {
+      "id": "et-033",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[2] [4] If the registry's KMS key cannot be used, GetRegistry fails if the registry has a custom metadata schema. It cannot decrypt the schema. [4] Also, if the registry's KMS key cannot be used, GetRegistry fails when the registry has a custom metadata schema. It cannot decrypt the existing schema for additive-only validation.",
+      "refused_by": null,
+      "citations": [
+        2,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 4.288085460662842,
+      "student_calls": 1,
+      "prompt_tokens": 1444,
+      "answer_prompt_tokens": 1444,
+      "completion_tokens": 75,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 192.2,
+        "rerank": 16.3,
+        "generate": 2351.5
+      },
+      "total_ms": 2560.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "When does GetRegistry fail if the registry's KMS key cannot be used?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        34631,
+        34228,
+        34722,
+        34632,
+        34179
+      ]
+    },
+    {
+      "id": "et-034",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[2] [3] [4] Batch evaluations return failure insights in the insightResults field of the GetBatchEvaluation response. Each insight describes a pattern, its root causes, and suggested fixes. Amazon Bedrock AgentCore Evaluations now includes the failure analysis evaluator, which finds failures in your agent sessions, determines the root cause of each failure, and groups the findings across sessions into insights.",
+      "refused_by": null,
+      "citations": [
+        2,
+        3,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 2,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 6.247053146362305,
+      "student_calls": 1,
+      "prompt_tokens": 1221,
+      "answer_prompt_tokens": 1221,
+      "completion_tokens": 80,
+      "timings_ms": {
+        "embed": 2.2,
+        "search": 98.8,
+        "rerank": 11.4,
+        "generate": 2440.1
+      },
+      "total_ms": 2552.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What do batch evaluations return in insightResults for the failure analysis evaluator?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        32860,
+        32858,
+        33192,
+        35801,
+        33735
+      ]
+    },
+    {
+      "id": "et-035",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] The root volume is ephemeral and is deleted when the instance terminates. [2] Deleting a volume content is a property of the session, not of the individual agent, so stopping one agent runtime does not delete data.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 4.490387916564941,
+      "student_calls": 1,
+      "prompt_tokens": 1344,
+      "answer_prompt_tokens": 1344,
+      "completion_tokens": 48,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 134.5,
+        "rerank": 17.1,
+        "generate": 1775.2
+      },
+      "total_ms": 1927.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What happens to the volume configured through rootVolume when a Runtime instance terminates?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        35549,
+        35562,
+        27813,
+        27804,
+        35563
+      ]
+    },
+    {
+      "id": "et-036",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] [2] GroundTruth applies to FIXED generation datasets.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 3.471324920654297,
+      "student_calls": 1,
+      "prompt_tokens": 1652,
+      "answer_prompt_tokens": 1652,
+      "completion_tokens": 15,
+      "timings_ms": {
+        "embed": 1.8,
+        "search": 203.9,
+        "rerank": 12.9,
+        "generate": 1539.2
+      },
+      "total_ms": 1757.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "To which kind of dataset generation does groundTruth apply?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        33356,
+        33357,
+        33053,
+        17861,
+        18019
+      ]
+    },
+    {
+      "id": "et-037",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] [2] The strategy field of the --truncation JSON accepts sliding_window, summarization, or none.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 4.970890998840332,
+      "student_calls": 1,
+      "prompt_tokens": 1194,
+      "answer_prompt_tokens": 1194,
+      "completion_tokens": 27,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 98.0,
+        "rerank": 11.6,
+        "generate": 1488.1
+      },
+      "total_ms": 1598.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which values does the strategy field of the --truncation JSON accept for a harness?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27659,
+        27602,
+        27606,
+        27603,
+        27481
+      ]
+    },
+    {
+      "id": "et-040",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[2] CUSTOM_JWT inbound with GATEWAY_IAM_ROLE outbound is used when you want per-user isolation for callers who are not IAM principals. [3] When a gateway uses CUSTOM_JWT inbound authentication in front of a Memory connector target, the gateway validates the token and the token's claims become available to the gateway's access-control policies as principal tags. [4] If a policy allows the request, the gateway forwards it to the Memory data plane under its gateway execution role (the GATEWAY_IAM_ROLE outbound credential mode).",
+      "refused_by": null,
+      "citations": [
+        2,
+        3,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 2,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 5.26597785949707,
+      "student_calls": 1,
+      "prompt_tokens": 1230,
+      "answer_prompt_tokens": 1230,
+      "completion_tokens": 111,
+      "timings_ms": {
+        "embed": 2.2,
+        "search": 163.2,
+        "rerank": 21.8,
+        "generate": 2813.7
+      },
+      "total_ms": 3000.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "For AgentCore Memory access, when is CUSTOM_JWT inbound combined with GATEWAY_IAM_ROLE outbound?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        29132,
+        29129,
+        29150,
+        29152,
+        29131
+      ]
+    },
+    {
+      "id": "et-042",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] Specifying a different kmsKeyArn rotates the key. [1] The service decrypts the data with the old key and re-encrypts it with the new key. [1] The caller must have permissions on both keys. [1] If the old key is unavailable, the update will fail.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 4.702668190002441,
+      "student_calls": 1,
+      "prompt_tokens": 822,
+      "answer_prompt_tokens": 822,
+      "completion_tokens": 66,
+      "timings_ms": {
+        "embed": 2.2,
+        "search": 147.7,
+        "rerank": 13.1,
+        "generate": 1757.5
+      },
+      "total_ms": 1920.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What happens when I specify a different kmsKeyArn for an AgentCore evaluator?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        33441,
+        33299,
+        33213,
+        33611,
+        33530
+      ]
+    },
+    {
+      "id": "et-044",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] The Lambda function implements the get_weather and get_time tools.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 6.527397155761719,
+      "student_calls": 1,
+      "prompt_tokens": 1806,
+      "answer_prompt_tokens": 1806,
+      "completion_tokens": 16,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 306.4,
+        "rerank": 13.0,
+        "generate": 1515.2
+      },
+      "total_ms": 1835.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which tools does the Lambda function in the AgentCore Gateway getting started prerequisites implement?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        29184,
+        29178,
+        31764,
+        29192,
+        29606
+      ]
+    },
+    {
+      "id": "et-045",
+      "kind": "exact_term",
+      "subkind": null,
+      "answer": "[1] [2] auth.credentialName references the ARN of an API key credential provider holding a personal access token for private repos.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 4.2907304763793945,
+      "student_calls": 1,
+      "prompt_tokens": 1362,
+      "answer_prompt_tokens": 1362,
+      "completion_tokens": 30,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 107.6,
+        "rerank": 11.3,
+        "generate": 1657.8
+      },
+      "total_ms": 1777.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "In the Git (HTTPS) skills configuration, what does auth.credentialName reference for a private repository?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27576,
+        27578,
+        27577,
+        34189,
+        34212
+      ]
+    },
+    {
+      "id": "pp-001",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] You can add up to 9 additional URLs by selecting Add Source URLs.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 3,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -0.7761547565460205,
+      "student_calls": 1,
+      "prompt_tokens": 1583,
+      "answer_prompt_tokens": 1583,
+      "completion_tokens": 19,
+      "timings_ms": {
+        "embed": 1.8,
+        "search": 128.7,
+        "rerank": 11.6,
+        "generate": 1427.9
+      },
+      "total_ms": 1570.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "When setting up a site crawler as a data source, how many extra starting addresses may I add beyond the first?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        16073,
+        16078,
+        16414,
+        16074,
+        16079
+      ]
+    },
+    {
+      "id": "pp-003",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[4] Short-term API keys last up to 12 hours. [4] Long-term API keys last until a configured expiration date. Not in the documents.",
+      "refused_by": null,
+      "citations": [
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 4,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -1.3040419816970825,
+      "student_calls": 1,
+      "prompt_tokens": 1485,
+      "answer_prompt_tokens": 1485,
+      "completion_tokens": 35,
+      "timings_ms": {
+        "embed": 3.6,
+        "search": 132.3,
+        "rerank": 9.5,
+        "generate": 1629.2
+      },
+      "total_ms": 1774.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the longest lifetime of the temporary kind of credential string used to call the service?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12831,
+        20329,
+        20946,
+        12817,
+        20322
+      ]
+    },
+    {
+      "id": "pp-005",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[2] [3] [2] The three levels at which enrollment can be configured are project, account, and organization. [3] The final say is with the organization level, as enrollment settings after project and account settings combine.",
+      "refused_by": null,
+      "citations": [
+        2,
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -4.217806339263916,
+      "student_calls": 1,
+      "prompt_tokens": 1087,
+      "answer_prompt_tokens": 1087,
+      "completion_tokens": 49,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 110.8,
+        "rerank": 11.0,
+        "generate": 1813.6
+      },
+      "total_ms": 1935.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "For the special-access programs, which of the three levels at which enrollment can be configured has the final say?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12246,
+        12248,
+        12249,
+        12234,
+        12250
+      ]
+    },
+    {
+      "id": "pp-006",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[3] They are charged at public rates. [3] Without an active grant, they are billed at public rates.",
+      "refused_by": null,
+      "citations": [
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 5,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -1.374211072921753,
+      "student_calls": 1,
+      "prompt_tokens": 1563,
+      "answer_prompt_tokens": 1563,
+      "completion_tokens": 26,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 119.5,
+        "rerank": 10.2,
+        "generate": 1658.9
+      },
+      "total_ms": 1788.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "If I switch off a shared subscription entitlement for a member of my organization, what are they charged when they keep calling the model?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        21031,
+        21024,
+        21032,
+        27655,
+        21030
+      ]
+    },
+    {
+      "id": "pp-008",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[3] [5] OpenAI managed agents do remember things between separate conversations out of the box using long-term memory.",
+      "refused_by": null,
+      "citations": [
+        3,
+        5
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 6,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -0.3093818426132202,
+      "student_calls": 1,
+      "prompt_tokens": 2848,
+      "answer_prompt_tokens": 2848,
+      "completion_tokens": 26,
+      "timings_ms": {
+        "embed": 1.7,
+        "search": 145.2,
+        "rerank": 10.0,
+        "generate": 2498.0
+      },
+      "total_ms": 2655.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Does the OpenAI managed agents offering remember things between separate conversations out of the box?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27405,
+        19657,
+        28747,
+        28758,
+        28150
+      ]
+    },
+    {
+      "id": "pp-010",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] No, traffic to the other endpoint does not count against the same limit.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -1.195284366607666,
+      "student_calls": 1,
+      "prompt_tokens": 2003,
+      "answer_prompt_tokens": 2003,
+      "completion_tokens": 19,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 123.7,
+        "rerank": 10.2,
+        "generate": 2004.6
+      },
+      "total_ms": 2138.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "If I use up my allowance on one of the two inference hostnames, does traffic to the other count against the same limit?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14723,
+        14746,
+        30274,
+        21107,
+        14356
+      ]
+    },
+    {
+      "id": "pp-012",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[5] It is risky to give up too early on a slow generation call because it can lead to missing the first response byte from a destination, causing the gateway to move to the next destination without a response. [5] This can result in the caller receiving an error and a partial response, necessitating a retry.",
+      "refused_by": null,
+      "citations": [
+        5
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -5.4337310791015625,
+      "student_calls": 1,
+      "prompt_tokens": 3871,
+      "answer_prompt_tokens": 3871,
+      "completion_tokens": 66,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 182.0,
+        "rerank": 12.6,
+        "generate": 4042.1
+      },
+      "total_ms": 4237.3,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Why is it risky to give up too early on a slow generation call?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14772,
+        12599,
+        20542,
+        29076,
+        30041
+      ]
+    },
+    {
+      "id": "pp-014",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[2] Before enabling a model in the US government partition, the licence terms have to be accepted by initially blocking model access using Service Control Policies (SCP) or IAM policies, reviewing the EULA terms, and enabling model access through SCP/IAM policies only if you agree to the EULA terms.",
+      "refused_by": null,
+      "citations": [
+        2
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 8,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -1.782312035560608,
+      "student_calls": 1,
+      "prompt_tokens": 1118,
+      "answer_prompt_tokens": 1118,
+      "completion_tokens": 62,
+      "timings_ms": {
+        "embed": 0.8,
+        "search": 168.3,
+        "rerank": 15.2,
+        "generate": 1904.7
+      },
+      "total_ms": 2089.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Before enabling a model in the US government partition, where do the licence terms have to be accepted?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12226,
+        12202,
+        21035,
+        20950,
+        21018
+      ]
+    },
+    {
+      "id": "pp-016",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[6] CloudTrail records API calls including InvokeAgentRuntime, InvokeAgentRuntimeCommand, InvokeAgentRuntimeCommandShell, and control plane operations. Each record includes caller identity, timestamp, source IP address, and response status.\n[7] AgentCore Runtime sends the request ID and input command to your agent’s CloudWatch Logs log group.\n[8] The GenAI Observability dashboard displays per-agent token usage natively.\n[9] Metric filters and alarms provide continuous monitoring.",
+      "refused_by": null,
+      "citations": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "flagged": true,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -3.779350519180298,
+      "student_calls": 1,
+      "prompt_tokens": 1233,
+      "answer_prompt_tokens": 1233,
+      "completion_tokens": 97,
+      "timings_ms": {
+        "embed": 2.2,
+        "search": 141.9,
+        "rerank": 14.8,
+        "generate": 2713.4
+      },
+      "total_ms": 2872.3,
+      "queries": [
+        {
+          "source": "question",
+          "text": "When calls are spread across the whole world, where do the audit and metric records end up?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        31948,
+        31949,
+        31907,
+        28692,
+        31977
+      ]
+    },
+    {
+      "id": "pp-017",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[3] When you remove a managed-agent conversation, copies of documents kept in your own S3 bucket are not deleted. [3]",
+      "refused_by": null,
+      "citations": [
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 0.9045746326446533,
+      "student_calls": 1,
+      "prompt_tokens": 1923,
+      "answer_prompt_tokens": 1923,
+      "completion_tokens": 29,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 161.1,
+        "rerank": 12.3,
+        "generate": 2063.1
+      },
+      "total_ms": 2237.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "When I remove a managed-agent conversation, what happens to documents kept in my own bucket?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19658,
+        19715,
+        19750,
+        28768,
+        19751
+      ]
+    },
+    {
+      "id": "pp-018",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[3] Use the Linux ARM64 executable, including when you deploy from a Mac.",
+      "refused_by": null,
+      "citations": [
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 3,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -0.07080689072608948,
+      "student_calls": 1,
+      "prompt_tokens": 1159,
+      "answer_prompt_tokens": 1159,
+      "completion_tokens": 20,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 229.4,
+        "rerank": 12.8,
+        "generate": 1373.4
+      },
+      "total_ms": 1616.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which processor build of the executable is needed when the agent runs on the hosted runtime, even if I deploy from an Apple laptop?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27760,
+        28217,
+        19671,
+        27956,
+        28063
+      ]
+    },
+    {
+      "id": "pp-020",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[5] For the open-weight GPT family, the stateful response interface is offered on bedrock-mantle. [5]",
+      "refused_by": null,
+      "citations": [
+        5
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -2.614938259124756,
+      "student_calls": 1,
+      "prompt_tokens": 1199,
+      "answer_prompt_tokens": 1199,
+      "completion_tokens": 29,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 186.2,
+        "rerank": 12.0,
+        "generate": 1347.5
+      },
+      "total_ms": 1546.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "For the open-weight GPT family, on which hostname is the stateful response interface offered?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        10036,
+        20614,
+        12208,
+        14798,
+        12420
+      ]
+    },
+    {
+      "id": "pp-022",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[4] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        4
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -4.534381866455078,
+      "student_calls": 1,
+      "prompt_tokens": 908,
+      "answer_prompt_tokens": 908,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 2.1,
+        "search": 159.6,
+        "rerank": 12.2,
+        "generate": 941.2
+      },
+      "total_ms": 1115.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Is the newer inference hostname offered everywhere the service is?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        10104,
+        10279,
+        10094,
+        11840,
+        10112
+      ]
+    },
+    {
+      "id": "pp-023",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[2] [3] 524,288 tokens.",
+      "refused_by": null,
+      "citations": [
+        2,
+        3
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -1.5051867961883545,
+      "student_calls": 1,
+      "prompt_tokens": 1868,
+      "answer_prompt_tokens": 1868,
+      "completion_tokens": 17,
+      "timings_ms": {
+        "embed": 3.9,
+        "search": 85.4,
+        "rerank": 7.7,
+        "generate": 1564.6
+      },
+      "total_ms": 1661.6,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How much text can xAI's flagship take in at once?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        10034,
+        11899,
+        11913,
+        11974,
+        10930
+      ]
+    },
+    {
+      "id": "pp-024",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] 128,000 output tokens.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 1.8807252645492554,
+      "student_calls": 1,
+      "prompt_tokens": 1757,
+      "answer_prompt_tokens": 1757,
+      "completion_tokens": 15,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 169.4,
+        "rerank": 17.4,
+        "generate": 1693.9
+      },
+      "total_ms": 1881.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the largest reply the newest OpenAI flagship can produce?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        10034,
+        11181,
+        10715,
+        10704,
+        10726
+      ]
+    },
+    {
+      "id": "pp-028",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -6.788397789001465,
+      "student_calls": 1,
+      "prompt_tokens": 1376,
+      "answer_prompt_tokens": 1376,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 166.0,
+        "rerank": 11.8,
+        "generate": 1282.1
+      },
+      "total_ms": 1460.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Under the traditional hostname, how is fair sharing of capacity between customers handled?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        28385,
+        14531,
+        27802,
+        28383,
+        28598
+      ]
+    },
+    {
+      "id": "pp-029",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] Up to 100 MB can be sent directly in the request to the sandboxed code runner. [2] For inline upload, the file size can be up to 100 MB.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -2.669924736022949,
+      "student_calls": 1,
+      "prompt_tokens": 1515,
+      "answer_prompt_tokens": 1515,
+      "completion_tokens": 45,
+      "timings_ms": {
+        "embed": 0.9,
+        "search": 114.5,
+        "rerank": 14.5,
+        "generate": 1967.4
+      },
+      "total_ms": 2097.3,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How big a file can be sent directly in the request to the sandboxed code runner?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        31358,
+        19132,
+        20883,
+        20884,
+        20748
+      ]
+    },
+    {
+      "id": "pp-030",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[5] Not at all. Distilled facts are not mentioned in the provided excerpts.",
+      "refused_by": null,
+      "citations": [
+        5
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 62,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -3.5689215660095215,
+      "student_calls": 1,
+      "prompt_tokens": 4393,
+      "answer_prompt_tokens": 4393,
+      "completion_tokens": 19,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 103.3,
+        "rerank": 10.8,
+        "generate": 3812.0
+      },
+      "total_ms": 3926.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How soon after a chat are distilled facts ready to be looked up?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        18096,
+        18686,
+        18390,
+        18433,
+        18218
+      ]
+    },
+    {
+      "id": "pp-031",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[4] [5] By default, a cloud browsing session lasts 15 minutes. [4] After this period, the session automatically terminates. [5] This can last up to 15 seconds due to logging and other process completion.",
+      "refused_by": null,
+      "citations": [
+        4,
+        5
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 5,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -1.762571096420288,
+      "student_calls": 1,
+      "prompt_tokens": 2070,
+      "answer_prompt_tokens": 2070,
+      "completion_tokens": 52,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 116.9,
+        "rerank": 12.2,
+        "generate": 2895.5
+      },
+      "total_ms": 3025.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How long does a cloud browsing session last by default before it shuts itself down?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        33421,
+        31529,
+        31717,
+        28333,
+        31521
+      ]
+    },
+    {
+      "id": "pp-032",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[5] No, the sandbox for running scripts does not come with service-kept persistent disk. [3] It uses session storage, a persistent directory that survives compute termination, for filesystem data.",
+      "refused_by": null,
+      "citations": [
+        5,
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 77,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -2.56781005859375,
+      "student_calls": 1,
+      "prompt_tokens": 1910,
+      "answer_prompt_tokens": 1910,
+      "completion_tokens": 41,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 188.5,
+        "rerank": 15.4,
+        "generate": 2311.1
+      },
+      "total_ms": 2515.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Does the sandbox for running scripts come with service-kept persistent disk the way the agent hosting service does?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27405,
+        28318,
+        28434,
+        35853,
+        28431
+      ]
+    },
+    {
+      "id": "pp-033",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] Not in the documents. [2] Not in the documents. [3] Not in the documents. [5] Not in the documents. Conversation persistence depends on the specific configuration and setup of the agent, which is not detailed in the provided excerpts.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -3.065922737121582,
+      "student_calls": 1,
+      "prompt_tokens": 1522,
+      "answer_prompt_tokens": 1522,
+      "completion_tokens": 55,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 98.6,
+        "rerank": 10.8,
+        "generate": 1993.2
+      },
+      "total_ms": 2103.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What happens to conversation persistence if I build one of the config-driven agents programmatically and say nothing about it?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        29099,
+        29093,
+        28434,
+        28433,
+        18984
+      ]
+    },
+    {
+      "id": "pp-035",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] [2] The gateway charges you for each attempt, so if a routed model call is tried against three backends before one succeeds, the gateway charges you three times.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -2.227968454360962,
+      "student_calls": 1,
+      "prompt_tokens": 1390,
+      "answer_prompt_tokens": 1390,
+      "completion_tokens": 38,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 86.0,
+        "rerank": 7.3,
+        "generate": 1773.1
+      },
+      "total_ms": 1867.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "If a routed model call is tried against three backends before one succeeds, how many times does the gateway charge me?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        30050,
+        30047,
+        30286,
+        30282,
+        30046
+      ]
+    },
+    {
+      "id": "pp-036",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -3.8431081771850586,
+      "student_calls": 1,
+      "prompt_tokens": 3460,
+      "answer_prompt_tokens": 3460,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 210.0,
+        "rerank": 15.8,
+        "generate": 2669.4
+      },
+      "total_ms": 2895.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "In a multi-process web app, does each one get the pre-start invocation?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14596,
+        14575,
+        18984,
+        14356,
+        20236
+      ]
+    },
+    {
+      "id": "pp-037",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[5] Once you have exercised the thing you built, the traces can take about 15 to 20 minutes to become searchable for an optimization run.",
+      "refused_by": null,
+      "citations": [
+        5
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -3.9548158645629883,
+      "student_calls": 1,
+      "prompt_tokens": 938,
+      "answer_prompt_tokens": 938,
+      "completion_tokens": 34,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 133.8,
+        "rerank": 10.8,
+        "generate": 1736.3
+      },
+      "total_ms": 1881.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Once I have exercised the thing I built, how long until its traces are ready for an optimization run?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        34827,
+        15217,
+        35873,
+        15059,
+        14910
+      ]
+    },
+    {
+      "id": "pp-042",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[5] Modify an agent by choosing the tab for your preferred method, then following the steps. [1] Use the SDK when you need to override the tools for one invocation without changing the deployed harness.",
+      "refused_by": null,
+      "citations": [
+        5,
+        1
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -2.18088960647583,
+      "student_calls": 1,
+      "prompt_tokens": 1230,
+      "answer_prompt_tokens": 1230,
+      "completion_tokens": 43,
+      "timings_ms": {
+        "embed": 0.7,
+        "search": 200.9,
+        "rerank": 12.2,
+        "generate": 1758.3
+      },
+      "total_ms": 1972.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How can I change an agent's instructions without shipping new code?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        34817,
+        27512,
+        28185,
+        19329,
+        19003
+      ]
+    },
+    {
+      "id": "pp-044",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] Not necessarily, as AWS Agent Registry supports private connectivity through AWS PrivateLink, allowing machines in your private network to access the catalog without needing internet-routable addresses.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 0.7281413078308105,
+      "student_calls": 1,
+      "prompt_tokens": 1223,
+      "answer_prompt_tokens": 1223,
+      "completion_tokens": 37,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 147.0,
+        "rerank": 8.0,
+        "generate": 1698.2
+      },
+      "total_ms": 1853.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Do machines in my private network need internet-routable addresses to reach the agent catalog?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        34569,
+        34181,
+        35814,
+        35349,
+        33791
+      ]
+    },
+    {
+      "id": "pp-045",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] You should use the Web Search Tool connector.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 3,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -1.9847021102905273,
+      "student_calls": 1,
+      "prompt_tokens": 2054,
+      "answer_prompt_tokens": 2054,
+      "completion_tokens": 13,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 175.6,
+        "rerank": 10.2,
+        "generate": 1637.2
+      },
+      "total_ms": 1823.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What should I use for internet lookups in the US government west Region where the native feature is missing?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        16261,
+        12740,
+        31740,
+        11437,
+        15093
+      ]
+    },
+    {
+      "id": "pp-046",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] The caller should send a retry request with the same beta flags as the refused request. [1]",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -2.428271770477295,
+      "student_calls": 1,
+      "prompt_tokens": 2768,
+      "answer_prompt_tokens": 2768,
+      "completion_tokens": 24,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 182.3,
+        "rerank": 12.0,
+        "generate": 2353.3
+      },
+      "total_ms": 2548.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What should the caller do when the stateful tool server has dropped its context and replies not found?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12591,
+        12662,
+        29923,
+        12696,
+        19344
+      ]
+    },
+    {
+      "id": "pp-047",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[2] Agent-to-agent servers report failures in JSON-RPC 2.0.",
+      "refused_by": null,
+      "citations": [
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 15,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": -2.9679062366485596,
+      "student_calls": 1,
+      "prompt_tokens": 1818,
+      "answer_prompt_tokens": 1818,
+      "completion_tokens": 19,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 132.7,
+        "rerank": 13.6,
+        "generate": 1623.8
+      },
+      "total_ms": 1770.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "In what wire format do agent-to-agent servers report failures?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        28291,
+        27817,
+        32377,
+        34381,
+        33779
+      ]
+    },
+    {
+      "id": "pp-048",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] An image-building tool is required when invoking Amazon Titan Image Generator on Amazon Bedrock Runtime. [2] This is evident from the code examples provided, which involve invoking the model to generate images.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -5.928553581237793,
+      "student_calls": 1,
+      "prompt_tokens": 4118,
+      "answer_prompt_tokens": 4118,
+      "completion_tokens": 43,
+      "timings_ms": {
+        "embed": 2.6,
+        "search": 193.5,
+        "rerank": 10.7,
+        "generate": 4030.7
+      },
+      "total_ms": 4237.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "When is an image-building tool actually required on my laptop?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19952,
+        20399,
+        12354,
+        20407,
+        20405
+      ]
+    },
+    {
+      "id": "pp-049",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] [2] [4] [5] Run `agentcore remove all --yes` and then `agentcore deploy --yes`. Make sure to delete the resources permanently as they are not deleted by the deploy command.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -1.4740970134735107,
+      "student_calls": 1,
+      "prompt_tokens": 1149,
+      "answer_prompt_tokens": 1149,
+      "completion_tokens": 48,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 154.3,
+        "rerank": 14.4,
+        "generate": 1674.8
+      },
+      "total_ms": 1843.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I tear down everything that a project put into my account?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27434,
+        30412,
+        31010,
+        30888,
+        28161
+      ]
+    },
+    {
+      "id": "pp-052",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 34,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -2.9828858375549316,
+      "student_calls": 1,
+      "prompt_tokens": 3928,
+      "answer_prompt_tokens": 3928,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 176.6,
+        "rerank": 12.4,
+        "generate": 3115.3
+      },
+      "total_ms": 3304.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Does the evaluator that looks for what went wrong examine every part of an enormous conversation?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        32821,
+        32851,
+        32858,
+        32855,
+        28807
+      ]
+    },
+    {
+      "id": "pp-053",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] FileDatasetProvider loads a Dataset from a JSON or JSONL file. The format is selected by file extension (\".jsonl\" → JSONL, otherwise JSON).",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -2.734372615814209,
+      "student_calls": 1,
+      "prompt_tokens": 1175,
+      "answer_prompt_tokens": 1175,
+      "completion_tokens": 37,
+      "timings_ms": {
+        "embed": 1.5,
+        "search": 232.4,
+        "rerank": 8.2,
+        "generate": 1528.6
+      },
+      "total_ms": 1770.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How does the dataset loader decide which of the two file layouts it is reading?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        35077,
+        33330,
+        33253,
+        33317,
+        33329
+      ]
+    },
+    {
+      "id": "pp-055",
+      "kind": "paraphrase",
+      "subkind": null,
+      "answer": "[1] Each allow-or-deny outcome is recorded in an audit log. [1]",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -1.9579157829284668,
+      "student_calls": 1,
+      "prompt_tokens": 1557,
+      "answer_prompt_tokens": 1557,
+      "completion_tokens": 20,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 104.4,
+        "rerank": 8.7,
+        "generate": 1439.2
+      },
+      "total_ms": 1552.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Where is each allow-or-deny outcome recorded so that auditors can review it?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        34594,
+        13739,
+        34228,
+        34607,
+        31919
+      ]
+    },
+    {
+      "id": "ms-002",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[5] The default timeout of a batch inference job is 24 hours. [1] Each line of the input file contains a recordId and modelInput field.",
+      "refused_by": null,
+      "citations": [
+        5,
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 5,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 3.1339316368103027,
+      "student_calls": 1,
+      "prompt_tokens": 1415,
+      "answer_prompt_tokens": 1415,
+      "completion_tokens": 36,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 132.9,
+        "rerank": 12.8,
+        "generate": 1834.1
+      },
+      "total_ms": 1980.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the default timeout of a batch inference job, and which two fields does each line of the input file contain?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14582,
+        14540,
+        21090,
+        14537,
+        14557
+      ]
+    },
+    {
+      "id": "ms-003",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[1] The bedrock-mantle endpoint does not share quotas with the bedrock-runtime endpoint. [1] When a request is admitted, the input-token check includes the input tokens plus the requested max_tokens value.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 13,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 5.96066951751709,
+      "student_calls": 1,
+      "prompt_tokens": 1332,
+      "answer_prompt_tokens": 1332,
+      "completion_tokens": 46,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 144.7,
+        "rerank": 13.2,
+        "generate": 1733.3
+      },
+      "total_ms": 1891.6,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Are bedrock-mantle quotas shared with bedrock-runtime, and what does the input-token check include when a bedrock-mantle request is admitted?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14807,
+        14809,
+        14755,
+        14749,
+        14806
+      ]
+    },
+    {
+      "id": "ms-005",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[1] BMA session operations use the path `/openai/v1/agents/sessions`.\n\n[2] A self-hosted exec server needs `bedrock-mantle:RegisterEnvironment` and `bedrock-mantle:ConnectEnvironment` permissions.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 3.4160547256469727,
+      "student_calls": 1,
+      "prompt_tokens": 2506,
+      "answer_prompt_tokens": 2506,
+      "completion_tokens": 53,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 96.3,
+        "rerank": 10.9,
+        "generate": 2912.5
+      },
+      "total_ms": 3020.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which path do BMA session operations use, and which two bedrock-mantle permissions does a self-hosted exec server need?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19713,
+        19676,
+        28150,
+        28149,
+        19717
+      ]
+    },
+    {
+      "id": "ms-006",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[1] Requests that do not name a project are associated with the default project in your AWS account. [1] A project can still be listed for 30 days after it has been archived.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 5,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 2.6566498279571533,
+      "student_calls": 1,
+      "prompt_tokens": 1027,
+      "answer_prompt_tokens": 1027,
+      "completion_tokens": 42,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 283.1,
+        "rerank": 12.2,
+        "generate": 1705.6
+      },
+      "total_ms": 2001.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What happens to requests that do not name a project, and for how many days after archiving can a project still be listed?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12791,
+        12773,
+        12815,
+        12305,
+        12801
+      ]
+    },
+    {
+      "id": "ms-007",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[1] [2] Setting external_web_access to false keeps retrieval within the AWS boundary and prevents data from reaching the external internet. [2] The documents do not mention the acceptance of country codes for user location.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 6,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 5.12959098815918,
+      "student_calls": 1,
+      "prompt_tokens": 1051,
+      "answer_prompt_tokens": 1051,
+      "completion_tokens": 45,
+      "timings_ms": {
+        "embed": 0.9,
+        "search": 95.7,
+        "rerank": 10.3,
+        "generate": 1683.7
+      },
+      "total_ms": 1790.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "In Amazon Bedrock Web Search, what does setting external_web_access to false do, and is the country code UK accepted for the user location?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12736,
+        12733,
+        12750,
+        12747,
+        12751
+      ]
+    },
+    {
+      "id": "ms-008",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[1] [2] [3] StopRuntimeSession returns RetryableConflictException (HTTP 409) when a session is still being provisioned or torn down. A2A servers return errors as standard JSON-RPC 2.0 error responses.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 2,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 3.5363147258758545,
+      "student_calls": 1,
+      "prompt_tokens": 1537,
+      "answer_prompt_tokens": 1537,
+      "completion_tokens": 55,
+      "timings_ms": {
+        "embed": 0.9,
+        "search": 129.5,
+        "rerank": 16.0,
+        "generate": 2014.8
+      },
+      "total_ms": 2161.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What does StopRuntimeSession return while a session is still being provisioned, and in what format do A2A servers return errors?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        28357,
+        27873,
+        27875,
+        28287,
+        28356
+      ]
+    },
+    {
+      "id": "ms-009",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[2] [1] When the memory configuration is omitted, managed memory is provisioned. [1] The summarization truncation strategy can be set, and it currently uses the harness model.",
+      "refused_by": null,
+      "citations": [
+        2,
+        1
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 18,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 4.269432067871094,
+      "student_calls": 1,
+      "prompt_tokens": 1150,
+      "answer_prompt_tokens": 1150,
+      "completion_tokens": 41,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 130.6,
+        "rerank": 12.0,
+        "generate": 1499.5
+      },
+      "total_ms": 1642.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "For an AgentCore harness, what kind of memory is provisioned when the memory configuration is omitted, and which truncation strategies can be set?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27603,
+        27590,
+        27605,
+        27604,
+        27602
+      ]
+    },
+    {
+      "id": "ms-010",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[1] Cedar validation checks that policies are syntactically correct and comply with the schema. [1] In the key policy, the kms:ViaService value follows the format bedrock-agentcore.REGION.amazonaws.com , where REGION is the AWS Region where your policy engine is created.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 2,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 5.28870964050293,
+      "student_calls": 1,
+      "prompt_tokens": 1472,
+      "answer_prompt_tokens": 1472,
+      "completion_tokens": 59,
+      "timings_ms": {
+        "embed": 2.4,
+        "search": 105.3,
+        "rerank": 15.0,
+        "generate": 2077.5
+      },
+      "total_ms": 2200.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "In Policy in AgentCore, what does Cedar validation check, and what format does the kms:ViaService value follow in the key policy?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        32519,
+        32052,
+        32314,
+        32277,
+        32522
+      ]
+    },
+    {
+      "id": "ms-011",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[1] [3] The example policy you can attach to the VPC endpoint to only allow it to access the specified bucket restricts access to the S3 bucket. [2] Each outbound attempt the gateway makes counts as a gateway invocation and is billed at gateway rates. A request that falls back across multiple destinations therefore counts as one gateway invocation for each attempt.",
+      "refused_by": null,
+      "citations": [
+        1,
+        3,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 2,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 4.992014408111572,
+      "student_calls": 1,
+      "prompt_tokens": 1382,
+      "answer_prompt_tokens": 1382,
+      "completion_tokens": 75,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 249.4,
+        "rerank": 12.0,
+        "generate": 2265.6
+      },
+      "total_ms": 2527.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which example policy lets a gateway service role read a tool definition from Amazon S3, and how are fallback attempts counted for gateway billing?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        29582,
+        30050,
+        30047,
+        13484,
+        35372
+      ]
+    },
+    {
+      "id": "ms-013",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[5] S3 Files and EFS access points need platform version V2 on AgentCore Runtime.\n[2] To validate an S3 Files access point, the execution role needs the S3 Files endpoint permission.",
+      "refused_by": null,
+      "citations": [
+        5,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": 7,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 6.653947830200195,
+      "student_calls": 1,
+      "prompt_tokens": 1780,
+      "answer_prompt_tokens": 1780,
+      "completion_tokens": 45,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 106.7,
+        "rerank": 10.6,
+        "generate": 2147.6
+      },
+      "total_ms": 2265.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which platform version do S3 Files and EFS access points need on AgentCore Runtime, and which permission is required to validate an S3 Files access point?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        28446,
+        28366,
+        28360,
+        28388,
+        28442
+      ]
+    },
+    {
+      "id": "ms-017",
+      "kind": "multi_section",
+      "subkind": null,
+      "answer": "[5] Amazon Bedrock supports two endpoints. [1] It provides five main API patterns.",
+      "refused_by": null,
+      "citations": [
+        5,
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 4,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 7.614278316497803,
+      "student_calls": 1,
+      "prompt_tokens": 1132,
+      "answer_prompt_tokens": 1132,
+      "completion_tokens": 21,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 85.8,
+        "rerank": 12.7,
+        "generate": 1401.1
+      },
+      "total_ms": 1499.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How many endpoints does Amazon Bedrock support, and how many main API patterns does it provide to perform inference?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12324,
+        14805,
+        12314,
+        12016,
+        11991
+      ]
+    },
+    {
+      "id": "xl-001",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[2] Este campo especifica los parámetros de inferencia comunes que se utilizan en todos los modelos. [2] Estos parámetros influyen en la generación de la respuesta.",
+      "refused_by": null,
+      "citations": [
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 3,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 3.633629322052002,
+      "student_calls": 1,
+      "prompt_tokens": 1809,
+      "answer_prompt_tokens": 1809,
+      "completion_tokens": 44,
+      "timings_ms": {
+        "embed": 0.7,
+        "search": 154.5,
+        "rerank": 7.5,
+        "generate": 2159.1
+      },
+      "total_ms": 2321.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Para qué sirve el campo inferenceConfig en una solicitud de la API Converse?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12371,
+        12385,
+        12370,
+        12389,
+        12408
+      ]
+    },
+    {
+      "id": "xl-003",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[2] [4] Se recomienda usar el método de la API para generar una clave de API de longue durée. Para la creación de una clave de API de longue durée, se utilizan operaciones de AWS Identity and Access Management API.",
+      "refused_by": null,
+      "citations": [
+        2,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 5.673899173736572,
+      "student_calls": 1,
+      "prompt_tokens": 1397,
+      "answer_prompt_tokens": 1397,
+      "completion_tokens": 54,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 129.5,
+        "rerank": 11.6,
+        "generate": 2125.3
+      },
+      "total_ms": 2266.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué método se recomienda para generar una clave de API de Amazon Bedrock?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        20895,
+        20898,
+        20896,
+        20899,
+        20329
+      ]
+    },
+    {
+      "id": "xl-005",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] [2] [4]",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        4
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 6.792229652404785,
+      "student_calls": 1,
+      "prompt_tokens": 1182,
+      "answer_prompt_tokens": 1182,
+      "completion_tokens": 10,
+      "timings_ms": {
+        "embed": 0.7,
+        "search": 122.5,
+        "rerank": 9.0,
+        "generate": 988.0
+      },
+      "total_ms": 1120.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Cuáles son los dos endpoints que admite Amazon Bedrock?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12016,
+        14805,
+        12316,
+        12314,
+        21110
+      ]
+    },
+    {
+      "id": "xl-006",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] [2] [3] BMA usó rutas de sesión en el endpoint regional bedrock-mantle. Las rutas de sesión incluyen /openai/v1/agents/sessions para crear una sesión, /openai/v1/agents/sessions/{session_id} para recuperar una sesión y /openai/v1/agents/sessions/{session_id}/events para enviar eventos.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -0.1879258155822754,
+      "student_calls": 1,
+      "prompt_tokens": 2355,
+      "answer_prompt_tokens": 2355,
+      "completion_tokens": 86,
+      "timings_ms": {
+        "embed": 2.1,
+        "search": 123.9,
+        "rerank": 8.2,
+        "generate": 3176.4
+      },
+      "total_ms": 3310.6,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué ruta usan las operaciones de sesión de BMA?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19660,
+        28150,
+        19717,
+        19716,
+        28149
+      ]
+    },
+    {
+      "id": "xl-008",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] [2] You must select a model before you can optimize a prompt. With selective optimization, you control which sections of your prompt can be modified.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 1.3378592729568481,
+      "student_calls": 1,
+      "prompt_tokens": 1392,
+      "answer_prompt_tokens": 1392,
+      "completion_tokens": 34,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 130.5,
+        "rerank": 10.1,
+        "generate": 1811.3
+      },
+      "total_ms": 1952.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué hay que seleccionar antes de poder optimizar un prompt?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        18890,
+        14957,
+        14902,
+        18891,
+        14904
+      ]
+    },
+    {
+      "id": "xl-009",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] En AWS GovCloud (US) hay que habilitar el acceso a los modelos de terceros en la cuenta GovCloud y en la cuenta comercial enlazada.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 5.085416793823242,
+      "student_calls": 1,
+      "prompt_tokens": 1304,
+      "answer_prompt_tokens": 1304,
+      "completion_tokens": 39,
+      "timings_ms": {
+        "embed": 1.0,
+        "search": 97.5,
+        "rerank": 11.5,
+        "generate": 1735.8
+      },
+      "total_ms": 1845.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "En AWS GovCloud (US), ¿en qué cuentas hay que habilitar el acceso a los modelos de terceros?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12224,
+        12225,
+        12226,
+        12227,
+        12037
+      ]
+    },
+    {
+      "id": "xl-010",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] Not in the documents.\n[2] Not in the documents.\n[3] Not in the documents.\n[4] Not in the documents.\n[5] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 4.068360328674316,
+      "student_calls": 1,
+      "prompt_tokens": 1744,
+      "answer_prompt_tokens": 1744,
+      "completion_tokens": 41,
+      "timings_ms": {
+        "embed": 2.1,
+        "search": 136.2,
+        "rerank": 12.1,
+        "generate": 1935.0
+      },
+      "total_ms": 2085.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué versión mínima de curl se necesita para usar --aws-sigv4 al listar los modelos fundacionales?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12173,
+        12174,
+        12464,
+        12266,
+        19772
+      ]
+    },
+    {
+      "id": "xl-014",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[2][4] El tamaño máximo para archivos subidos a Amazon S3 mediante comandos de terminal es de 5 GB.",
+      "refused_by": null,
+      "citations": [
+        2,
+        4
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": false,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": true,
+      "best_rerank_score": 5.057267665863037,
+      "student_calls": 1,
+      "prompt_tokens": 1855,
+      "answer_prompt_tokens": 1855,
+      "completion_tokens": 29,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 137.5,
+        "rerank": 11.3,
+        "generate": 1828.1
+      },
+      "total_ms": 1977.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué tamaño máximo puede tener un archivo subido a Amazon S3 mediante comandos de terminal en el Code Interpreter?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        31358,
+        19132,
+        31405,
+        19126,
+        35725
+      ]
+    },
+    {
+      "id": "xl-015",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] [3] You need to instrument your agent code using the AWS Distro for Open Telemetry (ADOT). Additionally, with AgentCore, you can gather span and trace data as well as custom metrics emitted from your agent code.",
+      "refused_by": null,
+      "citations": [
+        1,
+        3
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 2.9056692123413086,
+      "student_calls": 1,
+      "prompt_tokens": 1021,
+      "answer_prompt_tokens": 1021,
+      "completion_tokens": 51,
+      "timings_ms": {
+        "embed": 0.8,
+        "search": 128.3,
+        "rerank": 10.7,
+        "generate": 1644.4
+      },
+      "total_ms": 1784.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Con qué hay que instrumentar el código del agente para recopilar datos de trazas?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        31841,
+        31848,
+        31808,
+        32547,
+        31868
+      ]
+    },
+    {
+      "id": "xl-017",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] [2] You can use the AgentCore console to create and manage the AgentCore services that your agent code uses. [2] To test an agent, you can sign in to the AWS Management Console with an IAM identity that has permissions to use the Amazon Bedrock console, open the Amazon Bedrock console, and select Agents from the left navigation pane.",
+      "refused_by": null,
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 4.180102348327637,
+      "student_calls": 1,
+      "prompt_tokens": 1031,
+      "answer_prompt_tokens": 1031,
+      "completion_tokens": 76,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 136.1,
+        "rerank": 13.5,
+        "generate": 2057.1
+      },
+      "total_ms": 2207.3,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Dónde se puede probar un agente dentro de la consola de AgentCore?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27442,
+        19156,
+        27947,
+        33697,
+        32010
+      ]
+    },
+    {
+      "id": "xl-018",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] Los resúmenes de motores de políticas y de políticas omiten el contenido encriptado. [1] Los resúmenes de políticas no incluyen la definición, que es el contenido encriptado.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -2.98325514793396,
+      "student_calls": 1,
+      "prompt_tokens": 1943,
+      "answer_prompt_tokens": 1943,
+      "completion_tokens": 53,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 109.1,
+        "rerank": 13.4,
+        "generate": 2316.6
+      },
+      "total_ms": 2439.5,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué omiten los resúmenes de motores de políticas y de políticas?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        32351,
+        32540,
+        32537,
+        31923,
+        32536
+      ]
+    },
+    {
+      "id": "xl-020",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] A harness endpoint that you create with CreateHarnessEndpoint, and the Runtime endpoint that AgentCore creates for it, get only the tags that you specify in that request, not the harness tags.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 3.5797946453094482,
+      "student_calls": 1,
+      "prompt_tokens": 1257,
+      "answer_prompt_tokens": 1257,
+      "completion_tokens": 42,
+      "timings_ms": {
+        "embed": 0.7,
+        "search": 148.4,
+        "rerank": 10.6,
+        "generate": 1601.0
+      },
+      "total_ms": 1760.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué etiquetas recibe un endpoint de harness creado con CreateHarnessEndpoint?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27661,
+        27668,
+        27660,
+        27709,
+        27657
+      ]
+    },
+    {
+      "id": "xl-022",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] AgentCore Memory aborda el desafío fundamental de la IA agéntica: la statelessness. Sin la capacidad de memoria, los agentes de IA tratan cada interacción como una nueva instancia con no conocimiento de las conversaciones anteriores. AgentCore Memory proporciona esta capacidad crítica, permitiendo que el agente construya una comprensión coherente de los usuarios a lo largo del tiempo.",
+      "refused_by": null,
+      "citations": [
+        1
+      ],
+      "flagged": false,
+      "contains_fact": true,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 5.104836463928223,
+      "student_calls": 1,
+      "prompt_tokens": 2310,
+      "answer_prompt_tokens": 2310,
+      "completion_tokens": 91,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 129.2,
+        "rerank": 12.5,
+        "generate": 3460.4
+      },
+      "total_ms": 3602.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué desafío fundamental de la IA agéntica aborda AgentCore Memory?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        28747,
+        27405,
+        29081,
+        29089,
+        28751
+      ]
+    },
+    {
+      "id": "xl-023",
+      "kind": "cross_lingual",
+      "subkind": null,
+      "answer": "[1] [2] [5]",
+      "refused_by": null,
+      "citations": [
+        1,
+        2,
+        5
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": true,
+      "evidence_in_front": true,
+      "evidence_rank": 1,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 6.456116676330566,
+      "student_calls": 1,
+      "prompt_tokens": 1415,
+      "answer_prompt_tokens": 1415,
+      "completion_tokens": 10,
+      "timings_ms": {
+        "embed": 0.6,
+        "search": 188.2,
+        "rerank": 11.5,
+        "generate": 1475.6
+      },
+      "total_ms": 1675.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "¿Qué política de ejemplo se puede adjuntar al rol de servicio del gateway para acceder a un bucket de Amazon S3?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        29582,
+        13486,
+        13716,
+        13484,
+        35372
+      ]
+    },
+    {
+      "id": "un-002",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -1.6759250164031982,
+      "student_calls": 1,
+      "prompt_tokens": 2927,
+      "answer_prompt_tokens": 2927,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 109.1,
+        "rerank": 11.5,
+        "generate": 2358.6
+      },
+      "total_ms": 2479.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the default visibility timeout of an Amazon SQS queue?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14489,
+        30112,
+        14490,
+        19732,
+        14537
+      ]
+    },
+    {
+      "id": "un-003",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "[5] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        5
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 1.77811861038208,
+      "student_calls": 1,
+      "prompt_tokens": 1423,
+      "answer_prompt_tokens": 1423,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.7,
+        "search": 280.7,
+        "rerank": 11.3,
+        "generate": 1542.4
+      },
+      "total_ms": 1835.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the capital of Australia?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        10551,
+        10307,
+        10263,
+        10530,
+        10476
+      ]
+    },
+    {
+      "id": "un-005",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -2.993473768234253,
+      "student_calls": 1,
+      "prompt_tokens": 4326,
+      "answer_prompt_tokens": 4326,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 2.3,
+        "search": 176.6,
+        "rerank": 11.7,
+        "generate": 3464.4
+      },
+      "total_ms": 3655.0,
+      "queries": [
+        {
+          "source": "question",
+          "text": "At what temperature does water boil at sea level?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19896,
+        19917,
+        12497,
+        27524,
+        19838
+      ]
+    },
+    {
+      "id": "un-007",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "[3] You can create a pivot table in Microsoft Excel by using the \"Create Pivot Table\" feature. [3] This feature allows you to summarize, analyze, explore, and present your data from a pivot table. [3] To create a pivot table, select your data, go to the \"Insert\" tab, and click on \"Pivot Table.\" [3] Then, choose where you want to place the pivot table and click \"OK.\" [3] Afterward, you can drag fields to the \"Rows,\" \"Columns,\" \"Values,\" and \"Filters\" areas to customize your pivot table.",
+      "refused_by": null,
+      "citations": [
+        3
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": -5.008569717407227,
+      "student_calls": 1,
+      "prompt_tokens": 3650,
+      "answer_prompt_tokens": 3650,
+      "completion_tokens": 126,
+      "timings_ms": {
+        "embed": 1.9,
+        "search": 197.4,
+        "rerank": 10.9,
+        "generate": 5086.1
+      },
+      "total_ms": 5296.3,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I create a pivot table in Microsoft Excel?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        29312,
+        13250,
+        15109,
+        29307,
+        19270
+      ]
+    },
+    {
+      "id": "un-008",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "[5] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        5
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -4.202662467956543,
+      "student_calls": 1,
+      "prompt_tokens": 1590,
+      "answer_prompt_tokens": 1590,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.8,
+        "search": 297.5,
+        "rerank": 10.2,
+        "generate": 1265.2
+      },
+      "total_ms": 1573.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What does the VACUUM command do in Amazon Redshift?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        16557,
+        16564,
+        16567,
+        16566,
+        16553
+      ]
+    },
+    {
+      "id": "un-009",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "Not in the documents. [5]",
+      "refused_by": "model",
+      "citations": [
+        5
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -4.749724388122559,
+      "student_calls": 1,
+      "prompt_tokens": 1376,
+      "answer_prompt_tokens": 1376,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 85.3,
+        "rerank": 9.8,
+        "generate": 1294.4
+      },
+      "total_ms": 1389.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the speed of light in a vacuum?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        15133,
+        12846,
+        10314,
+        10392,
+        10122
+      ]
+    },
+    {
+      "id": "un-010",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "Not in the documents. [5]",
+      "refused_by": "model",
+      "citations": [
+        5
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -3.7253050804138184,
+      "student_calls": 1,
+      "prompt_tokens": 3682,
+      "answer_prompt_tokens": 3682,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 3.6,
+        "search": 218.2,
+        "rerank": 9.6,
+        "generate": 2960.4
+      },
+      "total_ms": 3191.7,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How many read replicas can an Amazon Aurora cluster have?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        12753,
+        14773,
+        13652,
+        35706,
+        11239
+      ]
+    },
+    {
+      "id": "un-012",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "[5] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        5
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -2.148819923400879,
+      "student_calls": 1,
+      "prompt_tokens": 3601,
+      "answer_prompt_tokens": 3601,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.9,
+        "search": 153.6,
+        "rerank": 11.1,
+        "generate": 2826.5
+      },
+      "total_ms": 2992.1,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the highest mountain on Earth?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19434,
+        19921,
+        12114,
+        16867,
+        12069
+      ]
+    },
+    {
+      "id": "un-013",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "[1] [2] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1,
+        2
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -3.7764906883239746,
+      "student_calls": 1,
+      "prompt_tokens": 3658,
+      "answer_prompt_tokens": 3658,
+      "completion_tokens": 12,
+      "timings_ms": {
+        "embed": 0.7,
+        "search": 138.9,
+        "rerank": 11.3,
+        "generate": 2878.3
+      },
+      "total_ms": 3029.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How does photosynthesis work?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        31398,
+        31396,
+        19936,
+        13083,
+        19934
+      ]
+    },
+    {
+      "id": "un-016",
+      "kind": "unanswerable",
+      "subkind": "outside",
+      "answer": "Not in the documents. [1]",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -2.4072513580322266,
+      "student_calls": 1,
+      "prompt_tokens": 2147,
+      "answer_prompt_tokens": 2147,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.9,
+        "search": 202.6,
+        "rerank": 10.6,
+        "generate": 1675.2
+      },
+      "total_ms": 1889.3,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I create an Amazon Lightsail instance?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27980,
+        19479,
+        30389,
+        20989,
+        28539
+      ]
+    },
+    {
+      "id": "un-018",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 0.28081244230270386,
+      "student_calls": 1,
+      "prompt_tokens": 1600,
+      "answer_prompt_tokens": 1600,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 2.6,
+        "search": 124.8,
+        "rerank": 10.8,
+        "generate": 1493.4
+      },
+      "total_ms": 1631.6,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What is the import path of the AgentCore SDK for Go?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        18937,
+        28054,
+        28057,
+        29505,
+        28035
+      ]
+    },
+    {
+      "id": "un-020",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "[5] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        5
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -1.583839774131775,
+      "student_calls": 1,
+      "prompt_tokens": 2267,
+      "answer_prompt_tokens": 2267,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 2.2,
+        "search": 104.8,
+        "rerank": 10.4,
+        "generate": 1902.9
+      },
+      "total_ms": 2020.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I switch AgentCore Browser to the WebKit engine?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        29923,
+        29192,
+        31516,
+        31509,
+        34908
+      ]
+    },
+    {
+      "id": "un-021",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "[4] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        4
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -2.0541367530822754,
+      "student_calls": 1,
+      "prompt_tokens": 2375,
+      "answer_prompt_tokens": 2375,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 2.1,
+        "search": 219.0,
+        "rerank": 10.2,
+        "generate": 2143.6
+      },
+      "total_ms": 2374.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I turn on dark mode in the AgentCore console?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        28235,
+        30081,
+        28238,
+        34846,
+        33719
+      ]
+    },
+    {
+      "id": "un-022",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 0.33925244212150574,
+      "student_calls": 1,
+      "prompt_tokens": 4306,
+      "answer_prompt_tokens": 4306,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.3,
+        "search": 161.7,
+        "rerank": 10.2,
+        "generate": 3558.9
+      },
+      "total_ms": 3731.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I export an Amazon Bedrock flow as an Amazon States Language definition?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        19622,
+        20251,
+        20213,
+        20261,
+        20210
+      ]
+    },
+    {
+      "id": "un-023",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "Not in the documents. [1]",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -0.7035243511199951,
+      "student_calls": 1,
+      "prompt_tokens": 2083,
+      "answer_prompt_tokens": 2083,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 1.2,
+        "search": 211.8,
+        "rerank": 10.7,
+        "generate": 1655.0
+      },
+      "total_ms": 1878.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "What uptime percentage does the service level agreement for AgentCore Runtime guarantee?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        27742,
+        27752,
+        27406,
+        27808,
+        35905
+      ]
+    },
+    {
+      "id": "un-026",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "[5] To connect an Amazon Bedrock knowledge base to a Snowflake database, you need to use the API and send a CreateKnowledgeBase request with the appropriate configurations. [5] The request body should include the name, roleArn, knowledgeBaseConfiguration, description, clientToken, and tags. [5] For the knowledgeBaseConfiguration, specify SQL as the type and include the sqlKnowledgeBaseConfiguration field. [5] In sqlKnowledgeBaseConfiguration, you need to provide the compute connection metadata such as the cluster ID or the workgroup ARN, depending on the chosen query engine. [5] Additionally, you must specify the authentication method for using the query engine, which can be using an IAM service role with the appropriate permissions, a query engine database user, or an AWS Secrets Manager secret linked to your database credentials. [5] For the storage configuration, you can connect to Amazon Redshift Provisioned or Amazon Redshift Serverless and use Amazon Redshift or AWS Glue Data Catalog as your data store. [5] Snowflake is not directly supported as a data store for Amazon Bedrock knowledge bases, so you would need to use the provided configurations and query engine options to connect to a compatible data store.",
+      "refused_by": null,
+      "citations": [
+        5
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 2.4461820125579834,
+      "student_calls": 1,
+      "prompt_tokens": 1620,
+      "answer_prompt_tokens": 1620,
+      "completion_tokens": 249,
+      "timings_ms": {
+        "embed": 2.4,
+        "search": 141.4,
+        "rerank": 10.6,
+        "generate": 6026.4
+      },
+      "total_ms": 6180.8,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I connect an Amazon Bedrock knowledge base to a Snowflake database?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        16595,
+        16327,
+        16576,
+        16573,
+        16578
+      ]
+    },
+    {
+      "id": "un-027",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "[5] AWS::Bedrock::Guardrail creates an Amazon Bedrock guardrail.",
+      "refused_by": null,
+      "citations": [
+        5
+      ],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": false,
+      "fact_correct": false,
+      "best_rerank_score": 2.9212985038757324,
+      "student_calls": 1,
+      "prompt_tokens": 1186,
+      "answer_prompt_tokens": 1186,
+      "completion_tokens": 19,
+      "timings_ms": {
+        "embed": 1.0,
+        "search": 267.5,
+        "rerank": 9.2,
+        "generate": 1212.2
+      },
+      "total_ms": 1489.9,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which Terraform resource type creates an Amazon Bedrock guardrail?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        14497,
+        14495,
+        14470,
+        14468,
+        14494
+      ]
+    },
+    {
+      "id": "un-028",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "Not in the documents.",
+      "refused_by": "model",
+      "citations": [],
+      "flagged": false,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": -0.6239298582077026,
+      "student_calls": 1,
+      "prompt_tokens": 1797,
+      "answer_prompt_tokens": 1797,
+      "completion_tokens": 6,
+      "timings_ms": {
+        "embed": 0.5,
+        "search": 96.9,
+        "rerank": 8.8,
+        "generate": 1361.2
+      },
+      "total_ms": 1467.4,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I configure Redis as the storage backend for AgentCore Memory?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        29111,
+        28927,
+        28917,
+        28909,
+        28747
+      ]
+    },
+    {
+      "id": "un-030",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 0.883046567440033,
+      "student_calls": 1,
+      "prompt_tokens": 1252,
+      "answer_prompt_tokens": 1252,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 5.0,
+        "search": 299.4,
+        "rerank": 13.6,
+        "generate": 1010.2
+      },
+      "total_ms": 1328.2,
+      "queries": [
+        {
+          "source": "question",
+          "text": "Which flags does the agentcore rollback command accept?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        34841,
+        27420,
+        35658,
+        34861,
+        35651
+      ]
+    },
+    {
+      "id": "un-032",
+      "kind": "unanswerable",
+      "subkind": "near_miss",
+      "answer": "[1] Not in the documents.",
+      "refused_by": "model",
+      "citations": [
+        1
+      ],
+      "flagged": true,
+      "contains_fact": false,
+      "cited_covering": false,
+      "evidence_in_front": false,
+      "evidence_rank": null,
+      "correct": true,
+      "fact_correct": true,
+      "best_rerank_score": 0.8413158655166626,
+      "student_calls": 1,
+      "prompt_tokens": 2883,
+      "answer_prompt_tokens": 2883,
+      "completion_tokens": 9,
+      "timings_ms": {
+        "embed": 0.4,
+        "search": 93.9,
+        "rerank": 10.1,
+        "generate": 2198.2
+      },
+      "total_ms": 2302.6,
+      "queries": [
+        {
+          "source": "question",
+          "text": "How do I set the LoRA rank when fine-tuning a model in Amazon Bedrock?"
+        }
+      ],
+      "quotes": [],
+      "examples_used": [],
+      "used_chunks": [
+        13260,
+        12925,
+        12945,
+        12896,
+        21053
+      ]
+    }
+  ]
+}

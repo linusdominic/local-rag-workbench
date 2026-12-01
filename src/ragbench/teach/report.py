@@ -24,7 +24,7 @@ ABLATION_LABELS = {
 def share(block: dict[str, Any]) -> str:
     if not block["n"]:
         return "none"
-    return f"{block['count']} of {block['n']} ({pct(block['share'])})"
+    return f"{block['count']} of {block['n']} ({pct(block['count'] / block['n'])})"
 
 
 def ci(block: dict[str, Any]) -> str:
@@ -66,6 +66,26 @@ def bounds_sentence(report: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
+def compact_edits(entry: dict[str, Any]) -> str:
+    """The edits of a round in a few words: switches and rewordings by name, examples and notes by count.
+
+    The reasons the teacher gave for each edit are in rounds.jsonl and report.json.
+    """
+    items = entry.get("edit_summary") or []
+    counted = {
+        "add example": "worked example(s) added",
+        "remove example": "worked example(s) removed",
+        "vocabulary:": "vocabulary note(s) added",
+        "remove vocabulary": "vocabulary note(s) removed",
+    }
+    names = [item.split(" (")[0] for item in items if not item.startswith(tuple(counted))]
+    for prefix, label in counted.items():
+        number = sum(1 for item in items if item.startswith(prefix))
+        if number:
+            names.append(f"{number} {label}")
+    return "; ".join(names) or (entry.get("detail") or "no edit")
+
+
 def round_table(rounds: list[dict[str, Any]]) -> str:
     rows = []
     for entry in rounds:
@@ -79,7 +99,7 @@ def round_table(rounds: list[dict[str, Any]]) -> str:
         elif entry["status"] == "failed":
             what = f"no usable reply from the teacher ({entry.get('detail', '')})"
         else:
-            what = "; ".join(entry.get("edit_summary") or []) or (entry.get("detail") or "")
+            what = compact_edits(entry)
         result = entry["status"] + (f" as {entry['version']}" if entry.get("version") else "")
         rows.append(
             [
@@ -271,7 +291,11 @@ def write_report(report: dict[str, Any], path: Path) -> None:
         "",
     ]
     stages = sorted(set(base["cost"]["mean_ms_by_stage"]) | set(final["cost"]["mean_ms_by_stage"]))
-    labels = {"steps": "search steps (answer model)", "generate": "answer (answer model)"}
+    labels = {
+        "steps": "search steps (answer model)",
+        "generate": "answer (answer model)",
+        "attribute": "citations set by the reranker",
+    }
     rows = [
         [
             labels.get(stage, stage),
@@ -309,16 +333,27 @@ def write_report(report: dict[str, Any], path: Path) -> None:
             "",
         ]
         out += [round_table(rounds), ""]
-        accepted = sum(1 for entry in rounds if entry.get("status") == "accepted")
-        rejected = sum(1 for entry in rounds if entry.get("status") == "rejected")
-        failed = sum(1 for entry in rounds if entry.get("status") == "failed")
+        coach = [entry for entry in rounds if entry["kind"] == "coach"]
+        harness = [entry for entry in rounds if entry["kind"] == "settings"]
         stopped = report.get("stopped") or {}
-        out += [
-            f"{accepted} accepted, {rejected} rejected"
-            + (f", {failed} without a usable reply" if failed else "")
-            + (f". The loop stopped: {stopped['reason']}." if stopped else "."),
-            "",
-        ]
+        line = (
+            f"Of {len(coach)} coaching rounds {sum(1 for e in coach if e['status'] == 'accepted')} were accepted, "
+            f"{sum(1 for e in coach if e['status'] == 'rejected')} rejected"
+        )
+        failed = sum(1 for e in coach if e["status"] == "failed")
+        line += f" and {failed} had no usable reply from the teacher" if failed else ""
+        line += (
+            f". Of {len(harness)} proposals of the harness itself (retrieval settings) "
+            f"{sum(1 for e in harness if e['status'] == 'accepted')} were accepted."
+        )
+        line += f" The loop stopped: {stopped['reason']}." if stopped else ""
+        out += [line, ""]
+        for entry in coach:
+            if entry["status"] == "accepted" and entry.get("diagnosis"):
+                out += [
+                    f"Round {entry['round']}, accepted as {entry['version']}. The teacher's note: {entry['diagnosis']}",
+                    "",
+                ]
         for entry in rounds:
             dropped = entry.get("edits_dropped") or []
             if dropped:
@@ -447,6 +482,13 @@ def write_report(report: dict[str, Any], path: Path) -> None:
             "these numbers.",
             "",
         ]
+        if not playbook["search_steps"]:
+            out += [
+                "The final playbook has no search step switched on. The row without search steps is therefore the "
+                "final playbook run a second time, and the two rows below it are one and the same system: the final "
+                "retrieval settings with the base answer prompt.",
+                "",
+            ]
         rows = [
             [
                 "baseline",

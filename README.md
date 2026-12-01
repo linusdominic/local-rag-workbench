@@ -5,12 +5,15 @@ measurement of what each part of it contributes. The Amazon Bedrock User Guide a
 Amazon Bedrock AgentCore Developer Guide (10,820 PDF pages) are parsed, chunked and
 embedded into PostgreSQL with pgvector. A small local model answers with citations.
 Every answer is shown with its evidence: the retrieved chunks, the score of each stage,
-the timings, the SQL and the prompt. No cloud service and no API key is involved.
+the timings, the SQL and the prompt. Answering a question involves no cloud service and
+no API key. One optional part does: a harness in which a frontier model, Claude Opus
+5.5, coaches the local answer model through a versioned playbook, with no change to any
+model's weights.
 
 The common small RAG demo uses fixed-size windows per page, dense search only, a
 similarity cut-off chosen by eye and no evaluation. That leaves four questions open.
 This repository answers each with a measurement on 106 held-out test questions (86
-answerable, 20 unanswerable).
+answerable, 20 unanswerable), and then asks a fifth.
 
 | Question | What the test split shows |
 | --- | --- |
@@ -18,10 +21,13 @@ answerable, 20 unanswerable).
 | 2. Does dense search alone hold up for exact technical terms, or does it need keyword search beside it? | It holds up, and this keyword search does not help it. On exact-term questions dense search over section chunks has hit@5 81.5%. Fused with keyword search it has 74.1% (p = 0.625, not significant). Keyword search alone has 7.4%. Over all kinds, fusion lowers hit@5 from 58.1% to 48.8% (p = 0.057) and lowers MRR@10 significantly. After reranking the keyword list changes nothing (66.3% and 65.1%) |
 | 3. Does a reranker earn its latency? | Yes. It is the largest gain measured. On hybrid search hit@5 rises from 48.8% to 65.1% (p = 0.001) and hit@1 from 17.4% to 43.0%. On the baseline chunks hit@5 rises from 47.7% to 69.8% (p below 0.001). It costs 2.8 s per question at the median for 50 candidates. Generating the answer takes 2.0 s |
 | 4. When the answer is not in the documents, does the system say so, and how often does it wrongly refuse? | Mostly, and through the answer model, not through the score rule. Of 20 unanswerable questions the full configuration refuses 17 and answers 3 anyway. The cut-off on the reranker score, set on the dev split so that it wrongly refuses at most 5% of answerable questions, stops 0 of them: a score low enough to protect answerable questions is below every unanswerable one. The price is paid on the other side. Of 86 answerable questions the rule wrongly refuses 3 and the model another 7 |
+| 5. Can a frontier model teach the small local model to do better, without changing its weights? | By 13 points, and not to the target of 90%. Count an answer as correct when it contains the expected fact, cites an excerpt that covers the evidence and passes the checks, and an unanswerable question when it is refused. The base system then gets 47 of the 106 test questions (44.3%). Coached by Claude Opus 5.5 it gets 61 (57.5%, p = 0.020). Retrieval settings chosen again on held-out questions are worth 5 of the 14 and the taught answer step 9. Every search step taught to the 3B model was rejected on held-out questions. The evidence reaches the prompt for 61 of 86 answerable questions, which caps accuracy at 76.4%. A question takes 6.1 s at the median against 5.2 s. The teacher cost 6.44 USD |
 
 All numbers are from `make eval` on one machine: Apple M5, 16 GB, llama.cpp build 11669
 on Metal, PostgreSQL 17.12 with pgvector 0.8.7. They are in
-[results/eval.md](results/eval.md) and are quoted below. The configuration that was
+[results/eval.md](results/eval.md) and are quoted below. The fifth row is from
+`make teach-eval` on the same machine ([results/teach/report.md](results/teach/report.md))
+and is taken up in [Teaching the local model](#teaching-the-local-model). The configuration that was
 declared the full one before the test split was run is section chunks, hybrid search and
 reranking. On the test split it finds the evidence in the top 5 for 65.1% of questions,
 against 47.7% for the common baseline (p = 0.008). The highest hit@5 of the twelve
@@ -85,6 +91,21 @@ make serve      # the API and the web page on http://127.0.0.1:45714
 `make tune` chooses the settings on the dev split and writes `config/retrieval.json`. It
 has been run, and its output is committed, so the commands above do not need it.
 
+The teaching harness is separate and optional. Its three targets are the only ones that
+call a hosted model, and they need a key for the Claude API in `ANTHROPIC_API_KEY`:
+
+```bash
+make teach-baseline   # the base system on the test split, recorded before any teaching
+make teach-practice   # the teacher writes the practice set, code checks every item
+make teach            # retrieval settings chosen again, then coaching rounds
+make teach-eval       # final run on the test split, ablations, grading, report
+make teach-rehearsal  # the whole loop with a scripted teacher on a few questions, no API call
+```
+
+The playbooks it produced are committed in `teach/playbooks/`, so `make serve` and the
+page can answer with them without any key. See [Teaching the local
+model](#teaching-the-local-model).
+
 **The snapshot.** AWS rebuilds both PDFs daily under the same URL. The numbers here were
 measured on the files downloaded on 30 November 2026, whose SHA-256, size and page count
 are in [manifests/corpus.json](manifests/corpus.json). `make corpus` on another day
@@ -97,7 +118,12 @@ reports how many.
 The page shows the answer with clickable citations that open the PDF at the cited page,
 a timing bar per stage, each excerpt with its dense rank, keyword rank, fused rank and
 reranker score, and the SQL and the prompt. The second column runs another configuration
-on the same question.
+on the same question. A column can also answer with a taught playbook
+(`POST /ask` takes `playbook: none` or a version such as `v004`), and one switch puts
+the base pipeline and the latest playbook side by side, with the worked examples that
+were shown to the answer model:
+
+![The base pipeline and the taught playbook answering one question side by side](docs/screenshot-taught.png)
 
 ## What the run shows
 
@@ -357,6 +383,268 @@ build and 60.7% on the next. A fresh `make ingest eval` can therefore move an
 index-backed row of the tables above by a question or two. The exact-scan rows do not
 move.
 
+## Teaching the local model
+
+The base system answers 47 of 106 (44.3%) of the test questions correctly when an answer
+has to contain the expected fact, cite an excerpt that covers the evidence and pass the
+answer checks, and an unanswerable question has to be refused. This part of the
+repository is a harness in which a frontier model teaches the small local model how to
+do better: how to search and how to answer. The teacher is Claude Opus 5.5
+(`claude-opus-5-5`) through the Claude API with the official `anthropic` SDK. The
+student is the same Qwen2.5-3B-Instruct that answers in the base system. The teacher
+changes what the student is told and shown. Its output is used to write instructions and
+examples, not to change any model's weights.
+
+The target was 90% accuracy on the test split. The taught system answers 61 of
+the 106 test questions correctly (57.5%) against 47 (44.3%) for the base system: 13.2
+points more, and 32.5 points short of the target. Retrieval bounds it. The evidence
+reached the answer prompt for 61 of the 86 answerable questions, so 76.4% was the most
+this retrieval allowed, and every search step the student was taught was rejected on
+validation.
+
+Everything in this section is output of `make teach-baseline`, `make teach-practice`,
+`make teach` and `make teach-eval` on the machine named above. The full report is in
+[results/teach/report.md](results/teach/report.md).
+
+### What the teacher sees and never sees
+
+- **It never sees a test question during teaching.** The test split of the base
+  evaluation is run twice for the headline: once before the first call to the teacher
+  (2026-12-01T00:08:48Z) and once after the loop has stopped (2026-12-01T06:16:59Z).
+  `TeacherClient` refuses any call until the baseline file exists, and the coaching loop
+  refuses to run once the final run is recorded. No setting was chosen from a test
+  number.
+- **It writes its own practice questions.** The teacher is given sampled section chunks
+  and writes a question of a requested kind for each, with the verbatim evidence quote,
+  the `must_include` patterns and a model answer. Code keeps an item only if the quote
+  is word for word in the passage and occurs exactly once in the parsed guide, the model
+  answer satisfies the patterns and cites its passage, the question is not a near-copy
+  of the passage, a paraphrase question shares at most 25% of its content words with the
+  evidence, and, for an unanswerable item, none of the teacher's search patterns matches
+  anywhere in the two guides. The teacher drafted 514 items and code kept 271 (64 exact
+  term, 95 paraphrase, 26 multi-section, 43 cross-lingual, 43 unanswerable). The most
+  common reason for dropping one was a quote that occurs more than once in a guide (84
+  items): the guides repeat many sentences.
+- **Two exclusions keep the test split out of the practice set.** No passage is sampled
+  whose character span overlaps an evidence quote of any base evaluation question, and a
+  practice question is dropped when its embedding has a cosine similarity above 0.80 to
+  any base evaluation question. A unit test asserts both.
+- **It sees failures of the `teach` half only.** The practice set is split in two by a
+  hash of the item id. Each round the teacher is shown a bounded sample of the student's
+  failures on `teach` questions, with their trace. The `validation` half, together with
+  the dev split of the base evaluation, decides whether a change is kept, and the
+  teacher gets that accuracy as numbers only.
+- **After teaching has ended**, the teacher grades the baseline and final test answers
+  for the graded score below. That is the only time test questions reach it.
+
+### What the student can be taught
+
+A playbook is one plain file per accepted version,
+[`teach/playbooks/vNNN.yaml`](teach/playbooks/), so every round is a diff. `v000` is the
+base system written down as a playbook. It holds:
+
+- **Retrieval settings**, chosen again by the harness and not by hand: chunking, search
+  mode, the access path (the HNSW index with a given ef_search, or an exact scan), N, K,
+  and whether the refusal cut-off is used.
+- **Search steps**, all off in the base system. Each is implemented once in
+  [`teach/student.py`](src/ragbench/teach/student.py) and costs one more call to the
+  answer model. `rewrite`: the student restates the question as one query in the guides'
+  vocabulary, helped by the teacher's vocabulary notes; with `rerank_with_rewrite` the
+  reranker reads the candidates against that query as well and a candidate keeps the
+  higher score. `multi_query`: three different queries, and optionally a short passage
+  that would answer the question. `decompose`: one query per part of a question about
+  two things, with the best excerpts of each part kept. `second_try`: after a refusal,
+  one more search with a different query before refusing for good. Every query is
+  searched. The candidates of the original question are all kept, each further query
+  adds its 30 best new ones, and the reranker reads them against the original question.
+- **The answer procedure.** `quote_first`: the student copies the sentence its answer
+  rests on, and code gives the citation to the excerpt that contains that sentence.
+  `cite_by_reranker`: code sets the citations after the student has answered. The
+  reranker reads every excerpt against the question plus each sentence of the answer,
+  and the sentence gets the number of the excerpt that scores highest, and of the
+  runner-up when it is within one logit. `verify`: a second pass in which the student
+  checks its answer against the excerpt it cites.
+- **Answer instructions, a reminder line, worked examples and vocabulary notes**, all
+  bounded in the answer model's own tokens because its context is 8,192 tokens: 400
+  tokens of answer instructions, 200 per search step, 30 vocabulary notes, 40 worked
+  examples of at most 320 tokens each. For each question the examples whose questions
+  are nearest by embedding are shown as earlier turns of the conversation. An edit that
+  breaks a bound is dropped by code.
+
+Code owns the reply formats and parses them. The teacher owns the wording around them.
+
+### The loop and the acceptance rule
+
+Before the first round the harness chooses the retrieval settings again on the practice
+validation questions and the base dev split. Then, each round, the student answers a
+batch of 40 `teach` questions, the teacher gets the current playbook, the history of
+earlier rounds (what was proposed, and how validation moved by kind of question and by
+type of failure) and up to 12 failures with their trace, and returns structured edits,
+each with a one-line reason. A round has one scope, in a fixed rotation: the answer
+step, the search steps, the answer step, the search steps, the worked examples. Code
+drops edits outside the scope, so that the one number validation returns belongs to one
+kind of change. Code applies the edits and runs the candidate on the validation
+questions. **The candidate is kept only if it answers strictly more validation questions
+correctly than the playbook before it.** A tie is a rejection. The loop stops at 90% on
+validation, at the round limit, or when the budget guard refuses a call.
+
+What happened, in the order of the round log
+([results/teach/rounds.jsonl](results/teach/rounds.jsonl), 194 validation questions: 126
+from the practice set and the 68 of the base dev split):
+
+- **Settings, accepted (69 to 70, `v001`).** The harness chose section chunks, dense
+  search without the keyword list, an exact scan in place of the index, N = 100 and K =
+  10, and no cut-off. On the 167 answerable validation questions the evidence was in the
+  top 5 after reranking for 62.3% with the base settings and for 70.1% with the chosen
+  ones. N = 150 and N = 200 added nothing.
+- **Answer, rejected (70 to 59).** Quote first, with new wording. The student quoted a
+  sentence that states the fact from whichever excerpt it found it in. The guides state
+  many facts in several places, so the citation missed the excerpt with the evidence
+  more often than the student's own numbers had (41 answers against 34), and two-part
+  answers came with one quote (multi-section 7 to 1).
+- **Search, rejected (70 to 60, and 89 to 75 when it was tried again).** A rewritten
+  query, with the reranker reading the candidates against it as well. The evidence
+  reached the prompt for fewer questions, 113 and 116 against 127.
+- **Answer, accepted (70 to 89, `v002`).** Citations set by code with the reranker, and
+  short answer instructions written by the teacher. Answers with the right fact and a
+  citation that misses the evidence fell from 34 to 20, and unanswerable questions
+  refused rose from 7 to 17 of 27.
+- **Worked examples, accepted (89 to 94, `v003`).** Twelve examples, two shown per
+  question.
+- **Answer, rejected twice (94 to 94, 94 to 89), and worked examples, rejected (94 to
+  91).** Two more rewordings of the answer instructions, and five more examples at three
+  per question.
+- **Search, rejected (94 to 91).** Three queries per question. The questions whose
+  evidence was not among the candidates went from 20 to 18, and the questions whose
+  evidence was below the top K from 20 to 24.
+- **Search, rejected (94 to 94).** A second try after a refusal: a tie, at 1.33 calls to
+  the answer model per question.
+- **K again, accepted (94 to 100, `v004`).** After the last round the harness tried the
+  other values of K with the taught answer step. Five excerpts beat ten by six
+  questions. With the base prompt ten had beaten five by one. K = 8 gave 88.
+
+Two of ten coaching rounds were accepted, and the loop stopped at the round limit with
+100 of 194 validation questions correct. No search step was kept: the 3B student's
+queries did not bring the missing evidence into the candidates, and extra candidates and
+a second reading by the reranker pushed evidence out of the top K more often than they
+brought it in. The teacher never proposed `decompose`, the hypothetical passage or
+`verify`.
+
+The harness itself changed while the teacher was at work, each time on validation
+numbers and never on the test split:
+
+1. The loop first ran in another form, in which a round could change everything at once
+   and the gate was the 126 practice validation questions alone. Two bundled candidates
+   were rejected as a whole and one switch was accepted on 34 to 35. That half of the
+   practice set has 15 unanswerable questions, 13 of them near misses, which is too few
+   and too one-sided to judge refusals on. Teaching was started again from `v000` with
+   one scope per round and with the dev split in the gate. The first rounds are kept in
+   [results/teach/first_attempt/](results/teach/first_attempt/).
+2. After round 3 the fusion of candidate lists was changed so that the candidates of the
+   original question are always kept, and `cite_by_reranker` was added to the answer
+   scope.
+3. After round 5 a search round was limited to one switch.
+
+Changes 2 and 3 are in the round log as notes, which the teacher read with the history
+of earlier rounds.
+
+### The budget guard
+
+Every call to the teacher goes through
+[`teach/budget.py`](src/ragbench/teach/budget.py). Before a call the guard counts the
+input tokens with the API's token counter, prices the worst case (every input token as a
+cache write, `max_tokens` of output) and refuses the call if the ledger total plus that
+estimate would pass the cap. After the call the cost is computed from the usage the API
+returned and appended to [`results/teach/ledger.jsonl`](results/teach/ledger.jsonl),
+which holds token counts and dollars and no prompt. The ledger is cumulative across
+runs. The cap was 10.00 USD, of which 1.50 USD was reserved for grading. The whole stage
+cost 6.44 USD in 105 calls: 2.69 USD for the practice set, 3.04 USD for coaching, 0.67
+USD for grading, 0.05 USD for one trial call during development. Prices per million
+tokens, read on 2026-12-01: input 4.00 USD, output 20.00 USD, cache read 0.20 USD,
+5-minute cache write 5.00 USD.
+
+### The result on the test split
+
+| test questions | baseline | 95% interval | taught (v004) | 95% interval |
+| --- | --- | --- | --- | --- |
+| all 106 questions | 47 of 106 (44.3%) | 34.9 to 53.8 | 61 of 106 (57.5%) | 48.1 to 67.0 |
+| exact term | 16 of 27 (59.3%) | 40.7 to 77.8 | 22 of 27 (81.5%) | 66.7 to 96.3 |
+| paraphrase | 6 of 34 (17.6%) | 5.9 to 32.4 | 8 of 34 (23.5%) | 8.8 to 38.2 |
+| multi-section | 1 of 11 (9.1%) | 0.0 to 27.3 | 3 of 11 (27.3%) | 0.0 to 54.5 |
+| cross-lingual | 7 of 14 (50.0%) | 21.4 to 78.6 | 10 of 14 (71.4%) | 42.9 to 92.9 |
+| unanswerable | 17 of 20 (85.0%) | 70.0 to 100.0 | 18 of 20 (90.0%) | 75.0 to 100.0 |
+
+Paired on the same 106 questions, 23 are correct only after teaching and 9 only before
+(exact McNemar test, p = 0.020). The difference is +13.2 points, with a 95% bootstrap
+interval of +2.8 to +23.6.
+
+**The ceilings.** How far retrieval lets the student get, and what it does with the
+evidence:
+
+|  | evidence in front of the student | correct among those | accuracy if every one of those were right | unanswerable refused | answerable refused |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 56 of 86 (65.1%) | 30 of 56 (53.6%) | 71.7% | 17 of 20 (85.0%) | 10 |
+| taught | 61 of 86 (70.9%) | 43 of 61 (70.5%) | 76.4% | 18 of 20 (90.0%) | 10 |
+
+"In front of the student" means that the excerpts in the answer prompt cover the
+evidence quote (both quotes for a multi-section question). The 45 wrong answers of the
+taught system: evidence not among the reranked candidates: 15; evidence in front,
+expected fact missing from the answer: 10; evidence among the candidates but not in the
+prompt: 10; fact right, citation does not cover the evidence: 4; refused with the
+evidence in front: 4; unanswerable question answered: 2.
+
+**Two more scores.** The deterministic score counts an answer as wrong when it states
+the right fact and cites another excerpt that also supports it. These two numbers stand
+beside the headline, not in place of it. For the graded score Claude Opus 5.5 read 152
+distinct delivered answers to answerable test questions from both runs, mixed and
+without the name of the system that wrote them, each with the question, the gold
+evidence, the expected fact and the text of the cited excerpts. Refusals were not sent.
+Paired, 21 questions are right only after teaching and 8 only before (p = 0.024). The
+grader accepted 9 baseline and 6 taught answers that the deterministic score counts as
+wrong, and rejected 3 and 1 that it counts as right.
+
+| score | baseline | taught |
+| --- | --- | --- |
+| fact accuracy: the expected fact and clean checks, whichever excerpt is cited | 71 of 106 (67.0%) | 74 of 106 (69.8%) |
+| graded by the teacher: the answer is correct and a cited excerpt supports it | 53 of 106 (50.0%) | 66 of 106 (62.3%) |
+| graded by the teacher: the answer is correct | 63 of 106 (59.4%) | 74 of 106 (69.8%) |
+
+**What it costs per question.** Teaching makes every question slower and every prompt
+longer. The taught system takes 1.2 times as long at the median.
+
+|  | latency p50 | latency p95 | calls to the answer model per question | answer prompt tokens, mean | prompt tokens over all calls, mean |
+| --- | --- | --- | --- | --- | --- |
+| baseline | 5.2 s | 7.2 s | 0.97 | 2,023 | 1,965 |
+| taught | 6.1 s | 9.0 s | 1.0 | 2,166 | 2,166 |
+
+Both runs made every model call, one question at a time, with no cache. Mean time per
+question by stage, baseline then taught: citations by the reranker 0.00 s and 0.25 s;
+embed 0.03 s and 0.05 s; answer 2.09 s and 2.09 s; rerank 2.94 s and 3.90 s; search 0.17
+s and 0.22 s.
+
+**What each part contributed.** Run on the test split after the final run, with the
+playbook frozen. Nothing was changed because of these numbers. The final playbook has no
+search step switched on, so the row without search steps is the final playbook run a
+second time (the same 61), and the two rows below it are one and the same system. The
+retrieval settings alone are worth 5 questions and the taught answer step 9 more.
+
+| system | accuracy | evidence in front of the student | calls to the answer model per question |
+| --- | --- | --- | --- |
+| baseline | 47 of 106 (44.3%) | 56 of 86 (65.1%) | 0.97 |
+| final playbook without its search steps | 61 of 106 (57.5%) | 61 of 86 (70.9%) | 1.0 |
+| final playbook with the base answer prompt | 52 of 106 (49.1%) | 61 of 86 (70.9%) | 1.0 |
+| final retrieval settings and nothing else | 52 of 106 (49.1%) | 61 of 86 (70.9%) | 1.0 |
+| final playbook | 61 of 106 (57.5%) | 61 of 86 (70.9%) | 1.0 |
+
+**What bounds the result.** Of the 45 test questions the taught system gets wrong, 25
+are retrieval misses that no answer model could repair: for 15 the evidence is not among
+the 100 candidates and for 10 it is among them and below the top 5. Paraphrase questions
+are where it stops, at 8 of 34. The other 20 are the student's: 10 answers have the
+evidence in front and miss the expected fact, 4 refuse with the evidence in front, 4
+cite another excerpt and 2 answer an unanswerable question. Fine-tuning the answer model
+could act on those 18 answerable questions, which is 17 points at most, and would leave
+the 25 where they are. The distance to 90% is in the retriever.
+
 ## How it works
 
 ### Parsing
@@ -545,6 +833,13 @@ whether the cited excerpt covers the evidence. That is cruder than a judge and i
 repeatable, cheap, and does not put a second small model between the system and the
 number.
 
+**Coach the local model before fine-tuning it** ([ADR
+0005](docs/adr/0005-coach-before-fine-tuning-score-without-a-judge.md)). The base errors
+are mostly evidence that never reached the prompt and citations that point at the wrong
+excerpt. Both can be worked on without touching weights, and a playbook is a file that
+can be diffed, measured and thrown away. The teacher proposes; code decides on held-out
+questions, with the same deterministic score as the base evaluation.
+
 **Tune on dev, report on test.** The section size, N, K, the fusion constant, the
 cut-offs and the wording of the answer prompt were chosen on the dev split. The test
 split was not run until they were fixed. Two things were fixed in advance and not tuned:
@@ -602,12 +897,13 @@ Design intent only. None of this ran on AWS.
 | Qwen2.5-3B-Instruct | A Bedrock text model through the Converse API |
 | The cut-off on the reranker score and the answer checks | The same code, with Bedrock Guardrails contextual grounding checks as a further layer on the answer |
 | `make eval` | The same question set and scoring against the deployed endpoint. The cut-offs and N, K have to be chosen again, because they belong to a model and a corpus |
+| `make teach` with Claude Opus 5.5 through the Claude API | The same loop with the teacher called through Amazon Bedrock. The SDK has a Bedrock client with the same `messages` calls, so `src/ragbench/teach/teacher.py` is the only file that changes, and the price table takes Bedrock's prices. The playbook, the acceptance gate and the ledger stay as they are |
 
 ## Tests and checks
 
 ```bash
-make check      # ruff, mypy --strict, 116 unit tests. No Docker, no models
-make check-db   # 35 database tests against the PostgreSQL container
+make check      # ruff, mypy --strict, 183 unit tests. No Docker, no models
+make check-db   # 42 database tests against the PostgreSQL container
 ```
 
 - **Unit tests** build a small PDF with `fpdf2` and parse it, and run both chunkers
@@ -622,6 +918,15 @@ make check-db   # 35 database tests against the PostgreSQL container
   of dimension 1,024, a word-overlap reranker and an answer model that echoes the first
   excerpt. They run in a database of their own, created for the test session and dropped
   after it.
+- **The teaching harness** is tested with a scripted teacher and stand-in students, and
+  never calls the Claude API: the budget guard (it refuses at the cap, the ledger is
+  cumulative across runs, cost arithmetic against a case worked out by hand), the checks
+  on practice items, both exclusions that keep the test split out of the practice set,
+  the length bounds of a playbook, the choice of worked examples, the scope of a round,
+  the acceptance rule (an improvement is kept, a regression or a tie is not), and the
+  accuracy scorer and the ceilings against hand-computed cases. The database tests run
+  the taught pipeline end to end and check that the base playbook retrieves and answers
+  exactly as the base pipeline does.
 - **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs both. It
   downloads no model weights and no PDFs. The test that looks every evidence quote up in
   the parsed snapshot needs the PDFs and is skipped there.
@@ -651,11 +956,26 @@ src/ragbench/
   report.py       results as Markdown
   api.py, cli.py  FastAPI app and command line
   web/index.html  the page, plain HTML, CSS and JavaScript
+  teach/          the teaching harness
+    teacher.py    Claude Opus 5.5 through the Claude API, and a scripted stand-in
+    budget.py     price table, ledger, the guard that refuses a call
+    practice.py   the practice set: sampling, the teacher's prompt, the checks
+    playbook.py   the playbook file, its bounds, applying the teacher's edits
+    student.py    the answer model working through a playbook
+    settings.py   retrieval settings chosen again on validation and dev
+    loop.py       the coaching rounds and the acceptance gate
+    score.py      accuracy, fact accuracy, the ceilings, the paired test
+    testrun.py    the baseline, final and ablation runs on the test split
+    grade.py      the graded score after teaching has ended
+    evaluate.py, report.py   make teach-eval
+    runner.py, cache.py, harness.py, schemas.py, scripted.py
 migrations/       plain SQL
 manifests/        pinned model files and the measured PDF snapshot
-config/           the settings chosen on the dev split
+config/           the settings chosen on the dev split, the teacher's price table
 eval/             the question set and its change log
+teach/            the practice set and the playbooks, one file per accepted version
 results/          tuning and evaluation output, committed
+results/teach/    test runs, rounds, settings, ledger and report of the teaching harness
 docs/adr/         decision records
 scripts/          the screenshot script
 tests/unit, tests/db

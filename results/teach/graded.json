@@ -1,0 +1,1031 @@
+{
+  "generated": "2026-12-01T06:34:40Z",
+  "model": "claude-opus-5-5",
+  "items": 152,
+  "ungraded": 0,
+  "cost_usd": 0.665309,
+  "baseline": {
+    "answer_correct_and_citations_support": {
+      "n": 106,
+      "count": 53,
+      "share": 0.5,
+      "ci95": [
+        0.4057,
+        0.5943
+      ]
+    },
+    "answer_correct": {
+      "n": 106,
+      "count": 63,
+      "share": 0.5943,
+      "ci95": [
+        0.5,
+        0.6887
+      ]
+    },
+    "ungraded_items": 0,
+    "graded_right_deterministic_wrong": 9,
+    "graded_wrong_deterministic_right": 3,
+    "per_question": {
+      "et-001": true,
+      "et-003": true,
+      "et-004": true,
+      "et-005": false,
+      "et-006": true,
+      "et-008": false,
+      "et-009": false,
+      "et-010": true,
+      "et-013": true,
+      "et-015": false,
+      "et-021": false,
+      "et-022": true,
+      "et-023": false,
+      "et-024": false,
+      "et-025": false,
+      "et-028": true,
+      "et-029": false,
+      "et-031": false,
+      "et-033": false,
+      "et-034": true,
+      "et-035": true,
+      "et-036": true,
+      "et-037": true,
+      "et-040": true,
+      "et-042": true,
+      "et-044": true,
+      "et-045": true,
+      "pp-001": true,
+      "pp-003": false,
+      "pp-005": false,
+      "pp-006": true,
+      "pp-008": false,
+      "pp-010": true,
+      "pp-012": false,
+      "pp-014": false,
+      "pp-016": false,
+      "pp-017": false,
+      "pp-018": true,
+      "pp-020": false,
+      "pp-022": false,
+      "pp-023": true,
+      "pp-024": true,
+      "pp-028": false,
+      "pp-029": true,
+      "pp-030": false,
+      "pp-031": false,
+      "pp-032": false,
+      "pp-033": false,
+      "pp-035": true,
+      "pp-036": false,
+      "pp-037": false,
+      "pp-042": false,
+      "pp-044": true,
+      "pp-045": false,
+      "pp-046": false,
+      "pp-047": false,
+      "pp-048": false,
+      "pp-049": false,
+      "pp-052": false,
+      "pp-053": false,
+      "pp-055": false,
+      "ms-002": true,
+      "ms-003": false,
+      "ms-005": false,
+      "ms-006": false,
+      "ms-007": false,
+      "ms-008": false,
+      "ms-009": false,
+      "ms-010": true,
+      "ms-011": false,
+      "ms-013": true,
+      "ms-017": true,
+      "xl-001": false,
+      "xl-003": false,
+      "xl-005": true,
+      "xl-006": true,
+      "xl-008": true,
+      "xl-009": true,
+      "xl-010": false,
+      "xl-014": false,
+      "xl-015": true,
+      "xl-017": false,
+      "xl-018": false,
+      "xl-020": true,
+      "xl-022": true,
+      "xl-023": false,
+      "un-002": true,
+      "un-003": true,
+      "un-005": true,
+      "un-007": true,
+      "un-008": true,
+      "un-009": true,
+      "un-010": true,
+      "un-012": false,
+      "un-013": false,
+      "un-016": true,
+      "un-018": true,
+      "un-020": true,
+      "un-021": true,
+      "un-022": true,
+      "un-023": true,
+      "un-026": true,
+      "un-027": false,
+      "un-028": true,
+      "un-030": true,
+      "un-032": true
+    }
+  },
+  "final": {
+    "answer_correct_and_citations_support": {
+      "n": 106,
+      "count": 66,
+      "share": 0.6226,
+      "ci95": [
+        0.5283,
+        0.7075
+      ]
+    },
+    "answer_correct": {
+      "n": 106,
+      "count": 74,
+      "share": 0.6981,
+      "ci95": [
+        0.6132,
+        0.783
+      ]
+    },
+    "ungraded_items": 0,
+    "graded_right_deterministic_wrong": 6,
+    "graded_wrong_deterministic_right": 1,
+    "per_question": {
+      "et-001": true,
+      "et-003": true,
+      "et-004": true,
+      "et-005": true,
+      "et-006": true,
+      "et-008": false,
+      "et-009": true,
+      "et-010": true,
+      "et-013": true,
+      "et-015": true,
+      "et-021": true,
+      "et-022": true,
+      "et-023": true,
+      "et-024": false,
+      "et-025": false,
+      "et-028": true,
+      "et-029": true,
+      "et-031": true,
+      "et-033": true,
+      "et-034": true,
+      "et-035": true,
+      "et-036": true,
+      "et-037": true,
+      "et-040": false,
+      "et-042": true,
+      "et-044": true,
+      "et-045": false,
+      "pp-001": true,
+      "pp-003": false,
+      "pp-005": false,
+      "pp-006": false,
+      "pp-008": false,
+      "pp-010": true,
+      "pp-012": false,
+      "pp-014": false,
+      "pp-016": false,
+      "pp-017": true,
+      "pp-018": false,
+      "pp-020": false,
+      "pp-022": false,
+      "pp-023": true,
+      "pp-024": false,
+      "pp-028": false,
+      "pp-029": true,
+      "pp-030": false,
+      "pp-031": true,
+      "pp-032": false,
+      "pp-033": false,
+      "pp-035": true,
+      "pp-036": false,
+      "pp-037": false,
+      "pp-042": false,
+      "pp-044": true,
+      "pp-045": true,
+      "pp-046": false,
+      "pp-047": false,
+      "pp-048": false,
+      "pp-049": true,
+      "pp-052": false,
+      "pp-053": true,
+      "pp-055": false,
+      "ms-002": true,
+      "ms-003": false,
+      "ms-005": false,
+      "ms-006": false,
+      "ms-007": false,
+      "ms-008": true,
+      "ms-009": true,
+      "ms-010": true,
+      "ms-011": false,
+      "ms-013": false,
+      "ms-017": true,
+      "xl-001": true,
+      "xl-003": false,
+      "xl-005": true,
+      "xl-006": true,
+      "xl-008": true,
+      "xl-009": true,
+      "xl-010": true,
+      "xl-014": true,
+      "xl-015": true,
+      "xl-017": false,
+      "xl-018": true,
+      "xl-020": false,
+      "xl-022": true,
+      "xl-023": false,
+      "un-002": true,
+      "un-003": true,
+      "un-005": true,
+      "un-007": true,
+      "un-008": true,
+      "un-009": true,
+      "un-010": true,
+      "un-012": true,
+      "un-013": true,
+      "un-016": true,
+      "un-018": true,
+      "un-020": true,
+      "un-021": true,
+      "un-022": true,
+      "un-023": true,
+      "un-026": false,
+      "un-027": false,
+      "un-028": true,
+      "un-030": true,
+      "un-032": true
+    }
+  },
+  "grades": {
+    "et-042|[1] You specify a different kmsKeyArn, the service decrypts the data with the old key and re-encrypts it with the new key. [1] The caller must have permissions on both keys. If the old key is unavailable, the update will fail.|[33441]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Correctly states decrypt with old key, re-encrypt with new; excerpt supports."
+    },
+    "xl-020|[1] A harness endpoint that you create with CreateHarnessEndpoint, and the Runtime endpoint that AgentCore creates for it, get only the tags that you specify in that request, not the harness tags.|[27661]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "English answer to Spanish question but fact correct and supported."
+    },
+    "et-001|The default value of timeoutDurationInHours for CreateModelInvocationJob is 24 hours. [1] The maximum value is 168 hours. [1][2]|[14540, 14582]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "24 default, 168 max; both excerpts state it."
+    },
+    "pp-005|[2] [3] [2] The three levels at which enrollment can be configured are project, account, and organization. [3] The final say is with the organization level, as enrollment settings after project and account settings combine.|[12248, 12249]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Says organization wins; project actually takes precedence. Excerpts don't state precedence."
+    },
+    "et-003|You send a DeleteServiceSpecificCredential request to the IAM endpoint. [1]|[20929]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "IAM endpoint, stated in excerpt."
+    },
+    "pp-035|[1] The gateway charges for each outbound attempt, which is one gateway invocation per attempt. [2] Therefore, if a call is tried against three backends before one succeeds, the gateway will charge for three gateway invocations.|[30050, 30047]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Three invocations, one per attempt; excerpt supports."
+    },
+    "pp-032|No, the sandbox for running scripts does not come with service-kept persistent disk the way the agent hosting service does. [4][5]|[35853, 28431]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Correct no, but excerpts don't mention Code Interpreter lacking session storage."
+    },
+    "pp-033|[1] If you build a config-driven agent programmatically and do not specify the session ID and actor ID, the conversation persistence will not be maintained. [2] The documentation does not provide specific details on what happens if session ID and actor ID are not specified when invoking the agent programmatically.|[29099, 29093]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Misses that service provisions managed memory by default."
+    },
+    "xl-022|[1] AgentCore Memory aborda el desafío fundamental de la IA agéntica: la statelessness. Sin la capacidad de memoria, los agentes de IA tratan cada interacción como una nueva instancia con no conocimiento de las conversaciones anteriores. AgentCore Memory proporciona esta capacidad crítica, permitiendo que el agente construya una comprensión coherente del usuario a lo largo del tiempo.|[28747]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "States statelessness; excerpt states it verbatim."
+    },
+    "xl-005|[1] [2] [4] Los dos endpoints que admite Amazon Bedrock son bedrock-runtime.{region}.amazonaws.com y bedrock-mantle.{region}.api.aws.|[12016, 14805, 12314]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both endpoints named; excerpts list them."
+    },
+    "pp-023|xAI's flagship model, Grok 4.7, offers a 524,288-token context window shared between input and output. [2]|[11899]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "524,288 tokens ≈ 500K; excerpt states it."
+    },
+    "pp-033|Nothing happens to conversation persistence if you build one of the config-driven agents programmatically and say nothing about it. [4][5]|[28433, 18984]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Gold says managed memory provisioned; answer says nothing happens."
+    },
+    "pp-030|[5] Generally yes, the passages provide enough context for understanding when distilled facts are ready to be looked up after a chat.|[18239]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Answer omits the minute delay; excerpt is unrelated evaluator prompt."
+    },
+    "ms-003|No, bedrock-mantle quotas are not shared with bedrock-runtime; they are independent. [1][3] When a bedrock-mantle request is admitted, the input-token check includes the input tokens plus the requested max_tokens value. [1][3]|[14807, 14755]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Both facts correct, but excerpts never state quotas independent of bedrock-runtime."
+    },
+    "et-003|[1] You send a DeleteServiceSpecificCredential request to an IAM endpoint.|[20929]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "IAM endpoint; excerpt states it directly."
+    },
+    "pp-035|The gateway charges you three times. [1][5]|[30050, 30046]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "One invocation per attempt, three; excerpt supports."
+    },
+    "et-033|GetRegistry fails if the registry has a custom metadata schema and the service cannot decrypt the schema. [1]|[34631]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "States custom metadata schema condition; excerpt supports."
+    },
+    "xl-015|Para recopilar datos de trazas, se necesita instrumentar el código del agente usando el AWS Distro for Open Telemetry (ADOT). [1]|[31841]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "ADOT stated and supported by excerpt."
+    },
+    "xl-015|[1] [3] [4] Para recopilar datos de trazas, se necesita instrumentar el código del agente usando el AWS Distro for Open Telemetry (ADOT). Además, AgentCore también permite recopilar datos de span y métricas personalizadas emitidas desde el código del agente.|[31841, 31808, 32548]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "ADOT correct; extra claim consistent with excerpt 3."
+    },
+    "pp-055|[1] Each allow-or-deny outcome is recorded in an audit log.|[34594]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Says audit log, not CloudWatch; excerpt doesn't state it."
+    },
+    "pp-006|[5] They are charged at public rates.|[20949]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Public rates; excerpt says no active grant billed public rates."
+    },
+    "pp-037|[1] Traces can take about a minute to become searchable.|[34827]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Says one minute, gold is 2-5 minutes; excerpt states one minute."
+    },
+    "pp-053|[2] It decides which file layout to read based on the initialization method used. If a JSON file is loaded, it uses FileDatasetProvider. If inline dataset construction is used, it constructs datasets directly in Python.|[33253]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Misses file extension selection; excerpt doesn't support claim."
+    },
+    "pp-024|[1] 128,000 output tokens.|[10034]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "128,000 output tokens supported by excerpt."
+    },
+    "et-025|The request must include agent.model, agent.instructions, and agent.tools fields to avoid an HTTP 400. [2][3]|[19735, 19719]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Lists optional instructions/tools; omits environment and role_arn."
+    },
+    "xl-017|[5] Not in the documents. [1] You can use the AgentCore console to create and manage the AgentCore services that your agent code uses. [2] To test an agent, open the Amazon Bedrock console at https:// console.aws.amazon.com/bedrock.|[30428, 27442, 19156]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Says not in documents, points to Bedrock console; omits agent sandbox."
+    },
+    "pp-029|The file size can be up to 100 MB when specified in the sourceType as byte_content. [1][2]|[31358, 19132]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "100 MB inline stated in excerpt 1; byte_content detail minor."
+    },
+    "pp-005|The enrollment setting at the project level has the final say. [1][4]|[12246, 12234]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Project correct but excerpts don't state project precedence."
+    },
+    "ms-017|Amazon Bedrock supports two endpoints. [2][4] It provides five main API patterns to perform inference. [1]|[14805, 12016, 12324]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both facts stated and supported by excerpts."
+    },
+    "ms-005|BMA session operations use the path /openai/v1/agents/sessions. [1] A self-hosted exec server needs bedrock-mantle:RegisterEnvironment and bedrock-mantle:ConnectEnvironment. [1]|[19713]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Path not in cited excerpt; permissions supported but path unsupported."
+    },
+    "xl-014|The file size when uploaded to Amazon S3 through terminal commands can be as large as 5 GB. [1][5]|[31358, 35725]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "5 GB stated, supported by excerpt 1; English answer acceptable."
+    },
+    "pp-023|[2] [4] xAI's flagship model, Grok 4.7, takes up to 524,288 tokens. Z.AI's flagship model, GLM 5.3, takes up to 1,000,000 tokens.|[11899, 11974]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "524,288 tokens matches ~500K; supported by excerpt 2."
+    },
+    "pp-031|A cloud browsing session lasts by default for 15 minutes before it shuts itself down. [3]|[31717]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "15 minutes default stated in excerpt."
+    },
+    "et-021|[1] In the context of AgentCore Runtime, env refers to the environment variables set in the agentcore/agentcore.json file, while env_vars refers to the environment variables set in the envVars list of the Runtime entry.|[28159]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Misses inherit-from-environment distinction; excerpt doesn't discuss env vs env_vars."
+    },
+    "pp-022|[4] [5] The newer inference hostname, global.amazon.nova-2-lite-v1:0, is offered everywhere the service is.|[10085, 10078]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Claims available everywhere; gold says only subset of Regions."
+    },
+    "ms-008|StopRuntimeSession returns RetryableConflictException (HTTP 409) when a session is still being provisioned. [2] A2A servers return errors as standard JSON-RPC 2.0 error responses. [2][4]|[27873, 28287]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "JSON-RPC supported by excerpts; 409 fact unsupported but one fact supported."
+    },
+    "pp-049|[1] [3] [3] [3]|[27434, 28161]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Answer contains only citation markers, no content."
+    },
+    "ms-017|[5] Amazon Bedrock supports two endpoints. [1] It provides five main API patterns.|[11991, 12324]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt 1 supports five API patterns; two endpoints implied partially."
+    },
+    "et-006|The aws-marketplace:ProductId condition key can be used to control the ability to subscribe to Amazon Bedrock serverless models that have a product ID in AWS Marketplace. [1]|[12310]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Matches excerpt verbatim."
+    },
+    "xl-009|[1] En AWS GovCloud (US) hay que habilitar el acceso a los modelos de terceros en la cuenta GovCloud y en la cuenta comercial enlazada.|[12224]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both GovCloud and linked commercial account, per excerpt."
+    },
+    "pp-018|[3] Use the Linux ARM64 executable, including when you deploy from a Mac.|[19671]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "States Linux ARM64; excerpt states it."
+    },
+    "pp-016|[1] Usage metrics are emitted in the AWS/Usage namespace and track service usage at the AWS account level. Therefore, when calls are spread across the whole world, the audit and metric records end up in the AWS account level.|[31907]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Says account level, not source Region; excerpt doesn't support."
+    },
+    "xl-023|The following is an example policy you can attach to the service role to access the S3 bucket: [1]|[29582]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Answer never names AmazonS3ReadOnlyAccess; excerpt does state the policy."
+    },
+    "pp-046|[5] Not in the documents. [5] When the stateful tool server has dropped its context and replies not found, the caller should not encounter this issue as the server should have dropped the tool reference if it has been removed. [5] The caller should ensure the tool reference is not used after the server has dropped the tool, as attempting to use it would result in an error.|[12730]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Omits re-initialize; excerpt is about unrelated tool removal."
+    },
+    "xl-017|Puede probar un agente dentro de la consola de AgentCore en https:// console.aws.amazon.com/bedrock-agentcore/home#. [1]|[27442]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Gives URL, not agent sandbox."
+    },
+    "et-042|When you specify a different kmsKeyArn for an AgentCore evaluator, the service decrypts the data with the old key and re-encrypts it with the new key. [1] The caller must have permissions on both keys. [1] If the old key is unavailable, the update will fail. [1]|[33441]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Decrypt and re-encrypt stated; excerpt supports."
+    },
+    "et-022|Because calling sts:AssumeRole on every request can exceed AWS STS request rate quotas. [2][4]|[14885, 14840]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "STS rate quotas stated in both excerpts."
+    },
+    "pp-014|En el paso 2 de la nota de la página 1328 de la guía de usuario de Amazon Bedrock, se indica que si necesitas revisar y aceptar los términos de los EULA (End User License Agreement) antes de permitir el uso de un modelo, debes inicialmente bloquear el acceso a los modelos usando políticas de Control de Servicios (SCP) o IAM, revisar los términos de los EULA y luego habilitar el acceso a través de SCP/IAM solo si has aceptado los términos de los EULA. [2]|[12202]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Omits standard region acceptance; excerpt lacks it."
+    },
+    "et-035|When a Runtime instance terminates, the root volume is deleted. [1][2]|[35549, 35562]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Root volume deleted on termination; excerpt states it."
+    },
+    "pp-044|No. [1] Instances in your VPC don’t need public IP addresses to access AWS Agent Registry. [1]|[34569]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Matches evidence verbatim."
+    },
+    "pp-045|[1] You should use the Web Search Tool connector.|[16261]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Excerpt doesn't mention Web Search Tool connector."
+    },
+    "et-044|The Lambda function in the AgentCore Gateway getting started prerequisites implements the get_weather and get_time tools. [1]|[29184]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both tools named and stated in excerpt."
+    },
+    "pp-029|[1] The file size can be up to 100 MB for inline upload. [2] The file size can be up to 10 MB for attaching files.|[31358, 19132]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "100 MB inline stated; extra 10MB claim attributed to different feature."
+    },
+    "et-009|No, the aws:ResourceTag condition key does not support tag-based access control on bedrock:*MarketplaceModelEndpoint actions. [1]|[19466]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Says not supported; excerpt confirms."
+    },
+    "pp-018|When the agent runs on the hosted runtime, even if you deploy from an Apple laptop, you need the x86_64 build of the executable. [2][3]|[28217, 19671]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Says x86_64; evidence says ARM64."
+    },
+    "et-001|[2] The default value is 24 hours. The maximum is 168 hours.|[14582]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "24 default, 168 max stated in excerpt."
+    },
+    "pp-017|When you remove a managed-agent conversation, copies of documents kept in your own S3 bucket are not deleted. [1]|[19658]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "States files in own S3 bucket not deleted; excerpt says so."
+    },
+    "xl-001|The inferenceConfig field is used to specify inference parameters that are common to all models. [3][4] These parameters influence the generation of the response. [2][3]|[12370, 12389, 12385]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Correct purpose; excerpt [3] states it verbatim."
+    },
+    "pp-001|[1] You can add up to 9 additional URLs by selecting Add Source URLs.|[16073]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "9 additional; excerpt says up to 10 starting URLs, implying 9 extra."
+    },
+    "xl-001|[2] [4] El campo inferenceConfig sirve para especificar parámetros de inferencia comunes a todos los modelos. Estos parámetros influencian la generación de la respuesta.|[12385, 12389]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Correct; cited excerpts don't state common-to-all-models purpose."
+    },
+    "et-008|[3] [5] The CreateGrantVersion operation is used for updating grant status (activate/deactivate) when distributing model subscriptions through AWS License Manager. [5] It is also used to activate grants before member accounts can use the model.|[20991, 20954]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Activation mentioned; excerpts never mention CreateGrantVersion."
+    },
+    "et-005|You set requestMetadata for Converse and ConverseStream calls in the request body. [1]|[14858]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Request body; excerpt states it."
+    },
+    "pp-017|[3] When you delete a managed-agent conversation, the copies of documents kept in your own bucket are not deleted. [5] The documentation does not provide specific information on what happens to documents in a customer-owned bucket when a conversation is deleted.|[19750, 28768]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Answer contradicts itself by claiming documentation lacks the information."
+    },
+    "et-029|[s1] The s3files:GetAccessPoint permission is required for S3 Files access point validation during agent runtime creation. [2]|[28731]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Excerpt doesn't mention GetAccessPoint or validation."
+    },
+    "ms-010|[1] Cedar validation checks that policies are syntactically correct and comply with the schema. [1] In the key policy, the kms:ViaService value follows the format bedrock-agentcore.REGION.amazonaws.com , where REGION is the AWS Region where your policy engine is created.|[32519]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both facts correct; excerpt supports kms:ViaService format at least."
+    },
+    "xl-003|[2] [4] Se recomienda usar el método de la API para generar una clave de API de longue durée. Para la creación de una clave de API de longue durée, se utilizan operaciones de AWS Identity and Access Management API.|[20898, 20899]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Says API method; gold recommends console."
+    },
+    "ms-006|Los requests que no nombran un proyecto se asocian con el proyecto predeterminado de la cuenta. [1][2] Después de 30 días de archivar un proyecto, aún se puede listar un proyecto archivado. [1][3]|[12791, 12773, 12815]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Says after 30 days can list; evidence says within 30 days."
+    },
+    "et-031|[3] During the first tool call to an MCP server target within a session, the gateway initializes a connection with the target and stores the target’s session ID. Subsequent calls reuse this stored session ID. [5]|[27845, 27843]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Describes gateway first tool call, not initialize call."
+    },
+    "et-031|During the initialize call, a stateful MCP server returns the Mcp-Session-Id header. [1]|[28248]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Initialize call stated and supported."
+    },
+    "ms-005|[1] BMA session operations use the path on the host where the exec server runs.\n[1] A self-hosted exec server needs bedrock-mantle:RegisterEnvironment and bedrock-mantle:ConnectEnvironment.|[19713]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Path agents/sessions missing; permissions supported by excerpt."
+    },
+    "xl-014|[2][4] El tamaño máximo para archivos subidos a Amazon S3 mediante comandos de terminal es de 5 GB.|[19132, 19126]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "5 GB correct but excerpts only mention 10 MB limits."
+    },
+    "ms-007|[1] [2] Setting external_web_access to false keeps retrieval within the AWS boundary and prevents data from reaching the external internet. [2] The documents do not mention the acceptance of country codes for user location.|[12736, 12733]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Misses UK rejection; external_web_access part supported."
+    },
+    "xl-008|[1] [2] You must select a model before you can optimize a prompt. With selective optimization, you control which sections of your prompt can be modified.|[18890, 14957]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "States a model must be selected; excerpt 1 says so."
+    },
+    "et-010|Setting the legacy provider_data_share mode does not cause your content to be shared with a model provider. [1]|[13493]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Correctly says no sharing; excerpt states it verbatim."
+    },
+    "xl-008|You must select a model before you can optimize a prompt. [1]|[18890]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Correct; excerpt states it."
+    },
+    "xl-009|En AWS GovCloud (US) se debe habilitar el acceso a los modelos de terceros en la cuenta comercial enlazada y en la cuenta de GovCloud. [1][2]|[12224, 12225]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both commercial and GovCloud accounts; excerpt 1 states it."
+    },
+    "pp-010|No. [1] Inference traffic to the bedrock-runtime endpoint is tracked against separate quotas, even when calling the same underlying model. [1]|[14723]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Separate quotas; excerpt states separate tracking."
+    },
+    "pp-032|[5] Not explicitly stated, but sandboxed environments typically do not come with service-kept persistent disk by default. [3] Session storage can be configured for persistent filesystem data, but it is not a default feature.|[28431, 28318]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Hedged speculation, conflates Runtime session storage; no excerpt about Code Interpreter."
+    },
+    "pp-001|You can add up to 9 additional URLs by selecting Add Source URLs. [3]|[16414]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Nine additional URLs; excerpt states it."
+    },
+    "ms-011|[2] The policy that lets a gateway service role read a tool definition from Amazon S3 is not mentioned. [1] Each outbound attempt the gateway makes counts as a gateway invocation and is billed at gateway rates. A request that falls back across multiple destinations therefore counts as one gateway invocation for each attempt. [2] A request that falls back across multiple destinations therefore counts as one gateway invocation for each attempt.|[30047, 30050]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Missing AmazonS3ReadOnlyAccess; billing part supported by excerpt 1."
+    },
+    "et-008|The CreateGrantVersion operation is used for activating a grant when distributing model subscriptions through AWS License Manager. [3][4]|[20991, 20975]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Excerpts mention activating grants but not CreateGrantVersion."
+    },
+    "pp-044|[1] Machines in your private network do not need internet-routable addresses to reach the agent catalog. [3] Machines in your private network need to be privately reachable from inside your VPC to connect with the agent catalog.|[34569, 35349]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt 1 states no public IPs needed."
+    },
+    "et-010|[1] Not setting provider_data_share does not cause sharing. [4] Setting provider_data_share does not cause sharing today.|[13493, 13492]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt 1 states setting it does not cause sharing."
+    },
+    "et-036|[1] [2] [3] GroundTruth applies to FIXED generation datasets.|[33356, 33357, 33053]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt 1 states ground truth applies only to FIXED."
+    },
+    "et-028|[1][2] A PaymentInstrument can have the statuses INITIATED, ACTIVE, FAILED, or DELETED.|[30823, 30901]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both excerpts list the four statuses."
+    },
+    "et-004|[1] Search is served from the Amazon Bedrock web index. [2] Fetch is served from the Amazon Bedrock cache. [3] Search and Fetch are served from the Amazon Bedrock web index and cache respectively. [4] Not in the documents.|[12736, 12733, 12747, 12746]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt 2 states web index and cache."
+    },
+    "xl-022|AgentCore Memory aborda el desafío fundamental de la IA agéntica: la statelessness. [1] Sin la capacidad de memoria, los agentes de IA tratan cada interacción como una nueva instancia sin conocimiento de las conversaciones anteriores. [1] AgentCore Memory proporciona esta capacidad crítica, permitiendo que el agente construya una comprensión coherente de los usuarios a lo largo del tiempo. [1]|[28747]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Statelessness stated in excerpt 1."
+    },
+    "xl-023|[1] [2] [5]|[29582, 13486, 35372]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Answer contains only citation markers, no fact stated."
+    },
+    "ms-013|S3 Files and EFS access points need platform version V2 on AgentCore Runtime. [2][4] To validate an S3 Files access point, the execution role needs the S3 Files endpoint permissions and the file system policy needs to allow endpoint access. [2][5]|[28366, 28388, 28442]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Omits s3files:GetAccessPoint; V2 supported by citations."
+    },
+    "et-013|[1] [2] [4] The PutInvocationStep API stores fine-grained state checkpoints, including text and images, for each interaction.|[19646, 19639, 19649]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "State checkpoints stated in excerpts 1 and 2."
+    },
+    "pp-003|[3] The longest lifetime for a temporary credential string used to call the service is 12 hours. [3]|[20322]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Excerpt doesn't state 12 hours."
+    },
+    "ms-013|[5] S3 Files and EFS access points need platform version V2 on AgentCore Runtime.\n[2] To validate an S3 Files access point, the permission s3files:GetAccessPoint is required.|[28393, 28366]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both facts present and supported by excerpts 5 and 2."
+    },
+    "et-029|The s3files:GetAccessPoint permission is required for S3 Files access point validation during agent runtime creation. [1]|[28393]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Verbatim from cited excerpt."
+    },
+    "ms-002|[1] [2] The default timeout of a batch inference job is 24 hours. Each line of the input file contains a recordId and modelInput field.|[14582, 14540]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "24 hours supported; recordId/modelInput not in excerpts but timeout is."
+    },
+    "xl-010|The example requires curl with --aws-sigv4 support, which is available in curl 7.75.0 or later. [1][3]|[12173, 12464]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "7.75.0 stated in excerpts; English answer acceptable content-wise."
+    },
+    "pp-012|It is risky to give up too early on a slow generation call because if the generation call stalls, the gateway may move to the next destination without checking if the current one is still failing, leading to a clean error instead of a fallback to a healthy destination. [5]|[30041]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Misses retries/duplicate work; excerpt doesn't support claimed reasoning."
+    },
+    "pp-053|The FileDatasetProvider decides which of the two file layouts it is reading based on the file extension (\".jsonl\" → JSONL, otherwise JSON). [1]|[35077]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Format chosen by file extension; excerpt states it."
+    },
+    "pp-031|[4] By default, a cloud browsing session lasts 900 seconds (15 minutes). [5] After this duration, the session can persist beyond this with a new instance provisioned, but it will eventually shut down.|[31717, 28333]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "15 minutes correct but adds misapplied maxLifetime persistence claim."
+    },
+    "xl-005|The two endpoints that Amazon Bedrock supports are: bedrock-runtime.{region}.amazonaws.com and bedrock-mantle.{region}.api.aws. [1][2]|[12016, 14805]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both endpoints named; excerpts state them."
+    },
+    "ms-010|Cedar validation checks that policies are syntactically correct and comply with the schema. [1][2] In the key policy, the kms:ViaService value follows the format bedrock-agentcore.REGION.amazonaws.com , where REGION is the AWS Region where your policy engine is created. [1][2]|[32519, 32052]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both facts correct and stated in excerpts."
+    },
+    "et-025|[1][2] A BMA session creation request must include agent.model and role_arn fields to avoid an HTTP 400.|[19728, 19735]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Omits required environment field."
+    },
+    "pp-049|You remove all resources with agentcore remove all --yes and then deploy to tear down the project's resources. [1][2]|[27434, 30412]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "remove all then deploy; excerpt supports."
+    },
+    "et-045|auth.credentialName references the ARN of an API key credential provider holding a personal access token for private repos. [1][2]|[27576, 27578]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Says ARN; credentialName references the credential's project name."
+    },
+    "xl-006|[1] [2] [3] BMA usó rutas de sesión en el endpoint regional bedrock-mantle. Las rutas de sesión incluyen /openai/v1/agents/sessions para crear una sesión, /openai/v1/agents/sessions/{session_id} para recuperar una sesión y /openai/v1/agents/sessions/{session_id}/events para enviar eventos.|[19660, 28150, 19717]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Gives /openai/v1/agents/sessions path; excerpts state it."
+    },
+    "pp-016|When calls are spread across the whole world, the audit and metric records end up in CloudWatch Logs. [1][4]|[31948, 28692]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Answer says CloudWatch Logs, omits source Region; excerpts don't state it."
+    },
+    "et-037|The strategy field accepts sliding_window, summarization, or none. [1]|[27659]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Lists all three values; excerpt states them verbatim."
+    },
+    "pp-008|[5] Not in the documents. [3] AgentCore Memory provides long-term memory that preserves key insights across multiple sessions.|[19707, 28747]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Says not in documents, though excerpt 5 states no built-in long-term memory."
+    },
+    "et-044|[1] The Lambda function implements the get_weather and get_time tools.|[29184]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "get_weather and get_time stated in excerpt."
+    },
+    "xl-006|Las operaciones de sesión de BMA usan la ruta /openai/v1/agents/sessions. [1][3]|[19660, 19717]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Correct path, stated in excerpts 1 and 3."
+    },
+    "et-021|env supplies explicit environment values, while env_vars names variables to inherit from the execution environment. [1]|[19706]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Matches evidence exactly; excerpt states it."
+    },
+    "et-013|PutInvocationStep API stores state checkpoints, including text and images, for each interaction. [1][2]|[19646, 19639]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "State checkpoints with text and images; excerpts state it."
+    },
+    "ms-008|[1] [2] StopRuntimeSession returns a response in the format provided in the first excerpt.\n[2] A2A servers return errors as standard JSON-RPC 2.0 error responses, using JSON-RPC error code -32054 (HTTP 409).|[28357, 27873]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Missing RetryableConflictException/409 for provisioning; JSON-RPC part supported."
+    },
+    "pp-052|[1] Not every part. It focuses on the current state of the conversation and the specific point in the conversation.|[32821]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Wrong reason given; excerpt is goal success template, says nothing about partial coverage."
+    },
+    "et-023|To the knowledge bases from which you want to allow the role to retrieve information. [1]|[21044]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Matches evidence; excerpt states it verbatim."
+    },
+    "et-040|CUSTOM_JWT inbound is combined with GATEWAY_IAM_ROLE outbound when you use OAuth for end users authentication. [1][2]|[29132, 29129]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Omits per-user isolation for non-IAM callers; excerpt supports OAuth end users claim."
+    },
+    "pp-008|No, the OpenAI managed agents offering does not remember things between separate conversations out of the box. [3][4]|[28747, 28758]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Correct no, but excerpts describe AgentCore Memory, not OpenAI preview."
+    },
+    "ms-002|The default timeout of a batch inference job is 24 hours. [1][2] Each line of the input file contains a recordId field and a modelInput field. [1][5]|[14582, 14540, 14557]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Both facts stated and supported by excerpts."
+    },
+    "et-004|When external_web_access is set to false, Search is served from the Amazon Bedrock web index and Fetch is served from the Amazon Bedrock cache. [1][2]|[12736, 12733]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt 2 states both facts verbatim."
+    },
+    "ms-003|[1] The bedrock-mantle endpoint does not share quotas with the bedrock-runtime endpoint. [1] When a request is admitted, the input-token check includes the input tokens plus the requested max_tokens value.|[14807]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Excerpt states max_tokens but not independence from bedrock-runtime quotas."
+    },
+    "pp-042|[2] You can modify an agent's instructions by updating its configuration at invocation time using the InvokeInlineAgent API. [1]|[19003, 18976]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Answer gives inline agents, not bundles; excerpt supports inline claim."
+    },
+    "et-024|The environment variables OPENAI_API_KEY and OPENAI_BASE_URL are required. [2][3]|[12176, 12174]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Answer gives OPENAI variables; excerpt [2] does state those, but wrong question context."
+    },
+    "pp-037|Traces can take about a minute to become searchable. [1]|[34827]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Answer says a minute; gold says 2–5 minutes. Excerpt states one minute."
+    },
+    "pp-052|No. [1][2] The failure analysis evaluator examines each failure, locates it at a span, determines the root cause, and recommends what to change. [3] It does not examine every part of an enormous conversation. [1][2]|[32821, 32851, 32858]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Correct 'No', but no excerpt mentions partial coverage of large sessions."
+    },
+    "et-036|Ground truth applies to a FIXED generation. [1]|[33356]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "FIXED stated and supported by excerpt."
+    },
+    "et-033|[2] [4] If the registry has a custom metadata schema, GetRegistry fails because the service cannot decrypt the schema. Additionally, GetRegistryRecord fails because the service cannot decrypt the record descriptors.|[34228, 34632]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Correct fact, but cited excerpts don't mention GetRegistry custom metadata schema."
+    },
+    "xl-003|You are recommended to generate a long-term Amazon Bedrock API key using the API. [1][2]|[20895, 20898]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Answer says API; evidence recommends console. Excerpts don't recommend API."
+    },
+    "pp-020|[1] us.openai.gpt-6.1-sol|[20614]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Answer gives model ID, not bedrock-mantle hostname."
+    },
+    "et-005|[2] [4] For Converse and ConverseStream calls, you set requestMetadata in the request body for Converse and through the requestMetadata field in the request body for ConverseStream. [4]|[12392, 14857]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Request body correct; cited excerpts don't state body location."
+    },
+    "pp-042|You can change an agent's instructions without shipping new code by sending a PrepareAgent request with an Agents for Amazon Bedrock build-time endpoint, and then test the agent's optimized performance by submitting an InvokeAgent request with an Agents for Amazon Bedrock runtime endpoint, using the TSTALIASID alias of the agent. [1][4]|[34817, 19329]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Answer describes PrepareAgent, not bundles; excerpt [4] states PrepareAgent step."
+    },
+    "pp-022|No, the newer inference hostname is not offered everywhere the service is. [2][4]|[10279, 11840]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Says no correctly; excerpts don't state mantle endpoint is in a subset."
+    },
+    "et-028|A PaymentInstrument can have the statuses INITIATED, ACTIVE, FAILED, and DELETED. [1]|[30823]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "All four statuses listed and stated in excerpt."
+    },
+    "pp-047|Agent-to-agent servers report failures in a string format. [3]|[32377]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Says string format, not JSON-RPC; excerpt unrelated."
+    },
+    "pp-030|```xml [1][2] <response> [1][2] <reasoning>Not at all in the documents. [2][5] The documents do not provide information about the time frame for distilled facts to be ready to be looked up.</reasoning> [1][2] <answer>Not at all</answer> </response>|[18096, 18686, 18218]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Malformed non-answer; excerpts are evaluator prompts."
+    },
+    "ms-009|[2] [1] When the memory configuration is omitted, managed memory is provisioned. [1] The summarization truncation strategy can be set, and it currently uses the harness model.|[27590, 27603]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Omits sliding_window and none strategies; managed memory supported."
+    },
+    "pp-012|[2] It is risky to give up too early on a slow generation call because the response might not be complete yet. [2] This is why polling is used to check the job status until it is completed.|[20407]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Misses retries/duplicate work; excerpt is unrelated code."
+    },
+    "xl-018|Los resúmenes de motores de políticas y de políticas omiten el contenido encriptado. [1] Los resúmenes de motores de políticas no llevan descripciones, y los resúmenes de políticas no llevan definiciones. [1]|[32351]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Encrypted content omitted, stated in excerpt."
+    },
+    "pp-006|They are charged at public rates. [1][3]|[21031, 21032]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Excerpts cover deleted grants and expiry, not disabled grants."
+    },
+    "et-024|[3] Your AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, and AWS_SESSION_TOKEN environment variables.|[12174]": {
+      "answer_correct": false,
+      "citations_support": false,
+      "note": "Presents optional AWS_SESSION_TOKEN as required; excerpt doesn't mention it."
+    },
+    "et-040|[2] CUSTOM_JWT inbound with GATEWAY_IAM_ROLE outbound is used when you want per-user isolation for callers who are not IAM principals. [3] When a gateway uses CUSTOM_JWT inbound authentication in front of a Memory connector target, the gateway validates the token and the token's claims become available to the gateway's access-control policies as principal tags. [4] If a policy allows the request, the gateway forwards it to the Memory data plane under its gateway execution role (the GATEWAY_IAM_ROLE outbound credential mode).|[29129, 29150, 29152]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt [2] states per-user isolation for non-IAM callers."
+    },
+    "pp-045|You should use the Web Search Tool connector. [3]|[31740]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt states using the Web Search Tool connector in GovCloud."
+    },
+    "et-006|[1] [2] [3] [4] [5] The aws-marketplace:ProductId condition key can be used to control subscription to specific Amazon Bedrock serverless models that have a product ID in AWS Marketplace.|[12310, 12206, 12207, 12311, 12312]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt [1] states the key controls model subscription."
+    },
+    "pp-010|[1] No, traffic to the other inference hostname does not count against the same limit. It is governed by its own set of quotas. [3]|[14356, 12415]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Excerpt [3] says each endpoint has its own quotas."
+    },
+    "et-034|The failure analysis evaluator returns failure insights in the insightResults field of the GetBatchEvaluation response. [1][3]|[32860, 33192]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Failure insights in insightResults match the grouped findings; excerpt [1] supports this."
+    },
+    "ms-006|[1] Requests that do not name a project are associated with the default project in your AWS account. [1] A project can still be listed for 30 days after it has been archived.|[12791]": {
+      "answer_correct": true,
+      "citations_support": false,
+      "note": "Cited excerpt lacks the default-project fact."
+    },
+    "et-022|[1] [2] [4] A gateway should avoid calling sts:AssumeRole on every request to prevent exceeding AWS STS request rate quotas and to cache the credentials for the session lifetime.|[14826, 14885, 14840]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "States STS rate quota risk; excerpts 2 and 4 support."
+    },
+    "et-015|The AWS CLI command that corresponds to the CreatePromptRouter API is: [1] aws bedrock create-prompt-router. [1]|[19399]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "create-prompt-router named; excerpt states it."
+    },
+    "et-037|[1] [2] The strategy field of the --truncation JSON accepts sliding_window, summarization, or none.|[27659, 27602]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "All three values listed; excerpt 1 states them."
+    },
+    "et-045|[1] [2] auth.credentialName references the ARN of an API key credential provider holding a personal access token for private repos.|[27576, 27578]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "API key credential with personal access token; excerpts support."
+    },
+    "ms-007|Setting external_web_access to false keeps retrieval within the AWS boundary, and your request data does not leave the AWS boundary. [2][4] Not in the documents. [1][2]|[12733, 12747, 12736]": {
+      "answer_correct": false,
+      "citations_support": true,
+      "note": "Says UK not in documents; gold says UK rejected."
+    },
+    "et-035|[1] The root volume is ephemeral and is deleted when the instance terminates. [2] Deleting a volume content is a property of the session, not of the individual agent, so stopping one agent runtime does not delete data.|[35549, 35562]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Ephemeral, deleted at termination; excerpt 1 supports."
+    },
+    "ms-009|When the memory configuration is omitted, managed memory is provisioned by the service. [1][2] The summarization truncation strategy and the sliding_window truncation strategy can be set. [2][5]|[27603, 27590, 27602]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Managed memory and both strategies; excerpts 2 and 5 support."
+    },
+    "et-034|[2] [3] [4] Batch evaluations return failure insights in the insightResults field of the GetBatchEvaluation response. Each insight describes a pattern, its root causes, and suggested fixes. Amazon Bedrock AgentCore Evaluations now includes the failure analysis evaluator, which finds failures in your agent sessions, determines the root cause of each failure, and groups the findings across sessions into insights.|[32858, 33192, 35801]": {
+      "answer_correct": true,
+      "citations_support": true,
+      "note": "Grouped findings/insights in insightResults; excerpts support."
+    }
+  }
+}

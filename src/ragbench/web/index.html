@@ -62,7 +62,7 @@
   .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
   .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
   .s-embed { background: var(--embed); } .s-search { background: var(--search); }
-  .s-rerank { background: var(--rerank); } .s-generate { background: var(--generate); } .s-steps { background: var(--steps); }
+  .s-rerank { background: var(--rerank); } .s-generate { background: var(--generate); } .s-steps { background: var(--steps); } .s-attribute { background: var(--rerank); opacity: .6; }
   .taught { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 10px 0; }
   .taught h3 { margin: 0 0 6px; }
   .taught ul { margin: 4px 0 6px; padding-left: 18px; }
@@ -145,8 +145,8 @@ const SAMPLES = [
   "¿Qué lenguajes admite el Code Interpreter de AgentCore?",
   "What is the capital of Australia?"
 ];
-const STAGES = ["steps", "embed", "search", "rerank", "generate"];
-const STAGE_NAMES = { steps: "search steps (answer model)" };
+const STAGES = ["steps", "embed", "search", "rerank", "generate", "attribute"];
+const STAGE_NAMES = { steps: "search steps (answer model)", attribute: "citations by the reranker" };
 const $ = (selector, root = document) => root.querySelector(selector);
 
 function el(tag, attributes = {}, ...children) {
@@ -354,8 +354,11 @@ async function loadPlaybooks() {
   if (!taught.length) return;
   for (const select of document.querySelectorAll(".playbook")) {
     for (const item of data.playbooks) {
-      const steps = item.search_steps.length ? item.search_steps.join(" + ") : "no search step";
-      select.append(el("option", { value: item.version, text: `${item.version} (${steps}${item.quote_first ? ", quote first" : ""})` }));
+      const parts = [item.search_steps.length ? item.search_steps.join(" + ") : "no search step"];
+      if (item.quote_first) parts.push("quote first");
+      if (item.cite_by_reranker) parts.push("citations by the reranker");
+      if (item.examples && item.examples_per_question) parts.push(`${item.examples} worked examples`);
+      select.append(el("option", { value: item.version, text: `${item.version} (${parts.join(", ")})` }));
     }
     select.addEventListener("change", () => lockConfig(select.closest(".col")));
   }

@@ -71,7 +71,7 @@ clean: models-down ## Remove run artefacts in .run/ (logs, pid files, the parse 
 
 # --- the work -----------------------------------------------------------------------
 
-.PHONY: parse ingest serve ask tune eval eval-check screenshot
+.PHONY: parse ingest serve ask tune eval eval-check screenshot screenshot-taught
 parse: ## Parse the PDFs and print pages, characters and sections per document
 	$(PY) -m ragbench.parse
 
@@ -95,6 +95,9 @@ eval-check: ## Re-run retrieval on the test split and check it is identical to r
 
 screenshot: ## Save docs/screenshot.png from the running page, with the Google Chrome that is already installed
 	uv run --with playwright python scripts/screenshot.py
+
+screenshot-taught: ## Save docs/screenshot-taught.png: the base pipeline beside the latest taught playbook
+	uv run --with playwright python scripts/screenshot.py light taught
 
 # --- teaching the local model -----------------------------------------------------------
 

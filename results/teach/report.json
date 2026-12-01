@@ -1,0 +1,3850 @@
+{
+  "generated": "2026-12-01T06:35:23Z",
+  "machine": {
+    "cpu": "Apple M5",
+    "memory_gb": 16,
+    "os": "Darwin 25.6.0 arm64",
+    "llama_server": "version: 0.7.0 (build 11669, commit 620d2225c)",
+    "postgresql": "17.12 (Debian 17.12-1.pgdg12+1)",
+    "pgvector": "0.8.7",
+    "python": "3.12.16"
+  },
+  "teacher": {
+    "name": "Claude Opus 5.5",
+    "model": "claude-opus-5-5"
+  },
+  "student": "Qwen2.5-3B-Instruct (Q4_K_M) through llama-server",
+  "target_accuracy": 0.9,
+  "test": {
+    "baseline": {
+      "generated": "2026-12-01T00:08:48Z",
+      "playbook": "none",
+      "seconds": 554.2,
+      "summary": {
+        "questions": 106,
+        "accuracy": {
+          "n": 106,
+          "count": 47,
+          "share": 0.4434,
+          "ci95": [
+            0.3491,
+            0.5377
+          ]
+        },
+        "fact_accuracy": {
+          "n": 106,
+          "count": 71,
+          "share": 0.6698,
+          "ci95": [
+            0.5755,
+            0.7547
+          ]
+        },
+        "by_kind": {
+          "exact_term": {
+            "accuracy": {
+              "n": 27,
+              "count": 16,
+              "share": 0.5926,
+              "ci95": [
+                0.4074,
+                0.7778
+              ]
+            },
+            "fact_accuracy": {
+              "n": 27,
+              "count": 23,
+              "share": 0.8519,
+              "ci95": [
+                0.7037,
+                0.963
+              ]
+            }
+          },
+          "paraphrase": {
+            "accuracy": {
+              "n": 34,
+              "count": 6,
+              "share": 0.1765,
+              "ci95": [
+                0.0588,
+                0.3235
+              ]
+            },
+            "fact_accuracy": {
+              "n": 34,
+              "count": 16,
+              "share": 0.4706,
+              "ci95": [
+                0.2941,
+                0.6471
+              ]
+            }
+          },
+          "multi_section": {
+            "accuracy": {
+              "n": 11,
+              "count": 1,
+              "share": 0.0909,
+              "ci95": [
+                0.0,
+                0.2727
+              ]
+            },
+            "fact_accuracy": {
+              "n": 11,
+              "count": 6,
+              "share": 0.5455,
+              "ci95": [
+                0.2727,
+                0.8182
+              ]
+            }
+          },
+          "cross_lingual": {
+            "accuracy": {
+              "n": 14,
+              "count": 7,
+              "share": 0.5,
+              "ci95": [
+                0.2143,
+                0.7857
+              ]
+            },
+            "fact_accuracy": {
+              "n": 14,
+              "count": 9,
+              "share": 0.6429,
+              "ci95": [
+                0.3571,
+                0.8571
+              ]
+            }
+          },
+          "unanswerable": {
+            "accuracy": {
+              "n": 20,
+              "count": 17,
+              "share": 0.85,
+              "ci95": [
+                0.7,
+                1.0
+              ]
+            },
+            "fact_accuracy": {
+              "n": 20,
+              "count": 17,
+              "share": 0.85,
+              "ci95": [
+                0.7,
+                1.0
+              ]
+            }
+          }
+        },
+        "answerable": {
+          "accuracy": {
+            "n": 86,
+            "count": 30,
+            "share": 0.3488,
+            "ci95": [
+              0.2558,
+              0.4535
+            ]
+          },
+          "wrongly_refused": 10,
+          "contains_fact": 54,
+          "cited_covering": 33,
+          "fact_without_covering_citation": 24,
+          "flagged": 2
+        },
+        "unanswerable": {
+          "refused": {
+            "n": 20,
+            "count": 17,
+            "share": 0.85,
+            "ci95": [
+              0.7,
+              1.0
+            ]
+          }
+        },
+        "ceilings": {
+          "evidence_in_front": {
+            "n": 86,
+            "count": 56,
+            "share": 0.6512,
+            "ci95": [
+              0.5465,
+              0.7558
+            ]
+          },
+          "accuracy_with_evidence_in_front": {
+            "n": 56,
+            "count": 30,
+            "share": 0.5357,
+            "ci95": [
+              0.4107,
+              0.6607
+            ]
+          },
+          "accuracy_if_every_one_were_right": 0.717
+        }
+      },
+      "cost": {
+        "questions": 106,
+        "latency_ms": {
+          "p50": 5155.4,
+          "p95": 7168.6
+        },
+        "mean_latency_ms": 5225.3,
+        "student_calls_per_question": 0.97,
+        "answer_prompt_tokens": {
+          "mean": 2022.6,
+          "p95": 4108.2
+        },
+        "student_prompt_tokens_per_question": 1965.4,
+        "mean_ms_by_stage": {
+          "embed": 26.1,
+          "generate": 2090.0,
+          "rerank": 2935.3,
+          "search": 173.8
+        }
+      },
+      "reruns": []
+    },
+    "final": {
+      "generated": "2026-12-01T06:16:59Z",
+      "playbook": "v004",
+      "seconds": 690.8,
+      "summary": {
+        "questions": 106,
+        "accuracy": {
+          "n": 106,
+          "count": 61,
+          "share": 0.5755,
+          "ci95": [
+            0.4811,
+            0.6698
+          ]
+        },
+        "fact_accuracy": {
+          "n": 106,
+          "count": 74,
+          "share": 0.6981,
+          "ci95": [
+            0.6038,
+            0.783
+          ]
+        },
+        "by_kind": {
+          "exact_term": {
+            "accuracy": {
+              "n": 27,
+              "count": 22,
+              "share": 0.8148,
+              "ci95": [
+                0.6667,
+                0.963
+              ]
+            },
+            "fact_accuracy": {
+              "n": 27,
+              "count": 23,
+              "share": 0.8519,
+              "ci95": [
+                0.7037,
+                0.963
+              ]
+            }
+          },
+          "paraphrase": {
+            "accuracy": {
+              "n": 34,
+              "count": 8,
+              "share": 0.2353,
+              "ci95": [
+                0.0882,
+                0.3824
+              ]
+            },
+            "fact_accuracy": {
+              "n": 34,
+              "count": 16,
+              "share": 0.4706,
+              "ci95": [
+                0.3235,
+                0.6471
+              ]
+            }
+          },
+          "multi_section": {
+            "accuracy": {
+              "n": 11,
+              "count": 3,
+              "share": 0.2727,
+              "ci95": [
+                0.0,
+                0.5455
+              ]
+            },
+            "fact_accuracy": {
+              "n": 11,
+              "count": 7,
+              "share": 0.6364,
+              "ci95": [
+                0.3636,
+                0.9091
+              ]
+            }
+          },
+          "cross_lingual": {
+            "accuracy": {
+              "n": 14,
+              "count": 10,
+              "share": 0.7143,
+              "ci95": [
+                0.4286,
+                0.9286
+              ]
+            },
+            "fact_accuracy": {
+              "n": 14,
+              "count": 10,
+              "share": 0.7143,
+              "ci95": [
+                0.4286,
+                0.9286
+              ]
+            }
+          },
+          "unanswerable": {
+            "accuracy": {
+              "n": 20,
+              "count": 18,
+              "share": 0.9,
+              "ci95": [
+                0.75,
+                1.0
+              ]
+            },
+            "fact_accuracy": {
+              "n": 20,
+              "count": 18,
+              "share": 0.9,
+              "ci95": [
+                0.75,
+                1.0
+              ]
+            }
+          }
+        },
+        "answerable": {
+          "accuracy": {
+            "n": 86,
+            "count": 43,
+            "share": 0.5,
+            "ci95": [
+              0.3953,
+              0.6047
+            ]
+          },
+          "wrongly_refused": 10,
+          "contains_fact": 56,
+          "cited_covering": 49,
+          "fact_without_covering_citation": 13,
+          "flagged": 0
+        },
+        "unanswerable": {
+          "refused": {
+            "n": 20,
+            "count": 18,
+            "share": 0.9,
+            "ci95": [
+              0.75,
+              1.0
+            ]
+          }
+        },
+        "ceilings": {
+          "evidence_in_front": {
+            "n": 86,
+            "count": 61,
+            "share": 0.7093,
+            "ci95": [
+              0.6163,
+              0.8023
+            ]
+          },
+          "accuracy_with_evidence_in_front": {
+            "n": 61,
+            "count": 43,
+            "share": 0.7049,
+            "ci95": [
+              0.5902,
+              0.8197
+            ]
+          },
+          "accuracy_if_every_one_were_right": 0.7642
+        }
+      },
+      "cost": {
+        "questions": 106,
+        "latency_ms": {
+          "p50": 6114.8,
+          "p95": 9004.9
+        },
+        "mean_latency_ms": 6506.1,
+        "student_calls_per_question": 1.0,
+        "answer_prompt_tokens": {
+          "mean": 2165.6,
+          "p95": 4174.5
+        },
+        "student_prompt_tokens_per_question": 2165.6,
+        "mean_ms_by_stage": {
+          "attribute": 247.2,
+          "embed": 46.2,
+          "generate": 2091.2,
+          "rerank": 3903.2,
+          "search": 218.3
+        }
+      },
+      "reruns": []
+    },
+    "paired": {
+      "questions": 106,
+      "correct_before": 47,
+      "correct_after": 61,
+      "only_before_correct": 9,
+      "only_after_correct": 23,
+      "mcnemar_p": 0.0201,
+      "difference": 0.1321,
+      "difference_ci95": [
+        0.0283,
+        0.2358
+      ]
+    },
+    "final_failures": {
+      "evidence not among the reranked candidates": 15,
+      "evidence in front, expected fact missing from the answer": 10,
+      "evidence among the candidates but not in the prompt": 10,
+      "fact right, citation does not cover the evidence": 4,
+      "refused with the evidence in front": 4,
+      "unanswerable question answered": 2
+    },
+    "ablations": {
+      "no-search-steps": {
+        "description": "the final playbook with every search step switched off",
+        "generated": "2026-12-01T06:28:56Z",
+        "summary": {
+          "questions": 106,
+          "accuracy": {
+            "n": 106,
+            "count": 61,
+            "share": 0.5755,
+            "ci95": [
+              0.4811,
+              0.6698
+            ]
+          },
+          "fact_accuracy": {
+            "n": 106,
+            "count": 74,
+            "share": 0.6981,
+            "ci95": [
+              0.6038,
+              0.783
+            ]
+          },
+          "by_kind": {
+            "exact_term": {
+              "accuracy": {
+                "n": 27,
+                "count": 22,
+                "share": 0.8148,
+                "ci95": [
+                  0.6667,
+                  0.963
+                ]
+              },
+              "fact_accuracy": {
+                "n": 27,
+                "count": 23,
+                "share": 0.8519,
+                "ci95": [
+                  0.7037,
+                  0.963
+                ]
+              }
+            },
+            "paraphrase": {
+              "accuracy": {
+                "n": 34,
+                "count": 8,
+                "share": 0.2353,
+                "ci95": [
+                  0.0882,
+                  0.3824
+                ]
+              },
+              "fact_accuracy": {
+                "n": 34,
+                "count": 16,
+                "share": 0.4706,
+                "ci95": [
+                  0.3235,
+                  0.6471
+                ]
+              }
+            },
+            "multi_section": {
+              "accuracy": {
+                "n": 11,
+                "count": 3,
+                "share": 0.2727,
+                "ci95": [
+                  0.0,
+                  0.5455
+                ]
+              },
+              "fact_accuracy": {
+                "n": 11,
+                "count": 7,
+                "share": 0.6364,
+                "ci95": [
+                  0.3636,
+                  0.9091
+                ]
+              }
+            },
+            "cross_lingual": {
+              "accuracy": {
+                "n": 14,
+                "count": 10,
+                "share": 0.7143,
+                "ci95": [
+                  0.4286,
+                  0.9286
+                ]
+              },
+              "fact_accuracy": {
+                "n": 14,
+                "count": 10,
+                "share": 0.7143,
+                "ci95": [
+                  0.4286,
+                  0.9286
+                ]
+              }
+            },
+            "unanswerable": {
+              "accuracy": {
+                "n": 20,
+                "count": 18,
+                "share": 0.9,
+                "ci95": [
+                  0.75,
+                  1.0
+                ]
+              },
+              "fact_accuracy": {
+                "n": 20,
+                "count": 18,
+                "share": 0.9,
+                "ci95": [
+                  0.75,
+                  1.0
+                ]
+              }
+            }
+          },
+          "answerable": {
+            "accuracy": {
+              "n": 86,
+              "count": 43,
+              "share": 0.5,
+              "ci95": [
+                0.3953,
+                0.6047
+              ]
+            },
+            "wrongly_refused": 10,
+            "contains_fact": 56,
+            "cited_covering": 49,
+            "fact_without_covering_citation": 13,
+            "flagged": 0
+          },
+          "unanswerable": {
+            "refused": {
+              "n": 20,
+              "count": 18,
+              "share": 0.9,
+              "ci95": [
+                0.75,
+                1.0
+              ]
+            }
+          },
+          "ceilings": {
+            "evidence_in_front": {
+              "n": 86,
+              "count": 61,
+              "share": 0.7093,
+              "ci95": [
+                0.6163,
+                0.8023
+              ]
+            },
+            "accuracy_with_evidence_in_front": {
+              "n": 61,
+              "count": 43,
+              "share": 0.7049,
+              "ci95": [
+                0.5902,
+                0.8197
+              ]
+            },
+            "accuracy_if_every_one_were_right": 0.7642
+          }
+        },
+        "cost": {
+          "questions": 106,
+          "latency_ms": {
+            "p50": 6303.2,
+            "p95": 9455.0
+          },
+          "mean_latency_ms": 6742.8,
+          "student_calls_per_question": 1.0,
+          "answer_prompt_tokens": {
+            "mean": 2165.6,
+            "p95": 4174.5
+          },
+          "student_prompt_tokens_per_question": 2165.6,
+          "mean_ms_by_stage": {
+            "attribute": 251.1,
+            "embed": 28.2,
+            "generate": 2213.3,
+            "rerank": 4023.0,
+            "search": 227.2
+          }
+        },
+        "paired_against_final": {
+          "questions": 106,
+          "correct_before": 61,
+          "correct_after": 61,
+          "only_before_correct": 0,
+          "only_after_correct": 0,
+          "mcnemar_p": 1.0,
+          "difference": 0.0,
+          "difference_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "no-answer-playbook": {
+        "description": "the final playbook with the base answer prompt (no taught wording, examples or procedure)",
+        "generated": "2026-12-01T06:32:51Z",
+        "summary": {
+          "questions": 106,
+          "accuracy": {
+            "n": 106,
+            "count": 52,
+            "share": 0.4906,
+            "ci95": [
+              0.3962,
+              0.5849
+            ]
+          },
+          "fact_accuracy": {
+            "n": 106,
+            "count": 75,
+            "share": 0.7075,
+            "ci95": [
+              0.6226,
+              0.7925
+            ]
+          },
+          "by_kind": {
+            "exact_term": {
+              "accuracy": {
+                "n": 27,
+                "count": 18,
+                "share": 0.6667,
+                "ci95": [
+                  0.4815,
+                  0.8519
+                ]
+              },
+              "fact_accuracy": {
+                "n": 27,
+                "count": 24,
+                "share": 0.8889,
+                "ci95": [
+                  0.7407,
+                  1.0
+                ]
+              }
+            },
+            "paraphrase": {
+              "accuracy": {
+                "n": 34,
+                "count": 9,
+                "share": 0.2647,
+                "ci95": [
+                  0.1176,
+                  0.4118
+                ]
+              },
+              "fact_accuracy": {
+                "n": 34,
+                "count": 19,
+                "share": 0.5588,
+                "ci95": [
+                  0.3824,
+                  0.7353
+                ]
+              }
+            },
+            "multi_section": {
+              "accuracy": {
+                "n": 11,
+                "count": 1,
+                "share": 0.0909,
+                "ci95": [
+                  0.0,
+                  0.2727
+                ]
+              },
+              "fact_accuracy": {
+                "n": 11,
+                "count": 6,
+                "share": 0.5455,
+                "ci95": [
+                  0.2727,
+                  0.8182
+                ]
+              }
+            },
+            "cross_lingual": {
+              "accuracy": {
+                "n": 14,
+                "count": 7,
+                "share": 0.5,
+                "ci95": [
+                  0.2143,
+                  0.7857
+                ]
+              },
+              "fact_accuracy": {
+                "n": 14,
+                "count": 9,
+                "share": 0.6429,
+                "ci95": [
+                  0.3571,
+                  0.8571
+                ]
+              }
+            },
+            "unanswerable": {
+              "accuracy": {
+                "n": 20,
+                "count": 17,
+                "share": 0.85,
+                "ci95": [
+                  0.7,
+                  1.0
+                ]
+              },
+              "fact_accuracy": {
+                "n": 20,
+                "count": 17,
+                "share": 0.85,
+                "ci95": [
+                  0.7,
+                  1.0
+                ]
+              }
+            }
+          },
+          "answerable": {
+            "accuracy": {
+              "n": 86,
+              "count": 35,
+              "share": 0.407,
+              "ci95": [
+                0.3023,
+                0.5116
+              ]
+            },
+            "wrongly_refused": 8,
+            "contains_fact": 59,
+            "cited_covering": 39,
+            "fact_without_covering_citation": 24,
+            "flagged": 3
+          },
+          "unanswerable": {
+            "refused": {
+              "n": 20,
+              "count": 17,
+              "share": 0.85,
+              "ci95": [
+                0.7,
+                1.0
+              ]
+            }
+          },
+          "ceilings": {
+            "evidence_in_front": {
+              "n": 86,
+              "count": 61,
+              "share": 0.7093,
+              "ci95": [
+                0.6163,
+                0.8023
+              ]
+            },
+            "accuracy_with_evidence_in_front": {
+              "n": 61,
+              "count": 35,
+              "share": 0.5738,
+              "ci95": [
+                0.459,
+                0.6885
+              ]
+            },
+            "accuracy_if_every_one_were_right": 0.7642
+          }
+        },
+        "cost": {
+          "questions": 106,
+          "latency_ms": {
+            "p50": 1962.1,
+            "p95": 3712.1
+          },
+          "mean_latency_ms": 2203.6,
+          "student_calls_per_question": 1.0,
+          "answer_prompt_tokens": {
+            "mean": 1814.2,
+            "p95": 3823.8
+          },
+          "student_prompt_tokens_per_question": 1814.2,
+          "mean_ms_by_stage": {
+            "embed": 1.1,
+            "generate": 2037.4,
+            "rerank": 11.7,
+            "search": 153.4
+          }
+        },
+        "paired_against_final": {
+          "questions": 106,
+          "correct_before": 52,
+          "correct_after": 61,
+          "only_before_correct": 10,
+          "only_after_correct": 19,
+          "mcnemar_p": 0.136,
+          "difference": 0.0849,
+          "difference_ci95": [
+            -0.0094,
+            0.1792
+          ]
+        }
+      },
+      "settings-only": {
+        "description": "the final retrieval settings with nothing else of the playbook",
+        "generated": "2026-12-01T06:32:59Z",
+        "summary": {
+          "questions": 106,
+          "accuracy": {
+            "n": 106,
+            "count": 52,
+            "share": 0.4906,
+            "ci95": [
+              0.3962,
+              0.5849
+            ]
+          },
+          "fact_accuracy": {
+            "n": 106,
+            "count": 75,
+            "share": 0.7075,
+            "ci95": [
+              0.6226,
+              0.7925
+            ]
+          },
+          "by_kind": {
+            "exact_term": {
+              "accuracy": {
+                "n": 27,
+                "count": 18,
+                "share": 0.6667,
+                "ci95": [
+                  0.4815,
+                  0.8519
+                ]
+              },
+              "fact_accuracy": {
+                "n": 27,
+                "count": 24,
+                "share": 0.8889,
+                "ci95": [
+                  0.7407,
+                  1.0
+                ]
+              }
+            },
+            "paraphrase": {
+              "accuracy": {
+                "n": 34,
+                "count": 9,
+                "share": 0.2647,
+                "ci95": [
+                  0.1176,
+                  0.4118
+                ]
+              },
+              "fact_accuracy": {
+                "n": 34,
+                "count": 19,
+                "share": 0.5588,
+                "ci95": [
+                  0.3824,
+                  0.7353
+                ]
+              }
+            },
+            "multi_section": {
+              "accuracy": {
+                "n": 11,
+                "count": 1,
+                "share": 0.0909,
+                "ci95": [
+                  0.0,
+                  0.2727
+                ]
+              },
+              "fact_accuracy": {
+                "n": 11,
+                "count": 6,
+                "share": 0.5455,
+                "ci95": [
+                  0.2727,
+                  0.8182
+                ]
+              }
+            },
+            "cross_lingual": {
+              "accuracy": {
+                "n": 14,
+                "count": 7,
+                "share": 0.5,
+                "ci95": [
+                  0.2143,
+                  0.7857
+                ]
+              },
+              "fact_accuracy": {
+                "n": 14,
+                "count": 9,
+                "share": 0.6429,
+                "ci95": [
+                  0.3571,
+                  0.8571
+                ]
+              }
+            },
+            "unanswerable": {
+              "accuracy": {
+                "n": 20,
+                "count": 17,
+                "share": 0.85,
+                "ci95": [
+                  0.7,
+                  1.0
+                ]
+              },
+              "fact_accuracy": {
+                "n": 20,
+                "count": 17,
+                "share": 0.85,
+                "ci95": [
+                  0.7,
+                  1.0
+                ]
+              }
+            }
+          },
+          "answerable": {
+            "accuracy": {
+              "n": 86,
+              "count": 35,
+              "share": 0.407,
+              "ci95": [
+                0.3023,
+                0.5116
+              ]
+            },
+            "wrongly_refused": 8,
+            "contains_fact": 59,
+            "cited_covering": 39,
+            "fact_without_covering_citation": 24,
+            "flagged": 3
+          },
+          "unanswerable": {
+            "refused": {
+              "n": 20,
+              "count": 17,
+              "share": 0.85,
+              "ci95": [
+                0.7,
+                1.0
+              ]
+            }
+          },
+          "ceilings": {
+            "evidence_in_front": {
+              "n": 86,
+              "count": 61,
+              "share": 0.7093,
+              "ci95": [
+                0.6163,
+                0.8023
+              ]
+            },
+            "accuracy_with_evidence_in_front": {
+              "n": 61,
+              "count": 35,
+              "share": 0.5738,
+              "ci95": [
+                0.459,
+                0.6885
+              ]
+            },
+            "accuracy_if_every_one_were_right": 0.7642
+          }
+        },
+        "cost": {
+          "questions": 106,
+          "latency_ms": {
+            "p50": 64.3,
+            "p95": 82.6
+          },
+          "mean_latency_ms": 68.8,
+          "student_calls_per_question": 1.0,
+          "answer_prompt_tokens": {
+            "mean": 1814.2,
+            "p95": 3823.8
+          },
+          "student_prompt_tokens_per_question": 1814.2,
+          "mean_ms_by_stage": {
+            "embed": 0.6,
+            "generate": 0.2,
+            "rerank": 8.2,
+            "search": 59.8
+          }
+        },
+        "paired_against_final": {
+          "questions": 106,
+          "correct_before": 52,
+          "correct_after": 61,
+          "only_before_correct": 10,
+          "only_after_correct": 19,
+          "mcnemar_p": 0.136,
+          "difference": 0.0849,
+          "difference_ci95": [
+            -0.0094,
+            0.1792
+          ]
+        }
+      }
+    }
+  },
+  "graded": {
+    "generated": "2026-12-01T06:34:40Z",
+    "model": "claude-opus-5-5",
+    "items": 152,
+    "ungraded": 0,
+    "cost_usd": 0.665309,
+    "baseline": {
+      "answer_correct_and_citations_support": {
+        "n": 106,
+        "count": 53,
+        "share": 0.5,
+        "ci95": [
+          0.4057,
+          0.5943
+        ]
+      },
+      "answer_correct": {
+        "n": 106,
+        "count": 63,
+        "share": 0.5943,
+        "ci95": [
+          0.5,
+          0.6887
+        ]
+      },
+      "ungraded_items": 0,
+      "graded_right_deterministic_wrong": 9,
+      "graded_wrong_deterministic_right": 3,
+      "per_question": {
+        "et-001": true,
+        "et-003": true,
+        "et-004": true,
+        "et-005": false,
+        "et-006": true,
+        "et-008": false,
+        "et-009": false,
+        "et-010": true,
+        "et-013": true,
+        "et-015": false,
+        "et-021": false,
+        "et-022": true,
+        "et-023": false,
+        "et-024": false,
+        "et-025": false,
+        "et-028": true,
+        "et-029": false,
+        "et-031": false,
+        "et-033": false,
+        "et-034": true,
+        "et-035": true,
+        "et-036": true,
+        "et-037": true,
+        "et-040": true,
+        "et-042": true,
+        "et-044": true,
+        "et-045": true,
+        "pp-001": true,
+        "pp-003": false,
+        "pp-005": false,
+        "pp-006": true,
+        "pp-008": false,
+        "pp-010": true,
+        "pp-012": false,
+        "pp-014": false,
+        "pp-016": false,
+        "pp-017": false,
+        "pp-018": true,
+        "pp-020": false,
+        "pp-022": false,
+        "pp-023": true,
+        "pp-024": true,
+        "pp-028": false,
+        "pp-029": true,
+        "pp-030": false,
+        "pp-031": false,
+        "pp-032": false,
+        "pp-033": false,
+        "pp-035": true,
+        "pp-036": false,
+        "pp-037": false,
+        "pp-042": false,
+        "pp-044": true,
+        "pp-045": false,
+        "pp-046": false,
+        "pp-047": false,
+        "pp-048": false,
+        "pp-049": false,
+        "pp-052": false,
+        "pp-053": false,
+        "pp-055": false,
+        "ms-002": true,
+        "ms-003": false,
+        "ms-005": false,
+        "ms-006": false,
+        "ms-007": false,
+        "ms-008": false,
+        "ms-009": false,
+        "ms-010": true,
+        "ms-011": false,
+        "ms-013": true,
+        "ms-017": true,
+        "xl-001": false,
+        "xl-003": false,
+        "xl-005": true,
+        "xl-006": true,
+        "xl-008": true,
+        "xl-009": true,
+        "xl-010": false,
+        "xl-014": false,
+        "xl-015": true,
+        "xl-017": false,
+        "xl-018": false,
+        "xl-020": true,
+        "xl-022": true,
+        "xl-023": false,
+        "un-002": true,
+        "un-003": true,
+        "un-005": true,
+        "un-007": true,
+        "un-008": true,
+        "un-009": true,
+        "un-010": true,
+        "un-012": false,
+        "un-013": false,
+        "un-016": true,
+        "un-018": true,
+        "un-020": true,
+        "un-021": true,
+        "un-022": true,
+        "un-023": true,
+        "un-026": true,
+        "un-027": false,
+        "un-028": true,
+        "un-030": true,
+        "un-032": true
+      }
+    },
+    "final": {
+      "answer_correct_and_citations_support": {
+        "n": 106,
+        "count": 66,
+        "share": 0.6226,
+        "ci95": [
+          0.5283,
+          0.7075
+        ]
+      },
+      "answer_correct": {
+        "n": 106,
+        "count": 74,
+        "share": 0.6981,
+        "ci95": [
+          0.6132,
+          0.783
+        ]
+      },
+      "ungraded_items": 0,
+      "graded_right_deterministic_wrong": 6,
+      "graded_wrong_deterministic_right": 1,
+      "per_question": {
+        "et-001": true,
+        "et-003": true,
+        "et-004": true,
+        "et-005": true,
+        "et-006": true,
+        "et-008": false,
+        "et-009": true,
+        "et-010": true,
+        "et-013": true,
+        "et-015": true,
+        "et-021": true,
+        "et-022": true,
+        "et-023": true,
+        "et-024": false,
+        "et-025": false,
+        "et-028": true,
+        "et-029": true,
+        "et-031": true,
+        "et-033": true,
+        "et-034": true,
+        "et-035": true,
+        "et-036": true,
+        "et-037": true,
+        "et-040": false,
+        "et-042": true,
+        "et-044": true,
+        "et-045": false,
+        "pp-001": true,
+        "pp-003": false,
+        "pp-005": false,
+        "pp-006": false,
+        "pp-008": false,
+        "pp-010": true,
+        "pp-012": false,
+        "pp-014": false,
+        "pp-016": false,
+        "pp-017": true,
+        "pp-018": false,
+        "pp-020": false,
+        "pp-022": false,
+        "pp-023": true,
+        "pp-024": false,
+        "pp-028": false,
+        "pp-029": true,
+        "pp-030": false,
+        "pp-031": true,
+        "pp-032": false,
+        "pp-033": false,
+        "pp-035": true,
+        "pp-036": false,
+        "pp-037": false,
+        "pp-042": false,
+        "pp-044": true,
+        "pp-045": true,
+        "pp-046": false,
+        "pp-047": false,
+        "pp-048": false,
+        "pp-049": true,
+        "pp-052": false,
+        "pp-053": true,
+        "pp-055": false,
+        "ms-002": true,
+        "ms-003": false,
+        "ms-005": false,
+        "ms-006": false,
+        "ms-007": false,
+        "ms-008": true,
+        "ms-009": true,
+        "ms-010": true,
+        "ms-011": false,
+        "ms-013": false,
+        "ms-017": true,
+        "xl-001": true,
+        "xl-003": false,
+        "xl-005": true,
+        "xl-006": true,
+        "xl-008": true,
+        "xl-009": true,
+        "xl-010": true,
+        "xl-014": true,
+        "xl-015": true,
+        "xl-017": false,
+        "xl-018": true,
+        "xl-020": false,
+        "xl-022": true,
+        "xl-023": false,
+        "un-002": true,
+        "un-003": true,
+        "un-005": true,
+        "un-007": true,
+        "un-008": true,
+        "un-009": true,
+        "un-010": true,
+        "un-012": true,
+        "un-013": true,
+        "un-016": true,
+        "un-018": true,
+        "un-020": true,
+        "un-021": true,
+        "un-022": true,
+        "un-023": true,
+        "un-026": false,
+        "un-027": false,
+        "un-028": true,
+        "un-030": true,
+        "un-032": true
+      }
+    },
+    "paired": {
+      "only_before_correct": 8,
+      "only_after_correct": 21,
+      "mcnemar_p": 0.0241
+    }
+  },
+  "playbook": {
+    "version": "v004",
+    "retrieval": "section, dense, rerank, exact scan, N=100, K=5, no cut-off",
+    "search_steps": [],
+    "hypothetical_passage": false,
+    "quote_first": false,
+    "cite_by_reranker": true,
+    "verify": false,
+    "examples": 12,
+    "examples_per_question": 2,
+    "vocabulary_notes": 0
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "kind": "settings",
+      "text": null,
+      "scope": null,
+      "at": "2026-12-01T02:40:05Z",
+      "status": "accepted",
+      "from_version": "v000",
+      "version": "v001",
+      "proposed": "section, dense, rerank, exact scan, N=100, K=10, no cut-off",
+      "diagnosis": null,
+      "edit_summary": null,
+      "edits_dropped": null,
+      "detail": null,
+      "validation_before": {
+        "correct": 69,
+        "questions": 194,
+        "accuracy": 0.3557,
+        "practice": {
+          "correct": 32,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 37,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 30,
+          "paraphrase": 11,
+          "multi_section": 4,
+          "cross_lingual": 13,
+          "unanswerable": 11
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 104,
+        "student_calls_per_question": 0.98,
+        "failure_types": {
+          "evidence not among the candidates": 46,
+          "fact right, citation does not cover the evidence": 21,
+          "evidence among the candidates but below the top K": 17,
+          "evidence in front, expected fact missing from the answer": 17,
+          "unanswerable question answered": 16,
+          "refused with the evidence in front": 5,
+          "answer failed the format checks": 3
+        }
+      },
+      "validation_after": {
+        "correct": 70,
+        "questions": 194,
+        "accuracy": 0.3608,
+        "practice": {
+          "correct": 34,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 36,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 32,
+          "paraphrase": 9,
+          "multi_section": 7,
+          "cross_lingual": 15,
+          "unanswerable": 7
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 34,
+          "evidence among the candidates but below the top K": 20,
+          "evidence in front, expected fact missing from the answer": 20,
+          "evidence not among the candidates": 20,
+          "unanswerable question answered": 20,
+          "answer failed the format checks": 6,
+          "refused with the evidence in front": 4
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 69,
+        "correct_after": 70,
+        "only_before_correct": 19,
+        "only_after_correct": 20,
+        "mcnemar_p": 1.0,
+        "difference": 0.0052,
+        "difference_ci95": [
+          -0.0567,
+          0.067
+        ]
+      },
+      "teacher_cost_usd": 0.0,
+      "batch": null
+    },
+    {
+      "round": 2,
+      "kind": "coach",
+      "text": null,
+      "scope": "answer",
+      "at": "2026-12-01T02:41:36Z",
+      "status": "rejected",
+      "from_version": "v001",
+      "version": null,
+      "proposed": null,
+      "diagnosis": "The largest answer-step losses are citations that miss the gold excerpt (34 on validation): the student cites a nearby on-topic excerpt instead of the one holding the sentence (failures 4, 8, 10). There are also replies that are only citation lists or that paraphrase away the key term (failures 2, 6, 8). This round turns on quote_first, so code sets the citation from a copied sentence. It also adds short instructions: find and copy the answering sentence, reuse its exact terms, answer yes/no and Spanish questions properly, and refuse only when the specific fact is absent. The refusal rule stays out of the reminder to avoid over-refusal.",
+      "edit_summary": [
+        "quote_first on (Code then cites the excerpt that actually contains the copied sentence, which targets the 34 citation-miss failures and the citation-only replies.)",
+        "new wording for answer (Short imperative rules aimed at locating and copying the evidence sentence, keeping the exact term, and handling yes/no and Spanish questions; refusal is limited to a missing specific fact.)",
+        "new wording for answer_reminder (The last line the student reads pushes the quote-then-answer habit without repeating the refusal rule, which caused over-refusal before.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 70,
+        "questions": 194,
+        "accuracy": 0.3608,
+        "practice": {
+          "correct": 34,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 36,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 32,
+          "paraphrase": 9,
+          "multi_section": 7,
+          "cross_lingual": 15,
+          "unanswerable": 7
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 34,
+          "evidence among the candidates but below the top K": 20,
+          "evidence in front, expected fact missing from the answer": 20,
+          "evidence not among the candidates": 20,
+          "unanswerable question answered": 20,
+          "answer failed the format checks": 6,
+          "refused with the evidence in front": 4
+        }
+      },
+      "validation_after": {
+        "correct": 59,
+        "questions": 194,
+        "accuracy": 0.3041,
+        "practice": {
+          "correct": 33,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 26,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 28,
+          "paraphrase": 12,
+          "multi_section": 1,
+          "cross_lingual": 11,
+          "unanswerable": 7
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 41,
+          "evidence in front, expected fact missing from the answer": 30,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "unanswerable question answered": 20,
+          "answer failed the format checks": 4
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 70,
+        "correct_after": 59,
+        "only_before_correct": 27,
+        "only_after_correct": 16,
+        "mcnemar_p": 0.1263,
+        "difference": -0.0567,
+        "difference_ci95": [
+          -0.1237,
+          0.0103
+        ]
+      },
+      "teacher_cost_usd": 0.126412,
+      "batch": {
+        "questions": 40,
+        "correct": 15,
+        "failure_types": {
+          "evidence among the candidates but below the top K": 7,
+          "evidence in front, expected fact missing from the answer": 5,
+          "evidence not among the candidates": 5,
+          "fact right, citation does not cover the evidence": 4,
+          "unanswerable question answered": 3,
+          "answer failed the format checks": 1
+        },
+        "failures_shown": [
+          "pr-pp-0437",
+          "pr-et-0490",
+          "pr-pp-0347",
+          "pr-et-0238",
+          "pr-un-0022",
+          "pr-xl-0117",
+          "pr-pp-0143",
+          "pr-et-0522",
+          "pr-pp-0417",
+          "pr-pp-0074",
+          "pr-un-0298",
+          "pr-pp-0514"
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "kind": "coach",
+      "text": null,
+      "scope": "search",
+      "at": "2026-12-01T02:57:02Z",
+      "status": "rejected",
+      "from_version": "v001",
+      "version": null,
+      "proposed": null,
+      "diagnosis": "The search-side failures are the largest fixable group: evidence missing from the 100 candidates (9 in this batch, 20 on validation) and evidence ranked below the top 10 (20 on validation). Both concentrate on paraphrase and Spanish questions, where the user's words ('proxy', 'functions', 'logic validator', 'document type', 'lock-down permissions document') do not match the guides' terms ('gateway', 'tools', 'Automated Reasoning checks', 'MIME type', 'resource-based policy'). This round changes one step, rewrite: the student writes one English query in the guides' vocabulary, and the reranker also scores candidates against that query. General vocabulary notes support the rewrite.",
+      "edit_summary": [
+        "rewrite on (A query in the guides' vocabulary targets the evidence that is not among the candidates on paraphrase and Spanish questions.)",
+        "rerank_with_rewrite on (Targets the 20 validation cases where the evidence was found but ranked below the top K in the user's wording; each candidate keeps its higher score, which protects exact_term questions.)",
+        "new wording for rewrite (Short imperative wording so the 3B student produces a compact query that keeps identifiers, uses guide terms, and translates Spanish questions.)",
+        "vocabulary: proxy, middle layer that forwards calls to tools -> AgentCore Gateway (Users call the gateway a 'proxy'; seen in the Memory-through-gateway and MCP version failures.)",
+        "vocabulary: functions the model can call, list of functions -> tools, tools array, tool use (The guides say 'tools', not 'functions'.)",
+        "vocabulary: protocol release, protocol version -> MCP protocol version (MCP-Protocol-Version) (Version questions about the gateway refer to the MCP protocol version.)",
+        "vocabulary: ask the user for input, prompt the user through a link -> elicitation, url mode elicitation (Asking users for input is called 'elicitation' in the MCP terms of the guides.)",
+        "vocabulary: lock-down permissions document, policy on the resource itself -> resource-based policy (Paraphrases of resource policies missed the evidence.)",
+        "vocabulary: allowed party, who is allowed -> Principal (IAM policy questions call the allowed identity the Principal.)",
+        "vocabulary: its own role, the service's role -> execution role (for example GATEWAY_IAM_ROLE) (Users describe execution roles indirectly.)",
+        "vocabulary: agent memory, long-term memory store -> AgentCore Memory, memory resource (Users do not name the product; the guides call it AgentCore Memory.)",
+        "vocabulary: logic validator, rule checker, fact checker for answers -> Automated Reasoning checks (findings: satisfiable, translationAmbiguous, impossible) (Paraphrases of Automated Reasoning results missed the guide's terms.)",
+        "vocabulary: document type, file type -> MIME type (inclusionMimeTypes, exclusionMimeTypes) (Connector filters are written in terms of MIME types.)",
+        "vocabulary: grab or skip, include or ignore -> inclusion and exclusion filters, filterConfiguration (Crawler filter paraphrases map to inclusion and exclusion filters.)",
+        "vocabulary: reuse earlier work, avoid paying again for the same prompt -> prompt caching, prompt cache, cache checkpoint (Caching is often described indirectly.)",
+        "vocabulary: logs, logging, log delivery -> vended logs, PutDeliverySource, logType, CloudWatch Logs delivery (Logging questions need the CloudWatch delivery API terms.)",
+        "vocabulary: session, chat, conversation container (Runtime) -> runtimeSessionId, microVM, session lifecycle (Runtime session questions use these terms in the guides.)",
+        "vocabulary: summarize old messages, shrink the context -> compaction, context_management (Context-shrinking features are called compaction.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 70,
+        "questions": 194,
+        "accuracy": 0.3608,
+        "practice": {
+          "correct": 34,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 36,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 32,
+          "paraphrase": 9,
+          "multi_section": 7,
+          "cross_lingual": 15,
+          "unanswerable": 7
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 34,
+          "evidence among the candidates but below the top K": 20,
+          "evidence in front, expected fact missing from the answer": 20,
+          "evidence not among the candidates": 20,
+          "unanswerable question answered": 20,
+          "answer failed the format checks": 6,
+          "refused with the evidence in front": 4
+        }
+      },
+      "validation_after": {
+        "correct": 60,
+        "questions": 194,
+        "accuracy": 0.3093,
+        "practice": {
+          "correct": 27,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 33,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 28,
+          "paraphrase": 8,
+          "multi_section": 5,
+          "cross_lingual": 11,
+          "unanswerable": 8
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 113,
+        "student_calls_per_question": 2.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 33,
+          "evidence among the candidates but below the top K": 27,
+          "evidence not among the candidates": 27,
+          "evidence in front, expected fact missing from the answer": 20,
+          "unanswerable question answered": 19,
+          "answer failed the format checks": 4,
+          "refused with the evidence in front": 4
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 70,
+        "correct_after": 60,
+        "only_before_correct": 18,
+        "only_after_correct": 8,
+        "mcnemar_p": 0.0755,
+        "difference": -0.0515,
+        "difference_ci95": [
+          -0.1031,
+          0.0
+        ]
+      },
+      "teacher_cost_usd": 0.18139,
+      "batch": {
+        "questions": 40,
+        "correct": 11,
+        "failure_types": {
+          "evidence not among the candidates": 9,
+          "unanswerable question answered": 8,
+          "evidence in front, expected fact missing from the answer": 4,
+          "fact right, citation does not cover the evidence": 4,
+          "refused with the evidence in front": 2,
+          "answer failed the format checks": 1,
+          "evidence among the candidates but below the top K": 1
+        },
+        "failures_shown": [
+          "pr-et-0262",
+          "pr-un-0429",
+          "pr-pp-0325",
+          "pr-et-0157",
+          "pr-et-0482",
+          "pr-xl-0122",
+          "pr-pp-0054",
+          "pr-pp-0528",
+          "pr-un-0168",
+          "pr-et-0301",
+          "pr-pp-0130",
+          "pr-pp-0409"
+        ]
+      }
+    },
+    {
+      "round": null,
+      "kind": "note",
+      "text": "Two changes to the harness after round 3. (1) Candidate lists are fused differently from round 4 on: every candidate of the original question is kept and each further query adds its 30 best new ones. Until round 3 the lists were fused by reciprocal rank and cut to N, so a rewritten query could push the question's own candidates out: in round 3 the evidence was in front of the student for 113 validation questions against 127 before. (2) From round 4 on the answer scope has one more switch, cite_by_reranker.",
+      "scope": null,
+      "at": "2026-12-01T03:27:13Z",
+      "status": null,
+      "from_version": null,
+      "version": null,
+      "proposed": null,
+      "diagnosis": null,
+      "edit_summary": null,
+      "edits_dropped": null,
+      "detail": null,
+      "validation_before": null,
+      "validation_after": null,
+      "paired": null,
+      "teacher_cost_usd": null,
+      "batch": null
+    },
+    {
+      "round": 4,
+      "kind": "coach",
+      "text": null,
+      "scope": "answer",
+      "at": "2026-12-01T03:27:28Z",
+      "status": "accepted",
+      "from_version": "v001",
+      "version": "v002",
+      "proposed": null,
+      "diagnosis": "The largest answer-step failure is a right fact with the wrong excerpt number (34 on validation). In failures 2 and 8 the student copied the gold sentence but cited a neighbouring excerpt. Other replies drop the key term or invent details (failures 1, 7, 12), and correct refusals fail because they carry stray numbers ('[5] Not in the documents.'). Round 2's quote_first cut multi_section from 7 to 1 because it allows a single quote, so this round leaves it off and turns on cite_by_reranker, which cites each sentence separately and keeps two-part answers. Short instructions push the student to copy the excerpt's exact terms and to write a refusal with no numbers, and the refusal rule stays out of the reminder.",
+      "edit_summary": [
+        "cite_by_reranker on (Code sets each sentence's citation from the reranker, which targets the 34 cases where the fact is right but the cited excerpt is wrong, and still allows one citation per sentence for multi_section answers.)",
+        "new wording for answer (Plain, concrete rules address the omitted key terms (failures 1, 7, 12), the invented details (failures 3, 9, 12) and the refusals with stray numbers, and they ask for one sentence per part so the reranker can cite each sentence.)",
+        "new wording for answer_reminder (The student follows the last line it reads, so this line pushes copying the exact terms and citing, and it leaves out the refusal rule, which caused over-refusal before.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 70,
+        "questions": 194,
+        "accuracy": 0.3608,
+        "practice": {
+          "correct": 34,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 36,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 32,
+          "paraphrase": 9,
+          "multi_section": 7,
+          "cross_lingual": 15,
+          "unanswerable": 7
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 34,
+          "evidence among the candidates but below the top K": 20,
+          "evidence in front, expected fact missing from the answer": 20,
+          "evidence not among the candidates": 20,
+          "unanswerable question answered": 20,
+          "answer failed the format checks": 6,
+          "refused with the evidence in front": 4
+        }
+      },
+      "validation_after": {
+        "correct": 89,
+        "questions": 194,
+        "accuracy": 0.4588,
+        "practice": {
+          "correct": 50,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 39,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 33,
+          "paraphrase": 16,
+          "multi_section": 5,
+          "cross_lingual": 18,
+          "unanswerable": 17
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 29,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "unanswerable question answered": 10,
+          "refused with the evidence in front": 6
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 70,
+        "correct_after": 89,
+        "only_before_correct": 16,
+        "only_after_correct": 35,
+        "mcnemar_p": 0.011,
+        "difference": 0.0979,
+        "difference_ci95": [
+          0.0258,
+          0.1701
+        ]
+      },
+      "teacher_cost_usd": 0.167334,
+      "batch": {
+        "questions": 40,
+        "correct": 12,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 6,
+          "fact right, citation does not cover the evidence": 6,
+          "unanswerable question answered": 6,
+          "evidence not among the candidates": 5,
+          "evidence among the candidates but below the top K": 4,
+          "refused with the evidence in front": 1
+        },
+        "failures_shown": [
+          "pr-xl-0259",
+          "pr-pp-0332",
+          "pr-un-0375",
+          "pr-pp-0188",
+          "pr-pp-0428",
+          "pr-et-0408",
+          "pr-xl-0090",
+          "pr-et-0183",
+          "pr-un-0028",
+          "pr-pp-0194",
+          "pr-ms-0284",
+          "pr-et-0434"
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "kind": "coach",
+      "text": null,
+      "scope": "search",
+      "at": "2026-12-01T03:43:26Z",
+      "status": "rejected",
+      "from_version": "v002",
+      "version": null,
+      "proposed": null,
+      "diagnosis": "Search misses are the largest fixable group: 20 validation questions have the evidence among the candidates but below the top 10, and 20 do not have it among the candidates. In this batch they are mostly paraphrases whose everyday wording ('sidecar file', 'okay a purchase', 'store a card for later', 'placeholder names', 'private network') does not match the guides' terms. Round 3 tried rewrite with rerank_with_rewrite, but under the old fusion the rewritten query pushed the question's own candidates out. Fusion now keeps every original candidate, so this round retries that one step: a short English query in guide terms that keeps identifiers exactly, scored by the reranker alongside the question, plus general vocabulary notes.",
+      "edit_summary": [
+        "rewrite on (A query in the guides' vocabulary adds the missing evidence for paraphrase and Spanish questions (failures 1, 7, 12), and it can no longer displace the question's own candidates.)",
+        "rerank_with_rewrite on (Targets the 20 validation cases where the evidence ranks below the top K in the user's wording (failures 2 and 8 at ranks 18 and 14). Each candidate keeps its higher score, which protects exact_term questions.)",
+        "new wording for rewrite (Short imperative wording for the 3B student: keep identifiers so exact_term questions are not hurt, translate Spanish questions, and map paraphrases onto guide terms.)",
+        "vocabulary: sidecar file, file describing a document's attributes -> metadata file (.metadata.json), metadataAttributes (Failure 10 described metadata files indirectly.)",
+        "vocabulary: okay, approve, sign off on a purchase -> buyer approval, payment intent, version (Failure 2: purchase approvals are buyer approval of a payment intent.)",
+        "vocabulary: store a card for later, save card, charge later -> SETUP, save a payment method, Stripe-hosted Checkout page (Failure 8: saving a card is the SETUP purchase mode.)",
+        "vocabulary: private network, not publicly reachable, internal site -> VPC configuration, VPC connectivity (Failure 4: private-network access is a VPC configuration.)",
+        "vocabulary: placeholder names, custom variables for memory paths -> namespace keys, namespaceKeys, namespaceTemplate (Failure 6: user-defined memory variables are namespace keys.)",
+        "vocabulary: stored recollections, remembered facts -> memory records, long-term memory, AgentCore Memory (Users do not name AgentCore Memory or its records.)",
+        "vocabulary: tracing split into records, chat text in traces -> split telemetry, span, event record, conversation content (Failure 7: trace content lives in event records, not spans.)",
+        "vocabulary: which AI models are offered, list available models -> ListFoundationModels, foundation models, modelSummaries (Failure 1: model listing uses the ListFoundationModels API.)",
+        "vocabulary: when did it launch, became available in a Region -> Document history, Region expansion, now available in (Failure 12: launch dates are in the document history as Region expansion entries.)",
+        "vocabulary: token usage metric, monitor tokens -> CloudWatch metric, Bedrock-AgentCore namespace, TokenCount (Failure 9: monitoring questions use CloudWatch metric names.)",
+        "vocabulary: proxy, middle layer that forwards calls to tools -> AgentCore Gateway (Users call the gateway a proxy.)",
+        "vocabulary: functions the model can call -> tools, tool use, tool configuration (The guides say tools, not functions.)",
+        "vocabulary: logic validator, rule checker for answers -> Automated Reasoning checks (Paraphrases of Automated Reasoning missed the guide's term.)",
+        "vocabulary: document type, file type -> MIME type, inclusionMimeTypes (Connector filters are written in terms of MIME types.)",
+        "vocabulary: policy on the resource itself, lock-down permissions document -> resource-based policy (Paraphrases of resource policies missed the evidence.)",
+        "vocabulary: the service's own role -> execution role, service role (Users describe execution roles indirectly.)",
+        "vocabulary: reuse earlier prompt work, avoid paying again for the same prompt -> prompt caching, cache checkpoint (Caching is often described indirectly.)",
+        "vocabulary: policy language, rules language for agents -> Cedar, Dogwood, Policy in AgentCore (Failure 3: policy language questions need both language names.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 89,
+        "questions": 194,
+        "accuracy": 0.4588,
+        "practice": {
+          "correct": 50,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 39,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 33,
+          "paraphrase": 16,
+          "multi_section": 5,
+          "cross_lingual": 18,
+          "unanswerable": 17
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 29,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "unanswerable question answered": 10,
+          "refused with the evidence in front": 6
+        }
+      },
+      "validation_after": {
+        "correct": 75,
+        "questions": 194,
+        "accuracy": 0.3866,
+        "practice": {
+          "correct": 38,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 37,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 32,
+          "paraphrase": 9,
+          "multi_section": 4,
+          "cross_lingual": 13,
+          "unanswerable": 17
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 116,
+        "student_calls_per_question": 2.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 33,
+          "evidence among the candidates but below the top K": 31,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "unanswerable question answered": 10,
+          "refused with the evidence in front": 5
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 89,
+        "correct_after": 75,
+        "only_before_correct": 24,
+        "only_after_correct": 10,
+        "mcnemar_p": 0.0243,
+        "difference": -0.0722,
+        "difference_ci95": [
+          -0.1289,
+          -0.0155
+        ]
+      },
+      "teacher_cost_usd": 0.200806,
+      "batch": {
+        "questions": 40,
+        "correct": 12,
+        "failure_types": {
+          "evidence not among the candidates": 8,
+          "evidence among the candidates but below the top K": 6,
+          "evidence in front, expected fact missing from the answer": 5,
+          "fact right, citation does not cover the evidence": 5,
+          "unanswerable question answered": 3,
+          "refused with the evidence in front": 1
+        },
+        "failures_shown": [
+          "pr-pp-0208",
+          "pr-pp-0040",
+          "pr-xl-0295",
+          "pr-pp-0074",
+          "pr-un-0459",
+          "pr-pp-0336",
+          "pr-pp-0276",
+          "pr-pp-0143",
+          "pr-et-0490",
+          "pr-pp-0181",
+          "pr-un-0231",
+          "pr-xl-0406"
+        ]
+      }
+    },
+    {
+      "round": null,
+      "kind": "note",
+      "text": "One change to the harness after round 5: a search round now changes one switch only, the first one listed; the others are dropped. Rounds 3 and 5 switched rewrite and rerank_with_rewrite on together, so validation could not tell them apart. In round 5, with the question's own candidates all kept, the questions with the evidence not among the candidates stayed at 20 and the questions with the evidence below the top K rose from 20 to 31.",
+      "scope": null,
+      "at": "2026-12-01T04:15:43Z",
+      "status": null,
+      "from_version": null,
+      "version": null,
+      "proposed": null,
+      "diagnosis": null,
+      "edit_summary": null,
+      "edits_dropped": null,
+      "detail": null,
+      "validation_before": null,
+      "validation_after": null,
+      "paired": null,
+      "teacher_cost_usd": null,
+      "batch": null
+    },
+    {
+      "round": 6,
+      "kind": "coach",
+      "text": null,
+      "scope": "worked examples",
+      "at": "2026-12-01T04:18:00Z",
+      "status": "accepted",
+      "from_version": "v002",
+      "version": "v003",
+      "proposed": null,
+      "diagnosis": "Many answer-step failures have the evidence in front but the reply is wrong in shape. The student echoes the question (3), gives a CLI command instead of the API name (7), writes a bare 'No' or '[2] 3.0' (9, 11), reverses a scope rule (12), takes details from a neighbouring excerpt (4), refuses over plain SDK parameter docs (6), or answers a near-miss with a figure for the wrong unit (5). This round adds the first worked-example bank and shows 2 examples per question. Most examples are answerable and set a distractor beside the right excerpt; the patterns covered are an API name over a CLI line, yes/no with a reason, two-part answers in two sentences, Spanish answers and default-parameter docs. Only two are refusals, so the student does not start over-refusing.",
+      "edit_summary": [
+        "examples per question = 2",
+        "add example ex_api_not_cli (Failure 7 pattern: name the API operation from the prose sentence, not a CLI command line.)",
+        "add example ex_yesno_scope_no (Failures 9 and 12 pattern: begin with Yes or No and then give the scope rule, with a distractor excerpt that suggests the opposite.)",
+        "add example ex_yesno_yes (Balances the No example so the student does not lean toward No; shows Yes followed by the exact field name.)",
+        "add example ex_two_part_apis (Multi_section pattern (failures 1, 10): one fact per sentence, taken from two excerpts, so the reranker can cite each sentence.)",
+        "add example ex_two_part_limits (Second two-part example, on AgentCore, so similarity selection covers both guides.)",
+        "add example ex_es_param (Cross-lingual pattern: a Spanish answer over English excerpts that keeps the identifiers in English.)",
+        "add example ex_es_yesno (Spanish yes/no paraphrase: answer Sí or No in Spanish and name the API from the excerpt.)",
+        "add example ex_default_param (Failure 6 pattern: a paraphrased question answered from an SDK parameter description instead of refusing.)",
+        "add example ex_paraphrase_limit (Paraphrase with a distractor limit: pick the excerpt about the thing asked and use the guide's own term.)",
+        "add example ex_distractor_value (Failure 4 pattern: a neighbouring excerpt gives a similar value for another API; answer only from the one that matches the question.)",
+        "add example ex_refuse_near_miss (Failures 5 and 11 pattern: the excerpts are on topic but give a different limit (a minimum, a count) than the one asked, so the reply is the bare refusal with no numbers.)",
+        "add example ex_refuse_off_topic (Refusal for a question outside the guides when the excerpts only share its topic; written as the exact sentence with no citation.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 89,
+        "questions": 194,
+        "accuracy": 0.4588,
+        "practice": {
+          "correct": 50,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 39,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 33,
+          "paraphrase": 16,
+          "multi_section": 5,
+          "cross_lingual": 18,
+          "unanswerable": 17
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 29,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "unanswerable question answered": 10,
+          "refused with the evidence in front": 6
+        }
+      },
+      "validation_after": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 15,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 20
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "refused with the evidence in front": 9,
+          "unanswerable question answered": 7
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 89,
+        "correct_after": 94,
+        "only_before_correct": 17,
+        "only_after_correct": 22,
+        "mcnemar_p": 0.5224,
+        "difference": 0.0258,
+        "difference_ci95": [
+          -0.0361,
+          0.0876
+        ]
+      },
+      "teacher_cost_usd": 0.34771,
+      "batch": {
+        "questions": 40,
+        "correct": 11,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 9,
+          "evidence not among the candidates": 8,
+          "evidence among the candidates but below the top K": 5,
+          "fact right, citation does not cover the evidence": 3,
+          "unanswerable question answered": 3,
+          "refused with the evidence in front": 1
+        },
+        "failures_shown": [
+          "pr-ms-0330",
+          "pr-pp-0513",
+          "pr-pp-0220",
+          "pr-et-0238",
+          "pr-un-0352",
+          "pr-pp-0025",
+          "pr-et-0200",
+          "pr-pp-0493",
+          "pr-pp-0333",
+          "pr-ms-0037",
+          "pr-un-0298",
+          "pr-et-0172"
+        ]
+      }
+    },
+    {
+      "round": 7,
+      "kind": "coach",
+      "text": null,
+      "scope": "answer",
+      "at": "2026-12-01T04:35:53Z",
+      "status": "rejected",
+      "from_version": "v003",
+      "version": null,
+      "proposed": null,
+      "diagnosis": "The largest answer-step failures in this batch are near-miss unanswerables answered with a figure for a different feature (failures 1, 6 and 11: rules per gateway, the JSON payload limit and evaluation jobs). Several answerable failures take their sentence from a neighbouring excerpt (failures 7 and 12), drop qualifiers such as '12-digit' and 'required' (failure 2), or copy whole passages (failure 7). This round edits only the answer instructions. They now tell the student to match the exact feature or API the question names, to keep the sentence's qualifiers, and to stay short. The refusal rule stays out of the reminder, and cite_by_reranker stays on because it cut citation misses from 34 to 20.",
+      "edit_summary": [
+        "new wording for answer (Targets near-miss answers with a figure for the wrong feature (failures 1, 6, 11), sentences taken from a neighbouring excerpt (failures 7, 12), dropped qualifiers (failure 2) and copied passages (failure 7). The refusal rule stays in the system prompt only.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 15,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 20
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "refused with the evidence in front": 9,
+          "unanswerable question answered": 7
+        }
+      },
+      "validation_after": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 52,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 42,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 38,
+          "paraphrase": 14,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 19
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 23,
+          "fact right, citation does not cover the evidence": 21,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "refused with the evidence in front": 8,
+          "unanswerable question answered": 8
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 94,
+        "correct_after": 94,
+        "only_before_correct": 4,
+        "only_after_correct": 4,
+        "mcnemar_p": 1.0,
+        "difference": 0.0,
+        "difference_ci95": [
+          -0.0309,
+          0.0309
+        ]
+      },
+      "teacher_cost_usd": 0.207802,
+      "batch": {
+        "questions": 40,
+        "correct": 13,
+        "failure_types": {
+          "unanswerable question answered": 8,
+          "evidence in front, expected fact missing from the answer": 7,
+          "evidence not among the candidates": 6,
+          "evidence among the candidates but below the top K": 3,
+          "fact right, citation does not cover the evidence": 3
+        },
+        "failures_shown": [
+          "pr-un-0221",
+          "pr-xl-0122",
+          "pr-pp-0071",
+          "pr-ms-0284",
+          "pr-et-0434",
+          "pr-un-0222",
+          "pr-pp-0409",
+          "pr-pp-0066",
+          "pr-pp-0469",
+          "pr-pp-0332",
+          "pr-un-0468",
+          "pr-et-0126"
+        ]
+      }
+    },
+    {
+      "round": 8,
+      "kind": "coach",
+      "text": null,
+      "scope": "search",
+      "at": "2026-12-01T04:52:21Z",
+      "status": "rejected",
+      "from_version": "v003",
+      "version": null,
+      "proposed": null,
+      "diagnosis": "In the teach batch, search misses are mostly paraphrases whose everyday words do not match the guides' terms. Examples are 'live terminal socket' for the WebSocket shell, 'tracing divided into separate records' for split telemetry, 'scoring tools' for evaluators, 'alternate name' for alias and 'experiment' for configuration bundle variants. Round 5 showed that rerank_with_rewrite pushed evidence below the top K, and one rewritten query did not reduce the 'evidence not among the candidates' failures (20). This round switches on multi_query alone: three varied queries in guide vocabulary each add up to 30 new candidates, while the reranker still scores against the original question only. General vocabulary notes support the queries.",
+      "edit_summary": [
+        "multi_query on (Three different guide-vocabulary queries give more chances to bring in evidence that the paraphrased question misses (8 in the batch, 20 on validation), without the re-scoring by rerank_with_rewrite that pushed evidence down in round 5.)",
+        "new wording for multi_query (Short, concrete instructions for the 3B student: one query keeps identifiers to protect exact_term questions, one maps paraphrases to guide terms, and one imitates guide prose to reach the evidence.)",
+        "vocabulary: bot, assistant, AI helper -> agent, Amazon Bedrock Agents, AgentCore Runtime agent (Paraphrases say bot or assistant where the guides say agent.)",
+        "vocabulary: alternate name, nickname pointing at a version -> alias (agentAliasId, DeleteAgentAlias) (Users describe aliases indirectly.)",
+        "vocabulary: live terminal, shell over a socket -> WebSocket API, shell, wss:// endpoint, harness ARN (Terminal connections are described in the guides as WebSocket shells.)",
+        "vocabulary: tracing split into records, chat text in traces -> split telemetry, span, event record, conversation content (The guides keep trace content in event records, separate from spans.)",
+        "vocabulary: scoring tools, judges, graders -> evaluators, ListEvaluators, built-in evaluators (Scoring tools are called evaluators in AgentCore.)",
+        "vocabulary: entries per page, page size -> maxResults, nextToken, pagination (Page-size questions map to the pagination parameters.)",
+        "vocabulary: compare two prompts, experiment, A/B test -> variants, configuration bundle versions (The guides run prompt experiments as configuration bundle variants.)",
+        "vocabulary: answers stay on topic, grounded answers -> contextual grounding check, relevance, topic policy (Paraphrases of grounding checks avoid the guide's term.)",
+        "vocabulary: higher protection level, stronger mode -> Standard tier, safeguard tier, Classic tier (Guardrail protection levels are called safeguard tiers.)",
+        "vocabulary: proxy, middle layer that forwards calls to tools -> AgentCore Gateway (Users call the gateway a proxy.)",
+        "vocabulary: functions the model can call -> tools, tool use, tool configuration (The guides say tools, not functions.)",
+        "vocabulary: logic validator, rule checker for answers -> Automated Reasoning checks (Paraphrases of Automated Reasoning missed the guide's term.)",
+        "vocabulary: sidecar file, file describing a document's attributes -> metadata file (.metadata.json), metadataAttributes (Metadata files are described indirectly.)",
+        "vocabulary: private network, internal site -> VPC configuration, VPC connectivity (Private-network access is a VPC configuration.)",
+        "vocabulary: agent memory, remembered facts -> AgentCore Memory, memory records, long-term memory (Users do not name AgentCore Memory.)",
+        "vocabulary: the service's own role -> execution role, service role (Users describe execution roles indirectly.)",
+        "vocabulary: reuse earlier prompt work, avoid paying again -> prompt caching, cache checkpoint (Caching is often described indirectly.)",
+        "vocabulary: clave administrada por el cliente, cifrar -> customer managed key, AWS KMS key, key policy, encrypt (Spanish encryption questions need the English KMS terms.)",
+        "vocabulary: barrera de protección, base de conocimiento -> guardrail, knowledge base (Common Spanish product names map to the guides' English terms.)",
+        "vocabulary: how long until ready, status change -> status, CREATING, AVAILABLE, ACTIVE (Readiness questions use the status values of the resource.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 15,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 20
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "refused with the evidence in front": 9,
+          "unanswerable question answered": 7
+        }
+      },
+      "validation_after": {
+        "correct": 91,
+        "questions": 194,
+        "accuracy": 0.4691,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 40,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 37,
+          "paraphrase": 12,
+          "multi_section": 8,
+          "cross_lingual": 15,
+          "unanswerable": 19
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 125,
+        "student_calls_per_question": 2.0,
+        "failure_types": {
+          "evidence among the candidates but below the top K": 24,
+          "evidence in front, expected fact missing from the answer": 23,
+          "fact right, citation does not cover the evidence": 22,
+          "evidence not among the candidates": 18,
+          "refused with the evidence in front": 8,
+          "unanswerable question answered": 8
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 94,
+        "correct_after": 91,
+        "only_before_correct": 6,
+        "only_after_correct": 3,
+        "mcnemar_p": 0.5078,
+        "difference": -0.0155,
+        "difference_ci95": [
+          -0.0464,
+          0.0155
+        ]
+      },
+      "teacher_cost_usd": 0.240154,
+      "batch": {
+        "questions": 40,
+        "correct": 14,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 8,
+          "evidence not among the candidates": 8,
+          "unanswerable question answered": 4,
+          "fact right, citation does not cover the evidence": 3,
+          "evidence among the candidates but below the top K": 2,
+          "refused with the evidence in front": 1
+        },
+        "failures_shown": [
+          "pr-et-0255",
+          "pr-pp-0307",
+          "pr-un-0523",
+          "pr-pp-0062",
+          "pr-pp-0268",
+          "pr-pp-0516",
+          "pr-ms-0426",
+          "pr-pp-0276",
+          "pr-un-0462",
+          "pr-et-0219",
+          "pr-pp-0428",
+          "pr-xl-0090"
+        ]
+      }
+    },
+    {
+      "round": 9,
+      "kind": "coach",
+      "text": null,
+      "scope": "answer",
+      "at": "2026-12-01T05:14:29Z",
+      "status": "rejected",
+      "from_version": "v003",
+      "version": null,
+      "proposed": null,
+      "diagnosis": "In this batch the student often has the evidence in front but either refuses because the question uses everyday words for the guide's terms ('test cases' for 'examples', 'teaching a smaller model' for distillation; failures 5 and 11), or answers from an on-topic distractor instead of the excerpt that names the asked API or feature (Cedar over Dogwood in failure 4, guardContent over guardrailConfiguration in failure 10, a quota of another API in failure 6). cite_by_reranker stays on because it cut citation misses from 34 to 20; quote_first and verify stay off because single quotes hurt multi_section and a 3B self-check would reject correct answers that carry wrong student numbers. This round only rewrites the answer instructions and reminder: match meaning rather than words, pick the sentence about the exact thing named, and on yes/no questions give the alternative the excerpt names.",
+      "edit_summary": [
+        "new wording for answer (Targets refusals over paraphrased evidence (failures 5, 11), answers taken from an on-topic distractor (failures 4, 6, 10, 12) and yes/no answers that omit the alternative field (failure 10), while keeping the refusal rule only in the system prompt.)",
+        "new wording for answer_reminder (The last line now also pushes meaning-matching to reduce refusals on paraphrase questions, and still leaves out the refusal rule that caused over-refusal before.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 15,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 20
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "refused with the evidence in front": 9,
+          "unanswerable question answered": 7
+        }
+      },
+      "validation_after": {
+        "correct": 89,
+        "questions": 194,
+        "accuracy": 0.4588,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 38,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 37,
+          "paraphrase": 14,
+          "multi_section": 8,
+          "cross_lingual": 13,
+          "unanswerable": 17
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "fact right, citation does not cover the evidence": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "unanswerable question answered": 10,
+          "refused with the evidence in front": 7
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 94,
+        "correct_after": 89,
+        "only_before_correct": 10,
+        "only_after_correct": 5,
+        "mcnemar_p": 0.3018,
+        "difference": -0.0258,
+        "difference_ci95": [
+          -0.067,
+          0.0103
+        ]
+      },
+      "teacher_cost_usd": 0.253818,
+      "batch": {
+        "questions": 40,
+        "correct": 16,
+        "failure_types": {
+          "evidence among the candidates but below the top K": 8,
+          "fact right, citation does not cover the evidence": 5,
+          "evidence not among the candidates": 4,
+          "evidence in front, expected fact missing from the answer": 3,
+          "refused with the evidence in front": 2,
+          "unanswerable question answered": 2
+        },
+        "failures_shown": [
+          "pr-pp-0040",
+          "pr-et-0490",
+          "pr-xl-0406",
+          "pr-xl-0295",
+          "pr-pp-0020",
+          "pr-un-0142",
+          "pr-pp-0437",
+          "pr-pp-0430",
+          "pr-pp-0493",
+          "pr-xl-0072",
+          "pr-pp-0277",
+          "pr-un-0352"
+        ]
+      }
+    },
+    {
+      "round": 10,
+      "kind": "coach",
+      "text": null,
+      "scope": "search",
+      "at": "2026-12-01T05:30:05Z",
+      "status": "rejected",
+      "from_version": "v003",
+      "version": null,
+      "proposed": null,
+      "diagnosis": "Search misses remain large (20 evidence not among the candidates, 20 below the top K). Several teach failures are refusals where the paraphrased question never reached the evidence (failures 2 and 7: 'AWS distro' for ADOT, 'server asks the app to generate text' for sampling and modelPreferences). Earlier rounds showed that searching every question with rewrite or multi_query adds competing candidates and pushes evidence below the top K. This round switches on second_try alone, so an extra guide-vocabulary query runs only after a refusal, and adds general vocabulary notes for that query.",
+      "edit_summary": [
+        "second_try on (Adds a guide-vocabulary query only when the first pass refuses (failures 2 and 7), so questions that are answered on the first pass keep their candidates. This avoids the competitor dilution seen with rewrite and multi_query in rounds 5 and 8.)",
+        "new wording for second_try (Short imperative wording for the 3B student: map paraphrases onto guide terms, keep identifiers, translate Spanish questions, and imitate guide prose to reach evidence missed by the first search.)",
+        "vocabulary: AWS distro, AWS tracing library -> ADOT (AWS Distro for OpenTelemetry) (Failure 2: users name the tracing distro indirectly.)",
+        "vocabulary: chat text in traces, recorded conversation -> gen_ai.input.messages, gen_ai.output.messages, chat span, event record (Failure 2: trace content lives in span or event attributes.)",
+        "vocabulary: server asks the app to generate text, suggests which AI to use -> MCP sampling, modelPreferences, client (Failure 7: MCP sampling requests were paraphrased.)",
+        "vocabulary: duplicate a model to another geography -> model copy, copy a model to a Region, CreateModelCopyJob (Failure 12: cross-Region model copies were described indirectly.)",
+        "vocabulary: trained model, my tuned model -> custom model, customized model (Users do not say custom model.)",
+        "vocabulary: chat panel to try out my agent -> Test window, TestAlias, Working draft (Failure 5: the console test panel is the Test window.)",
+        "vocabulary: bot, assistant, AI helper -> agent (Paraphrases say bot or assistant where the guides say agent.)",
+        "vocabulary: functions the model can call -> tools, tools array, tool use (Failure 1: the guides say tools, not functions.)",
+        "vocabulary: proxy, middle layer that forwards calls -> AgentCore Gateway, gateway target (Users call the gateway a proxy (failure 10).)",
+        "vocabulary: lock-down permissions document, policy on the resource -> resource-based policy (Failure 10: resource policies were paraphrased.)",
+        "vocabulary: allowed party, who is allowed -> Principal (IAM questions call the allowed identity the Principal.)",
+        "vocabulary: its own role, the service's role -> execution role, service role (Users describe execution roles indirectly.)",
+        "vocabulary: agent memory, remembered facts -> AgentCore Memory, memory records (Users do not name AgentCore Memory.)",
+        "vocabulary: wait until ready, check until done -> poll status, READY, ACTIVE, Completed (Readiness questions use the resource's status values.)",
+        "vocabulary: sidecar file describing a document -> metadata file (.metadata.json) (Metadata files are described indirectly.)",
+        "vocabulary: private network, internal site -> VPC configuration (Private-network access is a VPC configuration.)",
+        "vocabulary: logic validator, rule checker -> Automated Reasoning checks (Paraphrases avoided the guides' term.)",
+        "vocabulary: reuse earlier prompt work -> prompt caching, cache checkpoint (Caching is often described indirectly.)",
+        "vocabulary: scoring tools, graders -> evaluators (Scoring tools are called evaluators in AgentCore.)",
+        "vocabulary: barrera de protección, base de conocimiento, destino -> guardrail, knowledge base, target (Common Spanish product words map to the guides' English terms.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 15,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 20
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "refused with the evidence in front": 9,
+          "unanswerable question answered": 7
+        }
+      },
+      "validation_after": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 16,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 19
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 128,
+        "student_calls_per_question": 1.33,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 25,
+          "evidence among the candidates but below the top K": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "evidence not among the candidates": 19,
+          "refused with the evidence in front": 8,
+          "unanswerable question answered": 8
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 94,
+        "correct_after": 94,
+        "only_before_correct": 1,
+        "only_after_correct": 1,
+        "mcnemar_p": 1.0,
+        "difference": 0.0,
+        "difference_ci95": [
+          -0.0155,
+          0.0155
+        ]
+      },
+      "teacher_cost_usd": 0.23073,
+      "batch": {
+        "questions": 40,
+        "correct": 13,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 11,
+          "evidence not among the candidates": 8,
+          "fact right, citation does not cover the evidence": 3,
+          "unanswerable question answered": 3,
+          "evidence among the candidates but below the top K": 2
+        },
+        "failures_shown": [
+          "pr-pp-0409",
+          "pr-pp-0066",
+          "pr-ms-0037",
+          "pr-un-0468",
+          "pr-pp-0514",
+          "pr-xl-0211",
+          "pr-pp-0347",
+          "pr-et-0477",
+          "pr-un-0221",
+          "pr-pp-0054",
+          "pr-ms-0330",
+          "pr-pp-0417"
+        ]
+      }
+    },
+    {
+      "round": 11,
+      "kind": "coach",
+      "text": null,
+      "scope": "worked examples",
+      "at": "2026-12-01T05:33:04Z",
+      "status": "rejected",
+      "from_version": "v003",
+      "version": null,
+      "proposed": null,
+      "diagnosis": "In most answer-step failures the evidence is in front, but the student takes its fact from an on-topic distractor. Examples are a generic error table instead of the scenario sentence (6), a console step instead of the key-policy prerequisite (11), and an English 'does not support' that drops the alternative the excerpt names (1). Near-miss questions over code samples and quota tables also get invented figures (3, 8). This round adds five fresh examples for these patterns: three answerable ones with distractors (two of them Spanish), one quota-table paraphrase and one near-miss refusal. It also raises the examples shown per question from 2 to 3, so more of these patterns reach each question.",
+      "edit_summary": [
+        "examples per question = 3",
+        "add example ex_es_no_with_alternative (Failure 1 pattern: a Spanish yes/no answer written in Spanish that gives No and also the alternative the excerpt names.)",
+        "add example ex_specific_scenario_over_error_table (Failure 6 pattern: answer from the sentence that describes the exact scenario, not from a generic error table nearby.)",
+        "add example ex_es_key_policy_not_console (Failure 11 pattern: name the prerequisite (key policy, KMS key) with the guide's exact terms instead of rephrasing a console step.)",
+        "add example ex_quota_table_paraphrase (Balances the new refusal: a paraphrased question that the quota-table row about the named resource does answer, so the student keeps answering from tables.)",
+        "add example ex_refuse_code_and_other_quota (Failures 3 and 8 pattern: the excerpts are code and quotas for other units and give no limit for the thing asked, so the reply is the bare refusal and no number is invented.)"
+      ],
+      "edits_dropped": [],
+      "detail": null,
+      "validation_before": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 15,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 20
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "refused with the evidence in front": 9,
+          "unanswerable question answered": 7
+        }
+      },
+      "validation_after": {
+        "correct": 91,
+        "questions": 194,
+        "accuracy": 0.4691,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 40,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 35,
+          "paraphrase": 12,
+          "multi_section": 7,
+          "cross_lingual": 18,
+          "unanswerable": 19
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 30,
+          "fact right, citation does not cover the evidence": 21,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "unanswerable question answered": 8,
+          "refused with the evidence in front": 4
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 94,
+        "correct_after": 91,
+        "only_before_correct": 10,
+        "only_after_correct": 7,
+        "mcnemar_p": 0.6291,
+        "difference": -0.0155,
+        "difference_ci95": [
+          -0.0567,
+          0.0258
+        ]
+      },
+      "teacher_cost_usd": 0.279837,
+      "batch": {
+        "questions": 40,
+        "correct": 16,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 7,
+          "evidence not among the candidates": 7,
+          "unanswerable question answered": 5,
+          "evidence among the candidates but below the top K": 3,
+          "fact right, citation does not cover the evidence": 2
+        },
+        "failures_shown": [
+          "pr-xl-0259",
+          "pr-pp-0071",
+          "pr-un-0222",
+          "pr-ms-0284",
+          "pr-et-0434",
+          "pr-xl-0442",
+          "pr-pp-0370",
+          "pr-un-0361",
+          "pr-pp-0469",
+          "pr-pp-0332",
+          "pr-xl-0090",
+          "pr-pp-0188"
+        ]
+      }
+    },
+    {
+      "round": 12,
+      "kind": "settings",
+      "text": null,
+      "scope": null,
+      "at": "2026-12-01T05:47:46Z",
+      "status": "accepted",
+      "from_version": "v003",
+      "version": "v004",
+      "proposed": "section, dense, rerank, exact scan, N=100, K=5, no cut-off",
+      "diagnosis": null,
+      "edit_summary": null,
+      "edits_dropped": null,
+      "detail": null,
+      "validation_before": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 15,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 20
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "refused with the evidence in front": 9,
+          "unanswerable question answered": 7
+        }
+      },
+      "validation_after": {
+        "correct": 100,
+        "questions": 194,
+        "accuracy": 0.5155,
+        "practice": {
+          "correct": 57,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 39,
+          "paraphrase": 14,
+          "multi_section": 9,
+          "cross_lingual": 16,
+          "unanswerable": 22
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 117,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence among the candidates but below the top K": 30,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 18,
+          "evidence in front, expected fact missing from the answer": 14,
+          "refused with the evidence in front": 7,
+          "unanswerable question answered": 5
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 94,
+        "correct_after": 100,
+        "only_before_correct": 6,
+        "only_after_correct": 12,
+        "mcnemar_p": 0.2379,
+        "difference": 0.0309,
+        "difference_ci95": [
+          -0.0103,
+          0.0722
+        ]
+      },
+      "teacher_cost_usd": 0.0,
+      "batch": null
+    },
+    {
+      "round": 13,
+      "kind": "settings",
+      "text": null,
+      "scope": null,
+      "at": "2026-12-01T05:55:50Z",
+      "status": "rejected",
+      "from_version": "v004",
+      "version": null,
+      "proposed": "section, dense, rerank, exact scan, N=100, K=8, no cut-off",
+      "diagnosis": null,
+      "edit_summary": null,
+      "edits_dropped": null,
+      "detail": null,
+      "validation_before": {
+        "correct": 100,
+        "questions": 194,
+        "accuracy": 0.5155,
+        "practice": {
+          "correct": 57,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 39,
+          "paraphrase": 14,
+          "multi_section": 9,
+          "cross_lingual": 16,
+          "unanswerable": 22
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 117,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence among the candidates but below the top K": 30,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 18,
+          "evidence in front, expected fact missing from the answer": 14,
+          "refused with the evidence in front": 7,
+          "unanswerable question answered": 5
+        }
+      },
+      "validation_after": {
+        "correct": 88,
+        "questions": 194,
+        "accuracy": 0.4536,
+        "practice": {
+          "correct": 47,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 41,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 38,
+          "paraphrase": 13,
+          "multi_section": 6,
+          "cross_lingual": 12,
+          "unanswerable": 19
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 125,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 25,
+          "evidence in front, expected fact missing from the answer": 23,
+          "evidence among the candidates but below the top K": 22,
+          "evidence not among the candidates": 20,
+          "refused with the evidence in front": 8,
+          "unanswerable question answered": 8
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 100,
+        "correct_after": 88,
+        "only_before_correct": 15,
+        "only_after_correct": 3,
+        "mcnemar_p": 0.0075,
+        "difference": -0.0619,
+        "difference_ci95": [
+          -0.1031,
+          -0.0206
+        ]
+      },
+      "teacher_cost_usd": 0.0,
+      "batch": null
+    },
+    {
+      "round": 14,
+      "kind": "settings",
+      "text": null,
+      "scope": null,
+      "at": "2026-12-01T06:04:56Z",
+      "status": "rejected",
+      "from_version": "v004",
+      "version": null,
+      "proposed": "section, dense, rerank, exact scan, N=100, K=10, no cut-off",
+      "diagnosis": null,
+      "edit_summary": null,
+      "edits_dropped": null,
+      "detail": null,
+      "validation_before": {
+        "correct": 100,
+        "questions": 194,
+        "accuracy": 0.5155,
+        "practice": {
+          "correct": 57,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 39,
+          "paraphrase": 14,
+          "multi_section": 9,
+          "cross_lingual": 16,
+          "unanswerable": 22
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 117,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence among the candidates but below the top K": 30,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 18,
+          "evidence in front, expected fact missing from the answer": 14,
+          "refused with the evidence in front": 7,
+          "unanswerable question answered": 5
+        }
+      },
+      "validation_after": {
+        "correct": 94,
+        "questions": 194,
+        "accuracy": 0.4845,
+        "practice": {
+          "correct": 51,
+          "questions": 126
+        },
+        "dev": {
+          "correct": 43,
+          "questions": 68
+        },
+        "by_kind": {
+          "exact_term": 36,
+          "paraphrase": 15,
+          "multi_section": 7,
+          "cross_lingual": 16,
+          "unanswerable": 20
+        },
+        "by_kind_questions": {
+          "exact_term": 50,
+          "paraphrase": 61,
+          "multi_section": 28,
+          "cross_lingual": 28,
+          "unanswerable": 27
+        },
+        "evidence_in_front": 127,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 24,
+          "evidence among the candidates but below the top K": 20,
+          "evidence not among the candidates": 20,
+          "fact right, citation does not cover the evidence": 20,
+          "refused with the evidence in front": 9,
+          "unanswerable question answered": 7
+        }
+      },
+      "paired": {
+        "questions": 194,
+        "correct_before": 100,
+        "correct_after": 94,
+        "only_before_correct": 12,
+        "only_after_correct": 6,
+        "mcnemar_p": 0.2379,
+        "difference": -0.0309,
+        "difference_ci95": [
+          -0.0722,
+          0.0103
+        ]
+      },
+      "teacher_cost_usd": 0.0,
+      "batch": null
+    }
+  ],
+  "first_attempt": [
+    {
+      "round": 1,
+      "kind": "settings",
+      "scope": null,
+      "status": "accepted",
+      "from_version": "v000",
+      "version": "v001",
+      "proposed": "section, dense, rerank, exact scan, N=100, K=10, no cut-off",
+      "edit_summary": null,
+      "validation_before": {
+        "correct": 32,
+        "questions": 126,
+        "accuracy": 0.254,
+        "by_kind": {
+          "exact_term": 16,
+          "paraphrase": 4,
+          "multi_section": 2,
+          "cross_lingual": 7,
+          "unanswerable": 3
+        },
+        "by_kind_questions": {
+          "exact_term": 32,
+          "paraphrase": 39,
+          "multi_section": 21,
+          "cross_lingual": 19,
+          "unanswerable": 15
+        },
+        "evidence_in_front": 63,
+        "student_calls_per_question": 0.98,
+        "failure_types": {
+          "evidence not among the candidates": 37,
+          "evidence in front, expected fact missing from the answer": 14,
+          "fact right, citation does not cover the evidence": 14,
+          "unanswerable question answered": 12,
+          "evidence among the candidates but below the top K": 11,
+          "refused with the evidence in front": 4,
+          "answer failed the format checks": 2
+        }
+      },
+      "validation_after": {
+        "correct": 34,
+        "questions": 126,
+        "accuracy": 0.2698,
+        "by_kind": {
+          "exact_term": 18,
+          "paraphrase": 2,
+          "multi_section": 3,
+          "cross_lingual": 10,
+          "unanswerable": 1
+        },
+        "by_kind_questions": {
+          "exact_term": 32,
+          "paraphrase": 39,
+          "multi_section": 21,
+          "cross_lingual": 19,
+          "unanswerable": 15
+        },
+        "evidence_in_front": 81,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 24,
+          "evidence not among the candidates": 17,
+          "evidence in front, expected fact missing from the answer": 16,
+          "unanswerable question answered": 14,
+          "evidence among the candidates but below the top K": 13,
+          "answer failed the format checks": 6,
+          "refused with the evidence in front": 2
+        }
+      },
+      "teacher_cost_usd": 0.0
+    },
+    {
+      "round": 2,
+      "kind": "coach",
+      "scope": null,
+      "status": "rejected",
+      "from_version": "v001",
+      "version": null,
+      "proposed": null,
+      "edit_summary": [
+        "quote_first on (The student often copies the right sentence but cites the wrong number; letting code set the citation from the quoted sentence fixes these citation failures and forces the student to ground its answer.)",
+        "new wording for answer (Empty instructions cause format failures, missing key terms, wrong-language answers and guessed answers to near-miss questions.)",
+        "new wording for answer_reminder (The student follows what it read last, so the reminder restates the two most-violated rules: copy the exact terms, and refuse cleanly.)"
+      ],
+      "validation_before": {
+        "correct": 34,
+        "questions": 126,
+        "accuracy": 0.2698,
+        "by_kind": {
+          "exact_term": 18,
+          "paraphrase": 2,
+          "multi_section": 3,
+          "cross_lingual": 10,
+          "unanswerable": 1
+        },
+        "by_kind_questions": {
+          "exact_term": 32,
+          "paraphrase": 39,
+          "multi_section": 21,
+          "cross_lingual": 19,
+          "unanswerable": 15
+        },
+        "evidence_in_front": 81,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 24,
+          "evidence not among the candidates": 17,
+          "evidence in front, expected fact missing from the answer": 16,
+          "unanswerable question answered": 14,
+          "evidence among the candidates but below the top K": 13,
+          "answer failed the format checks": 6,
+          "refused with the evidence in front": 2
+        }
+      },
+      "validation_after": {
+        "correct": 29,
+        "questions": 126,
+        "accuracy": 0.2302,
+        "by_kind": {
+          "exact_term": 11,
+          "paraphrase": 0,
+          "multi_section": 0,
+          "cross_lingual": 7,
+          "unanswerable": 11
+        },
+        "by_kind_questions": {
+          "exact_term": 32,
+          "paraphrase": 39,
+          "multi_section": 21,
+          "cross_lingual": 19,
+          "unanswerable": 15
+        },
+        "evidence_in_front": 81,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "refused with the evidence in front": 33,
+          "evidence not among the candidates": 17,
+          "evidence in front, expected fact missing from the answer": 16,
+          "evidence among the candidates but below the top K": 13,
+          "fact right, citation does not cover the evidence": 9,
+          "answer failed the format checks": 5,
+          "unanswerable question answered": 4
+        }
+      },
+      "teacher_cost_usd": 0.146342
+    },
+    {
+      "round": 3,
+      "kind": "coach",
+      "scope": null,
+      "status": "rejected",
+      "from_version": "v001",
+      "version": null,
+      "proposed": null,
+      "edit_summary": [
+        "new wording for answer (With no instructions, the student puts citations first, cites the wrong excerpt, swaps facts and guesses near-miss numbers. The refusal rule names only a missing detail so it does not cause round 2's over-refusal.)",
+        "new wording for answer_reminder (The student follows what it read last, so the reminder restates answer order, exact wording, a single citation and the clean refusal.)",
+        "examples per question = 2",
+        "add example ex_distractor_status (Shows ignoring a related distractor excerpt and citing the one that holds the fact, with the exact identifier copied.)",
+        "add example ex_spanish_expiry (Shows a Spanish question over English excerpts, answered in Spanish with the exact value and parameter name kept.)",
+        "add example ex_refusal_retry (Shows a near-miss refusal: the excerpts are on the topic, but no retry interval is written, so no number is guessed.)",
+        "add example ex_refusal_tags (A second near-miss refusal, because unanswerable questions are the weakest kind (1/15) and the excerpts look relevant but lack the limit.)",
+        "add example ex_two_parts_ingestion (Shows an answer built from two excerpts, with one citation for each part, for multi_section questions.)",
+        "add example ex_paraphrase_blocked (Shows a paraphrased question matched to the guide's wording, choosing the output case over the similar input case, without refusing.)"
+      ],
+      "validation_before": {
+        "correct": 34,
+        "questions": 126,
+        "accuracy": 0.2698,
+        "by_kind": {
+          "exact_term": 18,
+          "paraphrase": 2,
+          "multi_section": 3,
+          "cross_lingual": 10,
+          "unanswerable": 1
+        },
+        "by_kind_questions": {
+          "exact_term": 32,
+          "paraphrase": 39,
+          "multi_section": 21,
+          "cross_lingual": 19,
+          "unanswerable": 15
+        },
+        "evidence_in_front": 81,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 24,
+          "evidence not among the candidates": 17,
+          "evidence in front, expected fact missing from the answer": 16,
+          "unanswerable question answered": 14,
+          "evidence among the candidates but below the top K": 13,
+          "answer failed the format checks": 6,
+          "refused with the evidence in front": 2
+        }
+      },
+      "validation_after": {
+        "correct": 31,
+        "questions": 126,
+        "accuracy": 0.246,
+        "by_kind": {
+          "exact_term": 8,
+          "paraphrase": 4,
+          "multi_section": 1,
+          "cross_lingual": 3,
+          "unanswerable": 15
+        },
+        "by_kind_questions": {
+          "exact_term": 32,
+          "paraphrase": 39,
+          "multi_section": 21,
+          "cross_lingual": 19,
+          "unanswerable": 15
+        },
+        "evidence_in_front": 81,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 30,
+          "refused with the evidence in front": 27,
+          "evidence not among the candidates": 17,
+          "evidence among the candidates but below the top K": 13,
+          "evidence in front, expected fact missing from the answer": 7,
+          "answer failed the format checks": 1
+        }
+      },
+      "teacher_cost_usd": 0.222614
+    },
+    {
+      "round": 4,
+      "kind": "coach",
+      "scope": "answer procedure",
+      "status": "accepted",
+      "from_version": "v001",
+      "version": "v002",
+      "proposed": null,
+      "edit_summary": [
+        "quote_first on (Code sets the citation from the copied sentence, which targets the 24 wrong-citation and 6 format failures without adding any refusal wording.)",
+        "verify off (A NO from the check pushes this student toward refusals beside the evidence, which cost far more answerable questions than the near-miss questions it would win.)"
+      ],
+      "validation_before": {
+        "correct": 34,
+        "questions": 126,
+        "accuracy": 0.2698,
+        "by_kind": {
+          "exact_term": 18,
+          "paraphrase": 2,
+          "multi_section": 3,
+          "cross_lingual": 10,
+          "unanswerable": 1
+        },
+        "by_kind_questions": {
+          "exact_term": 32,
+          "paraphrase": 39,
+          "multi_section": 21,
+          "cross_lingual": 19,
+          "unanswerable": 15
+        },
+        "evidence_in_front": 81,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "fact right, citation does not cover the evidence": 24,
+          "evidence not among the candidates": 17,
+          "evidence in front, expected fact missing from the answer": 16,
+          "unanswerable question answered": 14,
+          "evidence among the candidates but below the top K": 13,
+          "answer failed the format checks": 6,
+          "refused with the evidence in front": 2
+        }
+      },
+      "validation_after": {
+        "correct": 35,
+        "questions": 126,
+        "accuracy": 0.2778,
+        "by_kind": {
+          "exact_term": 16,
+          "paraphrase": 6,
+          "multi_section": 1,
+          "cross_lingual": 10,
+          "unanswerable": 2
+        },
+        "by_kind_questions": {
+          "exact_term": 32,
+          "paraphrase": 39,
+          "multi_section": 21,
+          "cross_lingual": 19,
+          "unanswerable": 15
+        },
+        "evidence_in_front": 81,
+        "student_calls_per_question": 1.0,
+        "failure_types": {
+          "evidence in front, expected fact missing from the answer": 21,
+          "fact right, citation does not cover the evidence": 20,
+          "evidence not among the candidates": 17,
+          "evidence among the candidates but below the top K": 13,
+          "unanswerable question answered": 13,
+          "answer failed the format checks": 5,
+          "refused with the evidence in front": 2
+        }
+      },
+      "teacher_cost_usd": 0.146245
+    }
+  ],
+  "stopped": {
+    "at": "2026-12-01T06:05:11Z",
+    "reason": "round limit reached: 10 coaching rounds",
+    "final_version": "v004",
+    "ledger_usd": 5.775187
+  },
+  "settings": {
+    "generated": "2026-12-01T02:39:48Z",
+    "questions": {
+      "all": 194,
+      "answerable": 167,
+      "practice_validation": 126,
+      "base_dev": 68
+    },
+    "start": "section, hybrid, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+    "steps": [
+      {
+        "step": "chunking, search mode and access path",
+        "measure": "evidence in the top 5 after reranking, then MRR@10, then the cheaper access path",
+        "tried": [
+          {
+            "settings": "section, dense, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.4192,
+            "hit_at_5": 0.6467,
+            "hit_at_8": 0.6946,
+            "hit_at_10": 0.7006,
+            "mrr_at_10": 0.5124,
+            "chosen": false
+          },
+          {
+            "settings": "section, dense, rerank, HNSW ef_search=400, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.4251,
+            "hit_at_5": 0.6527,
+            "hit_at_8": 0.6946,
+            "hit_at_10": 0.7126,
+            "mrr_at_10": 0.5184,
+            "chosen": false
+          },
+          {
+            "settings": "section, dense, rerank, exact scan, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.4371,
+            "hit_at_5": 0.6527,
+            "hit_at_8": 0.7066,
+            "hit_at_10": 0.7246,
+            "mrr_at_10": 0.5282,
+            "chosen": true
+          },
+          {
+            "settings": "section, hybrid, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.3952,
+            "hit_at_5": 0.6228,
+            "hit_at_8": 0.6467,
+            "hit_at_10": 0.6707,
+            "mrr_at_10": 0.4833,
+            "chosen": false
+          },
+          {
+            "settings": "section, hybrid, rerank, HNSW ef_search=400, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.4132,
+            "hit_at_5": 0.6347,
+            "hit_at_8": 0.6587,
+            "hit_at_10": 0.6766,
+            "mrr_at_10": 0.4976,
+            "chosen": false
+          },
+          {
+            "settings": "section, hybrid, rerank, exact scan, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.4192,
+            "hit_at_5": 0.6407,
+            "hit_at_8": 0.6647,
+            "hit_at_10": 0.6826,
+            "mrr_at_10": 0.5036,
+            "chosen": false
+          },
+          {
+            "settings": "page_window, dense, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.3653,
+            "hit_at_5": 0.6048,
+            "hit_at_8": 0.6228,
+            "hit_at_10": 0.6407,
+            "mrr_at_10": 0.4625,
+            "chosen": false
+          },
+          {
+            "settings": "page_window, dense, rerank, HNSW ef_search=400, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.3713,
+            "hit_at_5": 0.5988,
+            "hit_at_8": 0.6228,
+            "hit_at_10": 0.6407,
+            "mrr_at_10": 0.4663,
+            "chosen": false
+          },
+          {
+            "settings": "page_window, dense, rerank, exact scan, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.3713,
+            "hit_at_5": 0.5988,
+            "hit_at_8": 0.6228,
+            "hit_at_10": 0.6407,
+            "mrr_at_10": 0.4663,
+            "chosen": false
+          },
+          {
+            "settings": "page_window, hybrid, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.3593,
+            "hit_at_5": 0.5689,
+            "hit_at_8": 0.6048,
+            "hit_at_10": 0.6287,
+            "mrr_at_10": 0.4507,
+            "chosen": false
+          },
+          {
+            "settings": "page_window, hybrid, rerank, HNSW ef_search=400, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.3593,
+            "hit_at_5": 0.5689,
+            "hit_at_8": 0.6048,
+            "hit_at_10": 0.6287,
+            "mrr_at_10": 0.4507,
+            "chosen": false
+          },
+          {
+            "settings": "page_window, hybrid, rerank, exact scan, N=50, K=5, cut-off -5.7353",
+            "questions": 167,
+            "hit_at_1": 0.3593,
+            "hit_at_5": 0.5689,
+            "hit_at_8": 0.6048,
+            "hit_at_10": 0.6287,
+            "mrr_at_10": 0.4507,
+            "chosen": false
+          }
+        ]
+      },
+      {
+        "step": "candidates read by the reranker (N)",
+        "measure": "evidence in the top 5 after reranking, then the smaller N",
+        "tried": [
+          {
+            "candidates": 30,
+            "questions": 167,
+            "hit_at_1": 0.4251,
+            "hit_at_5": 0.6407,
+            "hit_at_8": 0.6647,
+            "hit_at_10": 0.6886,
+            "mrr_at_10": 0.5138,
+            "chosen": false
+          },
+          {
+            "candidates": 50,
+            "questions": 167,
+            "hit_at_1": 0.4371,
+            "hit_at_5": 0.6527,
+            "hit_at_8": 0.7066,
+            "hit_at_10": 0.7246,
+            "mrr_at_10": 0.5282,
+            "chosen": false
+          },
+          {
+            "candidates": 100,
+            "questions": 167,
+            "hit_at_1": 0.4491,
+            "hit_at_5": 0.7006,
+            "hit_at_8": 0.7485,
+            "hit_at_10": 0.7605,
+            "mrr_at_10": 0.5486,
+            "chosen": true
+          },
+          {
+            "candidates": 150,
+            "questions": 167,
+            "hit_at_1": 0.4491,
+            "hit_at_5": 0.7006,
+            "hit_at_8": 0.7545,
+            "hit_at_10": 0.7665,
+            "mrr_at_10": 0.5486,
+            "chosen": false
+          },
+          {
+            "candidates": 200,
+            "questions": 167,
+            "hit_at_1": 0.4551,
+            "hit_at_5": 0.7006,
+            "hit_at_8": 0.7605,
+            "hit_at_10": 0.7665,
+            "mrr_at_10": 0.5522,
+            "chosen": false
+          }
+        ]
+      },
+      {
+        "step": "excerpts in the prompt (K)",
+        "measure": "end-to-end accuracy with no cut-off, then the smaller K",
+        "tried": [
+          {
+            "final_k": 5,
+            "correct": 69,
+            "questions": 194,
+            "accuracy": 0.3557,
+            "answerable_with_evidence_in_front": 117,
+            "chosen": false
+          },
+          {
+            "final_k": 8,
+            "correct": 67,
+            "questions": 194,
+            "accuracy": 0.3454,
+            "answerable_with_evidence_in_front": 125,
+            "chosen": false
+          },
+          {
+            "final_k": 10,
+            "correct": 70,
+            "questions": 194,
+            "accuracy": 0.3608,
+            "answerable_with_evidence_in_front": 127,
+            "chosen": true
+          }
+        ]
+      },
+      {
+        "step": "refusal cut-off on the best reranker score",
+        "measure": "end-to-end accuracy with the cut-off against without it; a tie keeps no cut-off",
+        "without_cutoff": {
+          "correct": 70,
+          "questions": 194
+        },
+        "with_cutoff": {
+          "cutoff": -5.669828,
+          "correct": 70,
+          "questions": 194
+        },
+        "chosen": "no cut-off"
+      }
+    ],
+    "chosen": "section, dense, rerank, exact scan, N=100, K=10, no cut-off"
+  },
+  "practice": {
+    "passes": 2,
+    "requested_slots": {
+      "paraphrase": 169,
+      "exact_term": 162,
+      "near_miss": 48,
+      "multi_section": 69,
+      "cross_lingual": 58,
+      "outside": 48
+    },
+    "calls_failed": 0,
+    "drafted": 514,
+    "kept": {
+      "items": 271,
+      "by_kind": {
+        "cross_lingual": 43,
+        "exact_term": 64,
+        "multi_section": 26,
+        "paraphrase": 95,
+        "unanswerable": 43
+      },
+      "by_split": {
+        "teach": 145,
+        "validation": 126
+      },
+      "by_kind_and_split": {
+        "cross_lingual/teach": 24,
+        "cross_lingual/validation": 19,
+        "exact_term/teach": 32,
+        "exact_term/validation": 32,
+        "multi_section/teach": 5,
+        "multi_section/validation": 21,
+        "paraphrase/teach": 56,
+        "paraphrase/validation": 39,
+        "unanswerable/teach": 28,
+        "unanswerable/validation": 15
+      }
+    },
+    "dropped": {
+      "an evidence quote is not found exactly once in the parsed text": 84,
+      "a near-duplicate of another practice question": 39,
+      "the teacher marked the passage as not usable": 38,
+      "an exact-term question names no identifier of the passage": 23,
+      "an evidence quote is too short or too long": 18,
+      "the question is a near-copy of the passage": 14,
+      "the question already contains the expected fact": 9,
+      "a paraphrase question shares more than 25% of its content words with the evidence": 8,
+      "a search pattern matches in bedrock-agentcore-dg, so the guides may answer the question": 5,
+      "wrong number of evidence quotes": 2,
+      "a search pattern matches in bedrock-ug, so the guides may answer the question": 1,
+      "more similar than 0.8 to a question of the base evaluation": 1,
+      "the model answer does not satisfy must_include": 1
+    },
+    "similarity_cutoff": 0.8,
+    "duplicate_cutoff": 0.92,
+    "pool_chunks": 15282,
+    "evaluation_evidence_spans_excluded": 160
+  },
+  "spend": {
+    "total_usd": 6.440496,
+    "by_purpose_usd": {
+      "coach": 3.041045,
+      "grade": 0.665309,
+      "practice": 2.685485,
+      "trial": 0.048657
+    },
+    "calls": 105,
+    "input_tokens": 1023388,
+    "cache_read_tokens": 152922,
+    "output_tokens": 143173,
+    "cap_usd": 10.0,
+    "grading_reserve_usd": 1.5,
+    "prices_read_on": "2026-12-01",
+    "prices_usd_per_million_tokens": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read": 0.2,
+      "cache_write_5m": 5.0,
+      "cache_write_1h": 8.0
+    }
+  }
+}
