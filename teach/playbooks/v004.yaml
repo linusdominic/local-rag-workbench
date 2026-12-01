@@ -1,0 +1,185 @@
+version: v004
+parent: v003
+note: 'Retrieval settings chosen again on practice validation and the dev split: section, dense, rerank, exact scan,
+  N=100, K=5, no cut-off.'
+retrieval:
+  chunking: section
+  search: dense
+  access_path: exact
+  ef_search: 100
+  candidates: 100
+  final_k: 5
+  rrf_k: 10
+  use_cutoff: false
+  cutoff: null
+answer:
+  instructions: |-
+    You answer questions about AWS using only the numbered excerpts.
+
+    How to answer:
+    1. Find the excerpt sentence that answers the question.
+    2. Write one to three short sentences. Copy that sentence's exact terms: names, API names, numbers, limits, permissions.
+    3. Do not add details that are not written in the excerpts.
+    4. For a yes/no question, start with Yes or No and then give the reason from the excerpt.
+    5. If the question has two parts, answer each part in its own sentence.
+    6. If the question is in Spanish, answer in Spanish and keep the English technical terms.
+    7. End each sentence with the number of its excerpt, like [3].
+
+    If no excerpt states the fact that was asked, reply with exactly this sentence and nothing else, with no numbers: Not in the documents.
+  reminder: Answer in the question's language, copy the excerpt's exact terms, and end each sentence with its excerpt
+    number like [2].
+  quote_first: false
+  cite_by_reranker: true
+  verify:
+    enabled: false
+    instructions: ''
+  examples_per_question: 2
+search:
+  rewrite:
+    enabled: false
+    instructions: ''
+    also_rerank_with_it: false
+  multi_query:
+    enabled: false
+    instructions: ''
+    hypothetical_passage: false
+  decompose:
+    enabled: false
+    instructions: ''
+  second_try:
+    enabled: false
+    instructions: ''
+vocabulary: []
+examples:
+- id: v003-ex-api-not-cli
+  question: Which API does a knowledge base owner call to sync a data source?
+  excerpts:
+  - 'Sync using the AWS CLI: aws bedrock-agent start-ingestion-job --knowledge-base-id KB12345 --data-source-id
+    DS12345'
+  - 'Sync your data source: To sync your data source with your knowledge base, you call the StartIngestionJob API
+    operation. Amazon Bedrock then converts, chunks, and embeds the new and changed documents.'
+  quotes:
+  - To sync your data source with your knowledge base, you call the StartIngestionJob API operation.
+  answer: You call the StartIngestionJob API operation to sync the data source with the knowledge base [2].
+- id: v003-ex-yesno-scope-no
+  question: Does the contextual grounding check filter the user's input prompt?
+  excerpts:
+  - 'Contextual grounding check: Contextual grounding checks evaluate the model response. The grounding source and
+    the user query are used only as references, and the check is not applied to the input prompt.'
+  - 'Content filters: Content filters can be applied to both the input prompt and the model response. You set a
+    separate filter strength for each.'
+  quotes:
+  - The grounding source and the user query are used only as references, and the check is not applied to the input
+    prompt.
+  answer: No. Contextual grounding checks evaluate the model response, and the check is not applied to the input
+    prompt [1].
+- id: v003-ex-yesno-yes
+  question: Can I apply a guardrail when I call the Converse API?
+  excerpts:
+  - 'Include a guardrail with the Converse API: To use a guardrail with Converse or ConverseStream, add the guardrailConfig
+    field with the guardrail identifier and version. Amazon Bedrock evaluates the messages and the model response
+    against the guardrail.'
+  - 'ApplyGuardrail: Use the ApplyGuardrail API to evaluate content against a guardrail without invoking a foundation
+    model.'
+  quotes:
+  - To use a guardrail with Converse or ConverseStream, add the guardrailConfig field with the guardrail identifier
+    and version.
+  answer: Yes. Add the guardrailConfig field with the guardrail identifier and version to the Converse or ConverseStream
+    request [1].
+- id: v003-ex-two-part-apis
+  question: Which API starts a fine-tuning job, and which API do I call to check its status?
+  excerpts:
+  - 'Submit a model customization job: To start fine-tuning, call CreateModelCustomizationJob with the base model,
+    the Amazon S3 location of the training data, and the hyperparameters.'
+  - 'Supported models: Fine-tuning is available for a subset of base models. See Supported models and Regions for
+    fine-tuning.'
+  - 'Monitor your job: To check the progress of a job, call GetModelCustomizationJob. The status field is InProgress,
+    Completed, Failed, Stopping, or Stopped.'
+  quotes:
+  - To start fine-tuning, call CreateModelCustomizationJob with the base model, the Amazon S3 location of the training
+    data, and the hyperparameters.
+  - To check the progress of a job, call GetModelCustomizationJob.
+  answer: You start the job with CreateModelCustomizationJob [1]. You check its status with GetModelCustomizationJob
+    [3].
+- id: v003-ex-two-part-limits
+  question: How long can an AgentCore Runtime session run in total, and when does an idle session end?
+  excerpts:
+  - 'Session lifecycle: A session can run for up to 8 hours. After that, AgentCore Runtime terminates the microVM
+    and the session state is lost.'
+  - 'Idle sessions: If a session receives no requests for 15 minutes, AgentCore Runtime ends the session. A new
+    request with the same runtimeSessionId then starts a new session.'
+  quotes:
+  - A session can run for up to 8 hours.
+  - If a session receives no requests for 15 minutes, AgentCore Runtime ends the session.
+  answer: A session can run for up to 8 hours in total [1]. A session that receives no requests for 15 minutes ends
+    [2].
+- id: v003-ex-es-param
+  question: ¿Qué parámetro debo enviar para que varias invocaciones de mi agente en AgentCore Runtime usen la misma
+    sesión?
+  excerpts:
+  - 'Invoke an agent runtime: Pass a runtimeSessionId with each InvokeAgentRuntime request. Requests with the same
+    runtimeSessionId are routed to the same microVM session.'
+  - 'Agent runtime endpoints: Each agent runtime has a DEFAULT endpoint that points to the latest version.'
+  quotes:
+  - Requests with the same runtimeSessionId are routed to the same microVM session.
+  answer: Debe enviar el mismo runtimeSessionId en cada solicitud InvokeAgentRuntime; las solicitudes con el mismo
+    runtimeSessionId se dirigen a la misma sesión de microVM [1].
+- id: v003-ex-es-yesno
+  question: ¿Puedo evaluar un texto con una barrera de protección sin llamar a un modelo?
+  excerpts:
+  - 'Use the ApplyGuardrail API: Use the ApplyGuardrail API to evaluate content against a guardrail without invoking
+    a foundation model. You pass the guardrail identifier, the version, and the text to check.'
+  - 'Guardrail versions: When you create a version of a guardrail, Amazon Bedrock takes a snapshot of its configuration.'
+  quotes:
+  - Use the ApplyGuardrail API to evaluate content against a guardrail without invoking a foundation model.
+  answer: Sí. Con la API ApplyGuardrail puede evaluar contenido con una guardrail sin invocar un modelo fundacional
+    [1].
+- id: v003-ex-default-param
+  question: If I create the browser helper in Python without saying which geographic location to use, which one
+    does it pick?
+  excerpts:
+  - 'start: start(name: Optional[str] = None, session_timeout_seconds: int = 3600) Starts a browser session and
+    returns its session ID.'
+  - 'BrowserClient: BrowserClient(region: Optional[str] = None) Parameters region The AWS Region to use. If not
+    provided, uses the Region of the default boto3 session, or us-west-2 if no Region is set.'
+  quotes:
+  - If not provided, uses the Region of the default boto3 session, or us-west-2 if no Region is set.
+  answer: If you do not pass region, it uses the Region of the default boto3 session, or us-west-2 if no Region
+    is set [2].
+- id: v003-ex-paraphrase-limit
+  question: How big can the sidecar file that describes a document's attributes be when I sync a knowledge base?
+  excerpts:
+  - 'Supported document formats: Each source document can be at most 50 MB.'
+  - 'Include metadata in a data source: Each metadata file has the name of its source document followed by .metadata.json
+    and must be in the same folder. A metadata file can be at most 10 KB.'
+  quotes:
+  - A metadata file can be at most 10 KB.
+  answer: The metadata file (.metadata.json) can be at most 10 KB [2].
+- id: v003-ex-distractor-value
+  question: When a guardrail blocks the input in a Converse call, what value does stopReason have?
+  excerpts:
+  - 'InvokeModel response: When a guardrail intervenes in an InvokeModel call, the response body contains amazon-bedrock-guardrailAction
+    set to INTERVENED.'
+  - 'Converse response: If the guardrail blocks the input, the Converse response has stopReason set to guardrail_intervened
+    and returns the blocked input message that you configured.'
+  quotes:
+  - If the guardrail blocks the input, the Converse response has stopReason set to guardrail_intervened and returns
+    the blocked input message that you configured.
+  answer: The stopReason is guardrail_intervened [2].
+- id: v003-ex-refuse-near-miss
+  question: What is the maximum number of tokens a single prompt cache checkpoint can hold?
+  excerpts:
+  - 'Supported models: Claude models require a minimum of 1,024 tokens per cache checkpoint. You can add up to 4
+    cache checkpoints per request.'
+  - 'Cache lifetime: A cache checkpoint has a time to live (TTL) of 5 minutes, which resets after each cache hit.'
+  quotes: []
+  answer: Not in the documents.
+- id: v003-ex-refuse-off-topic
+  question: What discount does Amazon Bedrock give to students and universities?
+  excerpts:
+  - 'Pricing models: Amazon Bedrock offers On-Demand pricing, where you pay per input and output token, and Provisioned
+    Throughput, where you buy model units for a fixed term.'
+  - 'Batch inference pricing: Batch inference is charged at a lower price than On-Demand inference for supported
+    models.'
+  quotes: []
+  answer: Not in the documents.
