@@ -7,7 +7,9 @@ format the model replies in, because code has to parse it.
 
 Search steps (every one is an extra call to the answer model):
 
-    rewrite       one query in the guides' own vocabulary, helped by the vocabulary notes
+    rewrite       one query in the guides' own vocabulary, helped by the vocabulary notes;
+                  with rerank_with_rewrite the reranker reads every candidate against this
+                  query as well, and a candidate keeps the higher of its two scores
     multi_query   three different queries, and optionally a short passage that would
                   answer the question; every query is searched and the lists are fused
                   before the reranker reads them against the ORIGINAL question
@@ -460,11 +462,19 @@ class _Run:
         self.queries.append(QueryRun(source=source, text=text, mode=mode, found=len(result.candidates)))
         return list(result.candidates)
 
-    def rerank(self, query: str, candidates: list[Candidate]) -> list[Candidate]:
+    def rerank(self, query: str, candidates: list[Candidate], also: str | None = None) -> list[Candidate]:
+        """Order the candidates by the reranker's score against `query`.
+
+        With `also`, every candidate is read against that second query too and keeps the
+        higher score. The user's wording and the guides' wording each get a chance to match.
+        """
         if not candidates:
             return []
         started = time.perf_counter()
-        scores = self.deps.reranker.score(query, [candidate.text_for_models for candidate in candidates])
+        texts = [candidate.text_for_models for candidate in candidates]
+        scores = self.deps.reranker.score(query, texts)
+        if also is not None and also != query:
+            scores = [max(a, b) for a, b in zip(scores, self.deps.reranker.score(also, texts), strict=True)]
         self.add_time("rerank", started)
         for candidate, score in zip(candidates, scores, strict=True):
             candidate.rerank_score = score
@@ -662,11 +672,14 @@ def ask_taught(question: str, prepared: Prepared, deps: Deps, document: str | No
     # 1. Queries: the question itself, then whatever the search steps add.
     lists = [run.search("question", question)]
     tried = [question]
+    second_reading: str | None = None  # the rewritten query, when the reranker is to read against it too
     if playbook.rewrite.enabled:
         rewritten = parse_one_query(run.step("rewrite", f"Question: {question}"))
         if rewritten and rewritten.lower() not in {q.lower() for q in tried}:
             tried.append(rewritten)
             lists.append(run.search("rewrite", rewritten))
+            if playbook.rerank_with_rewrite:
+                second_reading = rewritten
     if playbook.multi_query.enabled:
         queries, passage = parse_multi_query(run.step("multi_query", f"Question: {question}"))
         for query in queries:
@@ -677,7 +690,7 @@ def ask_taught(question: str, prepared: Prepared, deps: Deps, document: str | No
             lists.append(run.search("hypothetical", passage, mode="dense"))
 
     # 2. Fuse the lists and let the reranker read the candidates against the original question.
-    ranked = run.rerank(question, fuse_lists(lists, settings.rrf_k, settings.candidates))
+    ranked = run.rerank(question, fuse_lists(lists, settings.rrf_k, settings.candidates), also=second_reading)
 
     # 3. A question about two things: one search per part, the best of each part kept.
     parts: list[list[Candidate]] = []
@@ -723,7 +736,8 @@ def ask_taught(question: str, prepared: Prepared, deps: Deps, document: str | No
             for offset, candidate in enumerate(fresh, start=1):
                 candidate.fused_rank = len(ranked) + offset
             merged = sorted(
-                [*ranked, *run.rerank(question, fresh)], key=lambda c: (-(c.rerank_score or 0.0), c.fused_rank)
+                [*ranked, *run.rerank(question, fresh, also=second_reading)],
+                key=lambda c: (-(c.rerank_score or 0.0), c.fused_rank),
             )
             for position, candidate in enumerate(merged, start=1):
                 candidate.rerank_rank = position

@@ -15,7 +15,8 @@ concurrency:
 env:
   # No job downloads model weights or the AWS PDFs, and no job has a credential.
   # The database tests run the real SQL with the deterministic stand-in models in
-  # src/ragbench/standins.py.
+  # src/ragbench/standins.py. The tests of the teaching harness use the scripted
+  # teacher in src/ragbench/teach/scripted.py; no job calls the Claude API.
   UV_VERSION: "0.13.6"
 
 jobs:

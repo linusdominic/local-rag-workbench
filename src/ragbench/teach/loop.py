@@ -224,15 +224,18 @@ guides, Spanish answer), unanswerable (outside the guides, or a near miss that s
 The pipeline and what you control:
 1. Search steps. Each is one extra call to the student and costs one to two seconds. Code parses the reply.
    - rewrite: the student writes ONE search query in the guides' vocabulary.
+   - rerank_with_rewrite (needs rewrite on): the reranker reads every candidate against the rewritten query as \
+well as against the original question, and a candidate keeps the higher of its two scores. It doubles the \
+reranker's time. It is for the failure type "evidence among the candidates but below the top K": the passage was \
+found, but in the user's wording the reranker did not recognise it.
    - multi_query: the student writes three different queries (Q1, Q2, Q3). With hypothetical_passage on, it also \
 writes one or two sentences that the guide might contain, which are searched by embedding only.
    - decompose: the student replies ONE, or two part queries (A, B). Each part is searched on its own and the best \
 excerpts of each part are guaranteed a place in the prompt.
    - second_try: only when the first pass ends in a refusal. The student writes one different query, the new \
 candidates are merged, and the question is answered again if the excerpts changed.
-   The original question is always searched as well. Every query is searched with dense plus keyword search, the \
-lists are fused, a cross-encoder reranker orders the candidates against the ORIGINAL question, and the top K become \
-the numbered excerpts.
+   The original question is always searched as well. Every query is searched, the lists are fused, a cross-encoder \
+reranker orders the candidates against the ORIGINAL question, and the top K become the numbered excerpts.
    Vocabulary notes ("what people say -> what the guides say") are shown to the student in rewrite, multi_query and \
 second_try.
 2. The answer step.
@@ -272,7 +275,8 @@ the guides instead of copying a teach question with its passage.
 
 Return your edits in the schema. Every edit carries a one-line reason. `diagnosis` is two to four sentences: what \
 the failures show and what this round changes. Leave a list empty and `examples_per_question` null to keep that \
-part as it is."""
+part as it is. Worked examples are shown only while `examples_per_question` is at least 1, and it is 0 in the base \
+playbook, so set it when you add the first examples. A step's wording is used only while its switch is on."""
 
 
 def history_lines(rounds: Sequence[dict[str, Any]]) -> list[str]:

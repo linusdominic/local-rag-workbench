@@ -47,7 +47,13 @@ def ablated(playbook: Playbook, name: str) -> Playbook:
     off = Step()
     if name == "no-search-steps":
         return replace(
-            playbook, rewrite=off, multi_query=off, hypothetical_passage=False, decompose=off, second_try=off
+            playbook,
+            rewrite=off,
+            rerank_with_rewrite=False,
+            multi_query=off,
+            hypothetical_passage=False,
+            decompose=off,
+            second_try=off,
         )
     if name == "no-answer-playbook":
         return replace(

@@ -7,8 +7,9 @@ choice was worth. The test split is not an input.
 1. chunking x search mode x access path (HNSW with ef_search 100 or 400, or an exact scan),
    by how often the evidence is in the top 5 after reranking; ties go to the higher
    MRR@10 and then to the cheaper access path;
-2. the number of candidates N the reranker reads, by the same measure; ties go to the
-   smaller N, because the reranker's time grows with N;
+2. the number of candidates N the reranker reads (30 to 200), by how often the evidence
+   is in the top 5 after reranking; ties go to the smaller N, because the reranker's time
+   grows in step with N;
 3. the number of excerpts K in the prompt, by end-to-end accuracy; ties go to the
    smaller K;
 4. the refusal cut-off on the best reranker score: chosen with the base rule (at most 5%
@@ -36,7 +37,7 @@ from ragbench.teach.student import prepare, retrieval_config
 CHUNKINGS = ("section", "page_window")
 SEARCHES = ("dense", "hybrid")
 ACCESS_PATHS: tuple[tuple[bool, int], ...] = ((False, 100), (False, 400), (True, 100))  # (exact, ef_search)
-CANDIDATE_COUNTS = (30, 50, 100)
+CANDIDATE_COUNTS = (30, 50, 100, 150, 200)
 EXCERPT_COUNTS = (5, 8, 10)
 
 Evaluate = Callable[[Playbook, Sequence[Question]], list[Ran]]
@@ -110,11 +111,11 @@ def choose_settings(
         measures = retrieval_measures(evidence_ranks(deps, answerable, gold, settings))
         tried.append((settings, measures))
         say(f"settings: N={count:<4} hit@5 {measures['hit_at_5']:.3f}  hit@10 {measures['hit_at_10']:.3f}")
-    best, _ = max(tried, key=lambda pair: (pair[1]["hit_at_5"], pair[1]["mrr_at_10"], -pair[0].candidates))
+    best, _ = max(tried, key=lambda pair: (pair[1]["hit_at_5"], -pair[0].candidates))
     steps.append(
         {
             "step": "candidates read by the reranker (N)",
-            "measure": "evidence in the top 5 after reranking, then MRR@10, then the smaller N",
+            "measure": "evidence in the top 5 after reranking, then the smaller N",
             "tried": [{"candidates": s.candidates, **m, "chosen": s == best} for s, m in tried],
         }
     )
@@ -194,7 +195,7 @@ def _best_score(one: Ran) -> float | None:
     return max(scores) if scores else None
 
 
-def evaluator(deps: Deps, gold: dict[str, list[Span]], label: str = "validation") -> Evaluate:
+def evaluator(deps: Deps, gold: dict[str, list[Span]], label: str = "student") -> Evaluate:
     """Run questions through a playbook on the real stack. Repeated model calls come from the disk cache."""
 
     def evaluate(playbook: Playbook, questions: Sequence[Question]) -> list[Ran]:

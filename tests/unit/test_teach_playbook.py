@@ -46,6 +46,7 @@ FULL = Playbook(
     verify=Step(True, "Check it."),
     examples_per_question=2,
     rewrite=Step(True, "Rewrite the question.\nUse the guides' words."),
+    rerank_with_rewrite=True,
     multi_query=Step(True, ""),
     hypothetical_passage=True,
     decompose=Step(False, "Split it."),
@@ -89,7 +90,12 @@ def test_a_playbook_round_trips_through_its_file(tmp_path: Path) -> None:
 def test_the_base_playbook_teaches_nothing() -> None:
     base = Playbook(version="v000")
     assert not base.teaches_answer and base.search_steps_on == []
-    assert FULL.teaches_answer and FULL.search_steps_on == ["rewrite", "multi_query", "second_try"]
+    assert FULL.teaches_answer and FULL.search_steps_on == [
+        "rewrite",
+        "rerank_with_rewrite",
+        "multi_query",
+        "second_try",
+    ]
 
 
 def test_the_length_bounds_are_enforced() -> None:
@@ -144,6 +150,7 @@ def test_edits_are_applied_and_the_ones_that_break_a_rule_are_dropped() -> None:
             {"name": "quote_first", "on": True, "reason": "r"},
             {"name": "rewrite", "on": True, "reason": "r"},
             {"name": "hypothetical_passage", "on": True, "reason": "r"},
+            {"name": "rerank_with_rewrite", "on": True, "reason": "r"},
         ],
         instructions=[
             {"target": "answer", "text": "Use only the excerpts.", "reason": "r"},
@@ -179,7 +186,7 @@ def test_edits_are_applied_and_the_ones_that_break_a_rule_are_dropped() -> None:
     )
     candidate, dropped = apply_edits(base, proposal, "v002", word_tokens)
     assert candidate.version == "v002" and candidate.parent == "v001" and candidate.note == "what this round changes"
-    assert candidate.quote_first and candidate.hypothetical_passage
+    assert candidate.quote_first and candidate.hypothetical_passage and candidate.rerank_with_rewrite
     assert candidate.rewrite == Step(True, "Name the feature.")
     assert candidate.answer_instructions == "Use only the excerpts."
     assert candidate.second_try == Step() and candidate.answer_reminder == ""

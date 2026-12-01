@@ -36,7 +36,14 @@ class PracticeBatch(Strict):
 # --- one coaching round ----------------------------------------------------------------
 
 SwitchName = Literal[
-    "rewrite", "multi_query", "hypothetical_passage", "decompose", "second_try", "quote_first", "verify"
+    "rewrite",
+    "rerank_with_rewrite",
+    "multi_query",
+    "hypothetical_passage",
+    "decompose",
+    "second_try",
+    "quote_first",
+    "verify",
 ]
 InstructionTarget = Literal["answer", "answer_reminder", "rewrite", "multi_query", "decompose", "second_try", "verify"]
 

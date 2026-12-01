@@ -106,6 +106,7 @@ class Playbook:
     verify: Step = field(default_factory=Step)
     examples_per_question: int = 0
     rewrite: Step = field(default_factory=Step)
+    rerank_with_rewrite: bool = False  # the reranker also reads the candidates against the rewritten query
     multi_query: Step = field(default_factory=Step)
     hypothetical_passage: bool = False
     decompose: Step = field(default_factory=Step)
@@ -121,7 +122,13 @@ class Playbook:
 
     @property
     def search_steps_on(self) -> list[str]:
-        return [name for name in SEARCH_STEPS if self.step(name).enabled]
+        names = []
+        for name in SEARCH_STEPS:
+            if self.step(name).enabled:
+                names.append(name)
+                if name == "rewrite" and self.rerank_with_rewrite:
+                    names.append("rerank_with_rewrite")
+        return names
 
     @property
     def teaches_answer(self) -> bool:
@@ -263,7 +270,7 @@ def to_dict(playbook: Playbook) -> dict[str, Any]:
             "examples_per_question": playbook.examples_per_question,
         },
         "search": {
-            "rewrite": _step_dict(playbook.rewrite),
+            "rewrite": {**_step_dict(playbook.rewrite), "also_rerank_with_it": playbook.rerank_with_rewrite},
             "multi_query": {**_step_dict(playbook.multi_query), "hypothetical_passage": playbook.hypothetical_passage},
             "decompose": _step_dict(playbook.decompose),
             "second_try": _step_dict(playbook.second_try),
@@ -312,6 +319,7 @@ def from_dict(raw: dict[str, Any]) -> Playbook:
         verify=_step(answer.get("verify", {})),
         examples_per_question=int(answer.get("examples_per_question", 0)),
         rewrite=_step(search.get("rewrite", {})),
+        rerank_with_rewrite=bool(search.get("rewrite", {}).get("also_rerank_with_it", False)),
         multi_query=_step(search.get("multi_query", {})),
         hypothetical_passage=bool(search.get("multi_query", {}).get("hypothetical_passage", False)),
         decompose=_step(search.get("decompose", {})),

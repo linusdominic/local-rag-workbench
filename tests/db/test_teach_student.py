@@ -223,3 +223,27 @@ def test_the_api_answers_with_a_playbook(
     assert taught["answer"] and set(base) <= set(taught)
     assert client.post("/ask", json={"question": QUESTION, "playbook": "v009"}).status_code == 404
     assert client.post("/ask", json={"question": QUESTION, "playbook": "../v001"}).status_code == 422
+
+
+def test_the_reranker_can_read_against_the_rewritten_query_too(deps: Deps) -> None:
+    deps.answer_model = ScriptedStudent(["The quota allows 100 widgets per account. [1]"])
+    asked = "How many gadgets may one customer keep?"  # the user's words; the guide says widgets per account
+    plain = Playbook(version="v001", retrieval=SETTINGS, rewrite=Step(True))
+    both = Playbook(version="v002", retrieval=SETTINGS, rewrite=Step(True), rerank_with_rewrite=True)
+    first = ask_taught(asked, prepare(plain, deps.embedder), deps)
+    second = ask_taught(asked, prepare(both, deps.embedder), deps)
+    rewritten = second.queries[1].text
+    assert rewritten == "widget quota per account"
+    reranker = OverlapReranker()
+    for candidate in second.ranked:
+        expected = max(
+            reranker.score(asked, [candidate.text_for_models])[0],
+            reranker.score(rewritten, [candidate.text_for_models])[0],
+        )
+        assert candidate.rerank_score == pytest.approx(expected)
+    by_id = {c.chunk_id: c.rerank_score for c in first.ranked}
+    assert all((c.rerank_score or 0) >= (by_id[c.chunk_id] or 0) for c in second.ranked)  # never lower than before
+    assert "Widgets per account 100" in second.ranked[0].body  # the guide's wording wins the second reading
+    scores = [c.rerank_score for c in second.ranked]
+    assert scores == sorted(scores, reverse=True)
+    assert second.timings_ms["rerank"] > 0 and [q.source for q in second.queries] == ["question", "rewrite"]
