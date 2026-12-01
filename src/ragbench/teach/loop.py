@@ -20,6 +20,12 @@ One round:
 4. code applies the edits (dropping any that break a bound), runs the candidate on the
    validation questions, and accepts or rejects it.
 
+Each round has one scope, in a fixed rotation: the answer procedure, the answer wording,
+the search steps, the worked examples. The teacher may only edit what is in the round's
+scope and code drops the rest, so that the one number validation returns can be put down
+to one kind of change. (A candidate that changes the procedure, the wording and the
+examples at once is accepted or rejected as a whole, and nobody learns which part did it.)
+
 The teacher sees questions of the teach split only. It never sees a validation question,
 and nothing from the base evaluation's test split is read by this module.
 
@@ -86,6 +92,7 @@ class LoopConfig:
     effort: str = "high"
     max_tokens: int = 12000
     seed: int = 20261201
+    scoped: bool = True  # one scope per round, in the fixed rotation
 
 
 def base_playbook(tuned: Tuned) -> Playbook:
@@ -269,10 +276,14 @@ one line; instructions of a step at most {STEP_INSTRUCTION_TOKENS} tokens;
 How to coach this student:
 - It is small. Short, concrete, imperative wording works. Long rule lists do not. An instruction edit REPLACES the \
 text of its target, so return the complete new wording.
-- A candidate is accepted or rejected as a whole. Make one coherent change per round, so that validation can tell \
-what it was worth. A rejected candidate is gone and the playbook is as it was before. Read what validation said \
-about it under EARLIER ROUNDS: which kinds improved, which got worse, and how the failure types moved. Then keep \
-the part that helped and drop or soften the part that hurt, instead of repeating the same candidate.
+- A candidate is accepted or rejected as a whole, so each round has ONE SCOPE, named in the user message. Edit \
+only what is in the scope; code drops every edit outside it. If nothing in the scope would help, return no edits.
+- A rejected candidate is gone and the playbook is as it was before. Read what validation said about it under \
+EARLIER ROUNDS: which kinds improved, which got worse, and how the failure types moved. Keep what helped and drop \
+or soften what hurt, instead of repeating the same candidate.
+- Refusals cut both ways. Most questions are answerable, so wording that makes the student refuse more readily \
+wins the few unanswerable questions and loses many more answerable ones. The base build measured this on its dev \
+split: with the refusal rule repeated in the reminder line, this student refused questions it could answer.
 - Every search step makes every question slower. Switch on what the failures call for.
 - Vocabulary notes are general mappings from users' words to the guides' terms, learned from the failures you are \
 shown. They are not answers to particular questions.
@@ -307,9 +318,9 @@ def history_lines(rounds: Sequence[dict[str, Any]]) -> list[str]:
             lines.append(f"- round {entry['round']}: {entry['status']}. {entry.get('detail', '')}")
             continue
         verdict = f"ACCEPTED as {entry['version']}" if entry["status"] == "accepted" else "REJECTED"
-        lines.append(
-            f"- round {entry['round']}: {verdict} (validation {before['correct']} -> {after['correct']}). {what}"
-        )
+        scope = f" [scope: {entry['scope']}]" if entry.get("scope") else ""
+        moved = f"validation {before['correct']} -> {after['correct']}"
+        lines.append(f"- round {entry['round']}{scope}: {verdict} ({moved}). {what}")
         if after.get("by_kind") and before.get("by_kind"):
             lines.append(f"  Correct by kind, before -> after: {_kind_shift(before, after)}.")
         if after.get("failure_types"):
@@ -325,11 +336,14 @@ def coach_prompt(
     batch: Sequence[Ran],
     shown: Sequence[tuple[Ran, PracticeItem]],
     rounds: Sequence[dict[str, Any]],
+    scope: str | None = None,
 ) -> str:
     correct = sum(1 for one in validation if one.outcome.correct)
     calls = sum(one.result.student_calls for one in validation) / max(len(validation), 1)
-    parts = [
-        f"ROUND {round_number}",
+    parts = [f"ROUND {round_number}"]
+    if scope is not None:
+        parts.append(f"THIS ROUND'S SCOPE: {scope}. You may change only {SCOPES[scope]}")
+    parts += [
         f"CURRENT PLAYBOOK ({current.version}):\n{playbooks.dump(current)}",
         "VALIDATION with the current playbook (held out; numbers only): "
         f"{correct}/{len(validation)} correct = {correct / max(len(validation), 1):.1%}. "
@@ -351,6 +365,59 @@ def coach_prompt(
         + "\n\n".join(render_failure(number, one, item) for number, (one, item) in enumerate(shown, start=1))
     )
     return "\n\n".join(parts)
+
+
+# --- one scope per round -----------------------------------------------------------------------------
+
+ANSWER_SWITCHES = ("quote_first", "verify")
+SEARCH_SWITCHES = ("rewrite", "rerank_with_rewrite", "multi_query", "hypothetical_passage", "decompose", "second_try")
+SEARCH_WORDING = ("rewrite", "multi_query", "decompose", "second_try")
+ANSWER_WORDING = ("answer", "answer_reminder", "verify")
+
+SCOPES = {
+    "answer procedure": "the switches quote_first and verify, and nothing else. No wording, no examples.",
+    "answer wording": "the answer instructions, the reminder line and the wording of verify. No switches, no examples.",
+    "search": "the switches rewrite, rerank_with_rewrite, multi_query, hypothetical_passage, decompose and "
+    "second_try, the wording of those steps, and the vocabulary notes. Change one step at a time.",
+    "worked examples": "worked examples to add or remove, and examples_per_question.",
+}
+# The scope of a round is ROTATION[number of coaching rounds so far % len(ROTATION)].
+ROTATION = ("worked examples", "search", "answer procedure", "answer wording", "search")
+
+
+def scope_of(coached: int) -> str:
+    return ROTATION[coached % len(ROTATION)]
+
+
+def restrict(edits: PlaybookEdits, scope: str) -> tuple[PlaybookEdits, list[str]]:
+    """The edits that are inside the round's scope, and a line for every edit that was outside it."""
+    if scope not in SCOPES:
+        raise KeyError(scope)
+    outside: list[str] = []
+
+    def keep(allowed: bool, what: str) -> bool:
+        if not allowed:
+            outside.append(f"{what}: outside this round's scope ({scope})")
+        return allowed
+
+    switches_in = {"answer procedure": ANSWER_SWITCHES, "search": SEARCH_SWITCHES}.get(scope, ())
+    wording_in = {"answer wording": ANSWER_WORDING, "search": SEARCH_WORDING}.get(scope, ())
+    examples = scope == "worked examples"
+    vocabulary = scope == "search"
+    per_question = edits.examples_per_question
+    if per_question is not None and not keep(examples, f"examples per question = {per_question}"):
+        per_question = None
+    kept = PlaybookEdits(
+        diagnosis=edits.diagnosis,
+        switches=[e for e in edits.switches if keep(e.name in switches_in, f"switch {e.name}")],
+        instructions=[e for e in edits.instructions if keep(e.target in wording_in, f"wording for {e.target}")],
+        examples_per_question=per_question,
+        add_examples=[e for e in edits.add_examples if keep(examples, f"add example {e.id}")],
+        remove_examples=[e for e in edits.remove_examples if keep(examples, f"remove example {e.key}")],
+        add_vocabulary=[e for e in edits.add_vocabulary if keep(vocabulary, f"vocabulary note {e.user_says!r}")],
+        remove_vocabulary=[e for e in edits.remove_vocabulary if keep(vocabulary, f"remove vocabulary {e.key!r}")],
+    )
+    return kept, outside
 
 
 def edit_summary(edits: PlaybookEdits) -> list[str]:
@@ -456,9 +523,11 @@ def run_rounds(
         batch = evaluate(current, batch_questions)
         failures = sample_failures(batch, config.max_failures, config.seed + round_number)
         shown = [(one, by_id[one.question.id]) for one in failures]
+        scope = scope_of(coached) if config.scoped else None
         entry: dict[str, Any] = {
             "round": round_number,
             "kind": "coach",
+            "scope": scope,
             "at": _now(),
             "from_version": current.version,
             "batch": {
@@ -472,7 +541,7 @@ def run_rounds(
         request = TeacherRequest(
             purpose="coach",
             system=SYSTEM,
-            user=coach_prompt(round_number, current, current_ran, batch, shown, rounds),
+            user=coach_prompt(round_number, current, current_ran, batch, shown, rounds, scope),
             schema=PlaybookEdits,
             max_tokens=config.max_tokens,
             effort=config.effort,
@@ -489,11 +558,14 @@ def run_rounds(
             coached += 1
             continue
         entry["teacher_cost_usd"] = _spent(harness, spent_before)
+        outside: list[str] = []
+        if scope is not None:
+            edits, outside = restrict(edits, scope)
         entry["diagnosis"] = edits.diagnosis
         entry["edits"] = edits.model_dump()
         entry["edit_summary"] = edit_summary(edits)
         candidate, dropped = playbooks.apply_edits(current, edits, playbooks.next_version(harness.playbook_dir), count)
-        entry["edits_dropped"] = dropped
+        entry["edits_dropped"] = [*outside, *dropped]
         if replace(candidate, version=current.version, parent=current.parent, note=current.note) == current:
             entry.update({"status": "rejected", "detail": "the edits change nothing in the playbook"})
             entry["validation_after"] = entry["validation_before"]

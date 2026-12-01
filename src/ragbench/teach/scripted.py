@@ -112,54 +112,81 @@ def _edits(**changes: object) -> PlaybookEdits:
     return PlaybookEdits.model_validate(base)
 
 
-SCRIPTED_ROUNDS = [
-    _edits(
-        diagnosis="The student cites the wrong excerpt: let it quote first.",
-        switches=[SwitchEdit(name="quote_first", on=True, reason="tie the citation to the copied sentence")],
-    ),
-    _edits(
-        diagnosis="Questions use other words than the guides: rewrite the query.",
-        switches=[SwitchEdit(name="rewrite", on=True, reason="search in the guides' vocabulary")],
-        add_vocabulary=[
-            VocabularyDraft(user_says="bulk processing", guide_says="batch inference", reason="seen in a miss")
-        ],
-    ),
-    _edits(
-        diagnosis="Show the student one worked example.",
-        examples_per_question=1,
-        add_examples=[
-            ExampleDraft(
-                id="timeout",
-                question="How long can a batch job run by default?",
-                excerpts=["Each job has a timeout, 24 hours by default and up to 168 hours."],
-                quotes=["Each job has a timeout, 24 hours by default and up to 168 hours."],
-                answer="A batch job runs for at most 24 hours by default. [1]",
-                reason="a plain answer with its quote",
-            )
-        ],
-    ),
-    _edits(
-        diagnosis="Search once more before refusing.",
-        switches=[SwitchEdit(name="second_try", on=True, reason="some refusals are retrieval misses")],
-        instructions=[
-            InstructionEdit(
-                target="second_try",
-                text="The first search found nothing. Write one different search query in English.",
-                reason="shorter",
-            )
-        ],
-    ),
-]
+# What the scripted teacher proposes for each scope, in the order the scope comes up again.
+SCRIPTED_EDITS = {
+    "answer procedure": [
+        _edits(
+            diagnosis="The student cites the wrong excerpt: let it quote first.",
+            switches=[SwitchEdit(name="quote_first", on=True, reason="tie the citation to the copied sentence")],
+        ),
+    ],
+    "search": [
+        _edits(
+            diagnosis="Questions use other words than the guides: rewrite the query.",
+            switches=[SwitchEdit(name="rewrite", on=True, reason="search in the guides' vocabulary")],
+            add_vocabulary=[
+                VocabularyDraft(user_says="bulk processing", guide_says="batch inference", reason="seen in a miss")
+            ],
+        ),
+        _edits(
+            diagnosis="Search once more before refusing.",
+            switches=[SwitchEdit(name="second_try", on=True, reason="some refusals are retrieval misses")],
+            instructions=[
+                InstructionEdit(
+                    target="second_try",
+                    text="The first search found nothing. Write one different search query in English.",
+                    reason="shorter",
+                )
+            ],
+        ),
+    ],
+    "worked examples": [
+        _edits(
+            diagnosis="Show the student one worked example.",
+            examples_per_question=1,
+            add_examples=[
+                ExampleDraft(
+                    id="timeout",
+                    question="How long can a batch job run by default?",
+                    excerpts=["Each job has a timeout, 24 hours by default and up to 168 hours."],
+                    quotes=["Each job has a timeout, 24 hours by default and up to 168 hours."],
+                    answer="A batch job runs for at most 24 hours by default. [1]",
+                    reason="a plain answer with its quote",
+                )
+            ],
+        ),
+    ],
+    "answer wording": [
+        _edits(
+            diagnosis="Tell the student to keep identifiers as written.",
+            instructions=[
+                InstructionEdit(
+                    target="answer",
+                    text="Answer only from the numbered excerpts. Keep names and numbers exactly as they are written.",
+                    reason="exact terms",
+                ),
+                # Outside the scope on purpose: the loop has to drop it.
+                InstructionEdit(target="rewrite", text="Name the feature.", reason="not in this round's scope"),
+            ],
+        ),
+    ],
+}
+_SCOPE = re.compile(r"^THIS ROUND'S SCOPE: ([a-z ]+)\.", flags=re.MULTILINE)
 
 
 class _CoachScript:
+    """Reads the round's scope from the prompt and answers with the next scripted edit for that scope."""
+
     def __init__(self) -> None:
-        self.round = 0
+        self.seen: dict[str, int] = {}
 
     def __call__(self, request: TeacherRequest) -> BaseModel:
-        edits = SCRIPTED_ROUNDS[self.round % len(SCRIPTED_ROUNDS)]
-        self.round += 1
-        return edits
+        match = _SCOPE.search(request.user)
+        scope = match.group(1) if match else "answer procedure"
+        options = SCRIPTED_EDITS[scope]
+        turn = self.seen.get(scope, 0)
+        self.seen[scope] = turn + 1
+        return options[turn % len(options)]
 
 
 def grade_script(request: TeacherRequest) -> BaseModel:
