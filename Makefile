@@ -1,10 +1,17 @@
-# Everything runs on this machine. No target calls a hosted model or needs a credential.
+# Everything runs on this machine. Only the teach-practice, teach and teach-eval targets call a
+# hosted model (the teacher, Claude Opus 5.5) and need ANTHROPIC_API_KEY; no other target does.
 
 SHELL := /bin/bash
 .SHELLFLAGS := -euo pipefail -c
 .DEFAULT_GOAL := help
 
+# .env may leave ANTHROPIC_API_KEY empty; then the value from the environment of the command is kept.
+ENV_ANTHROPIC_API_KEY := $(ANTHROPIC_API_KEY)
 -include .env
+ifeq ($(strip $(ANTHROPIC_API_KEY)),)
+ANTHROPIC_API_KEY := $(ENV_ANTHROPIC_API_KEY)
+endif
+export ANTHROPIC_API_KEY
 
 RAG_PG_PORT     ?= 45710
 RAG_EMBED_PORT  ?= 45711
@@ -88,6 +95,29 @@ eval-check: ## Re-run retrieval on the test split and check it is identical to r
 
 screenshot: ## Save docs/screenshot.png from the running page, with the Google Chrome that is already installed
 	uv run --with playwright python scripts/screenshot.py
+
+# --- teaching the local model -----------------------------------------------------------
+
+.PHONY: teach-baseline teach-practice teach teach-eval teach-report teach-rehearsal
+teach-baseline: ## Record the base system on the TEST split before any teaching (skipped when it is recorded)
+	@test -f results/teach/test_baseline.json || $(PY) -m ragbench.teach.testrun baseline
+
+teach-practice: teach-baseline ## Have the teacher write the practice set teach/practice.yaml (skipped when it exists)
+	@test -f teach/practice.yaml || $(PY) -m ragbench.teach.practice
+
+teach: teach-practice ## Choose the retrieval settings again, then coach the answer model round by round; writes teach/playbooks/ and results/teach/
+	$(PY) -m ragbench.teach.loop $(TEACH_ARGS)
+
+teach-eval: ## Final run on the TEST split, ablations and grading; writes results/teach/report.json and report.md
+	$(PY) -m ragbench.teach.evaluate $(TEACH_ARGS)
+
+teach-report: ## Write results/teach/report.* again from the recorded runs (no model is called)
+	$(PY) -m ragbench.teach.evaluate --report-only
+
+teach-rehearsal: ## The whole teaching loop with the scripted teacher on a few questions, written under .run/ (no API call)
+	rm -rf .run/teach-scripted
+	$(PY) -m ragbench.teach.practice --teacher scripted --scale 0.1
+	$(PY) -m ragbench.teach.loop --teacher scripted --limit 6 --rounds 2 --batch 6
 
 # --- quality ------------------------------------------------------------------------
 
