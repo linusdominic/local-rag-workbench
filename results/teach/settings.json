@@ -1,0 +1,239 @@
+{
+  "generated": "2026-12-01T01:34:04Z",
+  "questions": {
+    "all": 194,
+    "answerable": 167,
+    "practice_validation": 126,
+    "base_dev": 68
+  },
+  "start": "section, hybrid, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+  "steps": [
+    {
+      "step": "chunking, search mode and access path",
+      "measure": "evidence in the top 5 after reranking, then MRR@10, then the cheaper access path",
+      "tried": [
+        {
+          "settings": "section, dense, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.4192,
+          "hit_at_5": 0.6467,
+          "hit_at_8": 0.6946,
+          "hit_at_10": 0.7006,
+          "mrr_at_10": 0.5124,
+          "chosen": false
+        },
+        {
+          "settings": "section, dense, rerank, HNSW ef_search=400, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.4251,
+          "hit_at_5": 0.6527,
+          "hit_at_8": 0.6946,
+          "hit_at_10": 0.7126,
+          "mrr_at_10": 0.5184,
+          "chosen": false
+        },
+        {
+          "settings": "section, dense, rerank, exact scan, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.4371,
+          "hit_at_5": 0.6527,
+          "hit_at_8": 0.7066,
+          "hit_at_10": 0.7246,
+          "mrr_at_10": 0.5282,
+          "chosen": true
+        },
+        {
+          "settings": "section, hybrid, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.3952,
+          "hit_at_5": 0.6228,
+          "hit_at_8": 0.6467,
+          "hit_at_10": 0.6707,
+          "mrr_at_10": 0.4833,
+          "chosen": false
+        },
+        {
+          "settings": "section, hybrid, rerank, HNSW ef_search=400, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.4132,
+          "hit_at_5": 0.6347,
+          "hit_at_8": 0.6587,
+          "hit_at_10": 0.6766,
+          "mrr_at_10": 0.4976,
+          "chosen": false
+        },
+        {
+          "settings": "section, hybrid, rerank, exact scan, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.4192,
+          "hit_at_5": 0.6407,
+          "hit_at_8": 0.6647,
+          "hit_at_10": 0.6826,
+          "mrr_at_10": 0.5036,
+          "chosen": false
+        },
+        {
+          "settings": "page_window, dense, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.3653,
+          "hit_at_5": 0.6048,
+          "hit_at_8": 0.6228,
+          "hit_at_10": 0.6407,
+          "mrr_at_10": 0.4625,
+          "chosen": false
+        },
+        {
+          "settings": "page_window, dense, rerank, HNSW ef_search=400, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.3713,
+          "hit_at_5": 0.5988,
+          "hit_at_8": 0.6228,
+          "hit_at_10": 0.6407,
+          "mrr_at_10": 0.4663,
+          "chosen": false
+        },
+        {
+          "settings": "page_window, dense, rerank, exact scan, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.3713,
+          "hit_at_5": 0.5988,
+          "hit_at_8": 0.6228,
+          "hit_at_10": 0.6407,
+          "mrr_at_10": 0.4663,
+          "chosen": false
+        },
+        {
+          "settings": "page_window, hybrid, rerank, HNSW ef_search=100, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.3593,
+          "hit_at_5": 0.5689,
+          "hit_at_8": 0.6048,
+          "hit_at_10": 0.6287,
+          "mrr_at_10": 0.4507,
+          "chosen": false
+        },
+        {
+          "settings": "page_window, hybrid, rerank, HNSW ef_search=400, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.3593,
+          "hit_at_5": 0.5689,
+          "hit_at_8": 0.6048,
+          "hit_at_10": 0.6287,
+          "mrr_at_10": 0.4507,
+          "chosen": false
+        },
+        {
+          "settings": "page_window, hybrid, rerank, exact scan, N=50, K=5, cut-off -5.7353",
+          "questions": 167,
+          "hit_at_1": 0.3593,
+          "hit_at_5": 0.5689,
+          "hit_at_8": 0.6048,
+          "hit_at_10": 0.6287,
+          "mrr_at_10": 0.4507,
+          "chosen": false
+        }
+      ]
+    },
+    {
+      "step": "candidates read by the reranker (N)",
+      "measure": "evidence in the top 5 after reranking, then the smaller N",
+      "tried": [
+        {
+          "candidates": 30,
+          "questions": 167,
+          "hit_at_1": 0.4251,
+          "hit_at_5": 0.6407,
+          "hit_at_8": 0.6647,
+          "hit_at_10": 0.6886,
+          "mrr_at_10": 0.5138,
+          "chosen": false
+        },
+        {
+          "candidates": 50,
+          "questions": 167,
+          "hit_at_1": 0.4371,
+          "hit_at_5": 0.6527,
+          "hit_at_8": 0.7066,
+          "hit_at_10": 0.7246,
+          "mrr_at_10": 0.5282,
+          "chosen": false
+        },
+        {
+          "candidates": 100,
+          "questions": 167,
+          "hit_at_1": 0.4491,
+          "hit_at_5": 0.7006,
+          "hit_at_8": 0.7485,
+          "hit_at_10": 0.7605,
+          "mrr_at_10": 0.5486,
+          "chosen": true
+        },
+        {
+          "candidates": 150,
+          "questions": 167,
+          "hit_at_1": 0.4491,
+          "hit_at_5": 0.7006,
+          "hit_at_8": 0.7545,
+          "hit_at_10": 0.7665,
+          "mrr_at_10": 0.5486,
+          "chosen": false
+        },
+        {
+          "candidates": 200,
+          "questions": 167,
+          "hit_at_1": 0.4551,
+          "hit_at_5": 0.7006,
+          "hit_at_8": 0.7605,
+          "hit_at_10": 0.7665,
+          "mrr_at_10": 0.5522,
+          "chosen": false
+        }
+      ]
+    },
+    {
+      "step": "excerpts in the prompt (K)",
+      "measure": "end-to-end accuracy with no cut-off, then the smaller K",
+      "tried": [
+        {
+          "final_k": 5,
+          "correct": 69,
+          "questions": 194,
+          "accuracy": 0.3557,
+          "answerable_with_evidence_in_front": 117,
+          "chosen": false
+        },
+        {
+          "final_k": 8,
+          "correct": 67,
+          "questions": 194,
+          "accuracy": 0.3454,
+          "answerable_with_evidence_in_front": 125,
+          "chosen": false
+        },
+        {
+          "final_k": 10,
+          "correct": 70,
+          "questions": 194,
+          "accuracy": 0.3608,
+          "answerable_with_evidence_in_front": 127,
+          "chosen": true
+        }
+      ]
+    },
+    {
+      "step": "refusal cut-off on the best reranker score",
+      "measure": "end-to-end accuracy with the cut-off against without it; a tie keeps no cut-off",
+      "without_cutoff": {
+        "correct": 70,
+        "questions": 194
+      },
+      "with_cutoff": {
+        "cutoff": -5.669828,
+        "correct": 70,
+        "questions": 194
+      },
+      "chosen": "no cut-off"
+    }
+  ],
+  "chosen": "section, dense, rerank, exact scan, N=100, K=10, no cut-off"
+}

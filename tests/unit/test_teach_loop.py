@@ -18,6 +18,7 @@ from ragbench.teach.loop import (
     base_playbook,
     failure_type,
     read_rounds,
+    recheck_excerpts,
     render_failure,
     run_rounds,
     sample_failures,
@@ -257,3 +258,13 @@ def test_failures_are_named_sampled_and_rendered() -> None:
     ):
         assert expected in text
     assert "unanswerable (outside)" in render_failure(2, answered, by_id["pr-un-0010"])
+
+
+def test_the_number_of_excerpts_is_checked_again_after_coaching(tmp_path: Path) -> None:
+    made = harness(tmp_path)
+    recheck_excerpts(made, FakeStudent(), items(), (5, 8, 10), word_tokens, say=lambda _: None)
+    rounds = read_rounds(made.rounds_path)
+    # K=5 is the current value and is skipped; K=8 helps this stand-in student and is kept; K=10 then does not.
+    assert [(e["kind"], e["status"]) for e in rounds] == [("settings", "accepted"), ("settings", "rejected")]
+    assert "K=8" in rounds[0]["proposed"] and "K=10" in rounds[1]["proposed"]
+    assert playbooks.latest(made.playbook_dir).retrieval.final_k == 8

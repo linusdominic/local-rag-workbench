@@ -1,0 +1,37 @@
+version: v000
+parent: null
+note: 'The base system: the settings of config/retrieval.json, the base answer prompt, no search step.'
+retrieval:
+  chunking: section
+  search: hybrid
+  access_path: hnsw
+  ef_search: 100
+  candidates: 50
+  final_k: 5
+  rrf_k: 10
+  use_cutoff: true
+  cutoff: -5.735281
+answer:
+  instructions: ''
+  reminder: ''
+  quote_first: false
+  verify:
+    enabled: false
+    instructions: ''
+  examples_per_question: 0
+search:
+  rewrite:
+    enabled: false
+    instructions: ''
+  multi_query:
+    enabled: false
+    instructions: ''
+    hypothetical_passage: false
+  decompose:
+    enabled: false
+    instructions: ''
+  second_try:
+    enabled: false
+    instructions: ''
+vocabulary: []
+examples: []

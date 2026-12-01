@@ -26,6 +26,10 @@ and nothing from the base evaluation's test split is read by this module.
 The loop stops when validation accuracy reaches the target, at the round limit, or when
 the budget guard refuses a call. Every round, accepted or not, is a line in
 results/teach/rounds.jsonl.
+
+After the last round the harness asks one more question of its own: with the taught
+answer procedure, does the student do better with more or fewer excerpts in the prompt?
+Each other value of K goes through the same gate.
 """
 
 from __future__ import annotations
@@ -535,6 +539,26 @@ def settings_round(
     )
 
 
+def recheck_excerpts(
+    harness: Harness,
+    evaluate: Evaluate,
+    items: Sequence[PracticeItem],
+    counts: Sequence[int],
+    count: CountTokens | None,
+    say: Callable[[str], None] = print,
+) -> None:
+    """After coaching: try the other numbers of excerpts with the final playbook, each through the gate.
+
+    K was chosen with the base answer prompt. A student that has learned to quote the
+    sentence it answers from may use more excerpts than it could before.
+    """
+    for final_k in counts:
+        current = playbooks.latest(harness.playbook_dir)
+        if final_k == current.retrieval.final_k or final_k > current.retrieval.candidates:
+            continue
+        settings_round(harness, evaluate, items, replace(current.retrieval, final_k=final_k), count, say)
+
+
 def main() -> None:
     from ragbench.config import load_settings
     from ragbench.evalcore import load_eval_set
@@ -543,7 +567,7 @@ def main() -> None:
     from ragbench.teach.harness import make_teacher
     from ragbench.teach.practice import load_items, locate_gold
     from ragbench.teach.runner import open_deps
-    from ragbench.teach.settings import choose_settings, evaluator
+    from ragbench.teach.settings import EXCERPT_COUNTS, choose_settings, evaluator
 
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--teacher", default="claude", choices=["claude", "scripted"])
@@ -554,6 +578,7 @@ def main() -> None:
         "--limit", type=int, help="use only the first N teach, validation and dev questions (rehearsal)"
     )
     parser.add_argument("--settings-only", action="store_true", help="stop after the settings stage")
+    parser.add_argument("--no-recheck", action="store_true", help="skip the check of K after the last round")
     arguments = parser.parse_args()
 
     settings = load_settings()
@@ -589,6 +614,8 @@ def main() -> None:
             print("teach: settings stage done")
             return
         reason = run_rounds(harness, evaluate, items, count, config)
+        if not arguments.no_recheck and not reason.startswith("target reached"):
+            recheck_excerpts(harness, evaluate, items, EXCERPT_COUNTS, count)
     final = playbooks.latest(harness.playbook_dir)
     stop = {
         "at": _now(),
