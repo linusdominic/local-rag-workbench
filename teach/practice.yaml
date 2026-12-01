@@ -1,0 +1,3839 @@
+# The practice set. Written by the teacher model (Claude Opus 5.5) from sampled passages of the snapshot in
+# manifests/corpus.json and checked by code (ragbench.teach.practice). Used only for coaching: the teach
+# split shows the teacher where the student fails, the validation split decides whether a change is kept.
+# No passage here overlaps an evidence quote of eval/questions.yaml.
+- id: pr-un-0002
+  kind: unanswerable
+  subkind: outside
+  document: null
+  split: validation
+  question: What is the minimum storage duration charge for objects in Amazon S3 Glacier Deep Archive?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks: []
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: Glacier Deep Archive; minimum storage
+    duration'
+- id: pr-et-0003
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: In the InvokeModel CLI examples, how should I pass a large body parameter?
+  evidence:
+  - The body parameter can be large, so for some CLI examples, you'll be asked to create a JSON file and provide that file
+    into the --body argument instead of specifying it in the command line.
+  must_include:
+  - JSON file
+  - --body
+  model_answer: For some CLI examples you create a JSON file and provide it to the --body argument instead of putting the
+    body on the command line [1].
+  source_chunks:
+  - 12342
+- id: pr-et-0019
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What status does a batch evaluation job enter before STOPPED when I stop it?
+  evidence:
+  - If you stop a job, it moves to STOPPING before STOPPED.
+  must_include:
+  - STOPPING
+  model_answer: A stopped job moves to STOPPING before reaching STOPPED [1].
+  source_chunks:
+  - 33089
+- id: pr-pp-0020
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: What's the largest number of example inputs or input-output pairs I can hand over when teaching a smaller model
+    from a bigger one using my past request history?
+  evidence:
+  - You can provide a maximum of 15K prompts or prompt-response pairs to Amazon Bedrock for fine-tuning the student model.
+  must_include:
+  - '15'
+  model_answer: You can provide up to 15K prompts or prompt-response pairs [1].
+  source_chunks:
+  - 13035
+- id: pr-un-0022
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum number of custom evaluators derived from a base evaluator that I can create per account?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 32879
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: custom evaluators derived from a base
+    evaluator per account; derived evaluators per (account|Region)'
+- id: pr-et-0023
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Does AgentCore verify that the runtimeSessionId I pass belongs to the calling identity?
+  evidence:
+  - When you invoke an agent, you supply a runtimeSessionId, and AgentCore validates the format of that session ID but does
+    not verify that it belongs to the calling identity.
+  must_include:
+  - no|not|only
+  model_answer: No, AgentCore only validates the session ID format and does not verify it belongs to the caller [1].
+  source_chunks:
+  - 35544
+- id: pr-un-0024
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: validation
+  question: How many OIDC identity providers can be listed in a single managed knowledge base resource policy?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 16236
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: OIDC identity providers per (resource
+    )?policy; maximum (number of )?identity (sources|providers) in a resource policy'
+- id: pr-pp-0025
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When setting up the payments helper in Python without telling it which geographic location to use, where does
+    it get that setting from?
+  evidence:
+  - The AWS Region for the bedrock-agentcore client. If not provided, will use the region from boto3_session or default session.
+  must_include:
+  - session
+  model_answer: If you don't pass region_name, it uses the region from the boto3_session you provide or from the default session
+    [1].
+  source_chunks:
+  - 35142
+- id: pr-pp-0026
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: My approval was pulled back by the vendor; what should I do, and will my earlier choice still apply if they give
+    it back?
+  evidence:
+  - 'Contact your AWS account
+
+    team. If the provider or AWS
+
+    restores the approval, your
+
+    saved setting takes effect
+
+    again.'
+  must_include:
+  - account team
+  model_answer: Contact your AWS account team; if the provider or AWS restores the approval, your saved setting takes effect
+    again [1].
+  source_chunks:
+  - 12232
+- id: pr-un-0028
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: How long does it take for an increase request on the policy engines per account quota in AgentCore Policy to be
+    approved?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 35742
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: policy engines? quota increase.{0,40}approv;
+    approved within \d+'
+- id: pr-xl-0029
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Puedo quitar el ARN del perfil de inferencia de la política del rol de servicio si no uso un perfil de inferencia
+    con TwelveLabs Marengo Embed 3.0?
+  evidence:
+  - If you don't use an inference profile, you can omit the inference profile ARN from the Resource list.
+  must_include:
+  - s[ií]
+  - Resource
+  model_answer: Sí, si no usa un perfil de inferencia, puede omitir el ARN del perfil de inferencia de la lista Resource [1].
+  source_chunks:
+  - 15488
+- id: pr-un-0031
+  kind: unanswerable
+  subkind: outside
+  document: null
+  split: validation
+  question: In what year was the Amazon Route 53 service first launched?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks: []
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: Route 53 (was )?launched; Route 53.{0,30}20(10|09)'
+- id: pr-un-0032
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum file size of an OpenAPI specification that a Gateway target can accept?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 29205
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: OpenAPI specification (file )?size; maximum
+    OpenAPI.{0,20}size'
+- id: pr-ms-0036
+  kind: multi_section
+  document: bedrock-ug
+  split: validation
+  question: Which API request creates a VPC configuration for a knowledge base data source, and can the resource target be
+    an internet-facing load balancer?
+  evidence:
+  - To create a VPC configuration, send a CreateVpcConfiguration request.
+  - An internet-facing load balancer is not supported.
+  must_include:
+  - CreateVpcConfiguration
+  - not
+  model_answer: You send a CreateVpcConfiguration request [1]. An internet-facing load balancer is not supported, so use an
+    internal load balancer instead [2].
+  source_chunks:
+  - 16120
+  - 16118
+- id: pr-ms-0037
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which NFS version does the microVM use to mount an EFS access point versus an S3 Files access point?
+  evidence:
+  - 5. The microVM mounts the file system through NFSv4.1 over TLS (port 2049) via the mount target in the same Availability
+    Zone.
+  - 5. The microVM mounts the file system through NFSv4.2 over TLS with IAM authentication (port 2049) via your VPC.
+  must_include:
+  - 4\.1
+  - 4\.2
+  model_answer: EFS is mounted through NFSv4.1 over TLS on port 2049 [1]. S3 Files is mounted through NFSv4.2 over TLS with
+    IAM authentication on port 2049 [2].
+  source_chunks:
+  - 28374
+  - 28373
+- id: pr-pp-0039
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Does the restriction limiting my encryption key to calls coming through the payments service also apply to the
+    role the agent runs as?
+  evidence:
+  - It doesn’t apply to the execution role’s statement because the execution role calls KMS directly, not through FAS.
+  must_include:
+  - no|doesn
+  model_answer: No, the kms:ViaService condition doesn’t apply to the execution role’s statement because that role calls KMS
+    directly, not through FAS [1].
+  source_chunks:
+  - 31324
+- id: pr-pp-0040
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When a shopper okays a purchase my agent set up, does that okay cover every revision of the order?
+  evidence:
+  - Each payment intent has a version, and buyer approval applies to one version.
+  must_include:
+  - version
+  model_answer: No, buyer approval applies to only one version of the payment intent [1].
+  source_chunks:
+  - 30825
+- id: pr-un-0049
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: How many guard content tags can a single prompt contain under organization-level guardrail enforcement?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 14225
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (number of )?guard content tags;
+    up to \d+ guard content tags'
+- id: pr-xl-0053
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿Qué tiempo de espera de lectura del SDK se usa en el ejemplo para un hook configurado con 900 segundos?
+  evidence:
+  - 'For a hook configured for 900 seconds, the following example uses a 1,000- second read timeout to provide additional
+    margin:'
+  must_include:
+  - 1[,.]?000
+  model_answer: El ejemplo usa un read timeout de 1,000 segundos para dejar margen adicional sobre los 900 segundos del hook
+    [1].
+  source_chunks:
+  - 27561
+- id: pr-pp-0054
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When the proxy forwards requests to agent memory using its own role, who should I name as the allowed party in
+    the lock-down permissions document?
+  evidence:
+  - 'The Principal you specify differs by mode, because it must match the identity Memory authorizes: with CALLER_IAM_CREDENTIALS,
+    that is the caller’s IAM identity; with GATEWAY_IAM_ROLE, it is the gateway execution role.'
+  must_include:
+  - execution role
+  model_answer: With GATEWAY_IAM_ROLE mode, the Principal must be the gateway execution role [1].
+  source_chunks:
+  - 29177
+- id: pr-pp-0056
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What tools can I use to set up identities for my bots, for example from a terminal or from code?
+  evidence:
+  - You can create agent identities using several methods, including the AWS CLI and the AgentCore SDK, depending on your
+    workflow and integration requirements.
+  must_include:
+  - CLI
+  - SDK
+  model_answer: You can create agent identities with the AWS CLI or the AgentCore SDK, among other methods [1].
+  source_chunks:
+  - 30460
+- id: pr-xl-0057
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: validation
+  question: ¿Cuántos evaluadores puedo seleccionar como máximo al crear una configuración de evaluación en línea en AgentCore?
+  evidence:
+  - To create an online evaluation, provide a unique configuration name, choose what to monitor, select up to 25 evaluators,
+    and provide an IAM service role ARN for execution.
+  must_include:
+  - '25'
+  model_answer: Puede seleccionar hasta 25 evaluadores al crear una configuración de evaluación en línea con CreateOnlineEvaluationConfig
+    [1].
+  source_chunks:
+  - 32976
+- id: pr-xl-0059
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: validation
+  question: ¿Qué campo adicional devuelve GetConfigurationBundleVersion en comparación con GetConfigurationBundle?
+  evidence:
+  - Both operations return the same fields. GetConfigurationBundleVersion additionally returns versionCreatedAt.
+  must_include:
+  - versionCreatedAt
+  model_answer: GetConfigurationBundleVersion devuelve además el campo versionCreatedAt, que indica cuándo se creó esa versión
+    específica [1].
+  source_chunks:
+  - 33496
+- id: pr-un-0061
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: validation
+  question: How many retry attempts does Amazon Bedrock recommend at most before giving up on an overloaded_error 529 response?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 20306
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (number of )?retr(y|ies) (attempts
+    )?for overloaded; overloaded_error.{0,80}(\d+) retr'
+- id: pr-pp-0062
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: In the Python sample for removing an alternate name pointing at a Bedrock assistant, what two identifiers must
+    I supply?
+  evidence:
+  - ':param agent_id: The unique identifier of the agent that the alias
+
+    belongs to.'
+  must_include:
+  - agent
+  - alias
+  model_answer: You supply the agent's identifier (agentId) and the alias identifier (agentAliasId) [1].
+  source_chunks:
+  - 20143
+- id: pr-ms-0063
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Under AgentRegistryFullAccess, what condition applies to kms:Decrypt, and is it limited by kms:ViaService?
+  evidence:
+  - Decrypt data (Decrypt) when Amazon Bedrock AgentCore is in the request’s call chain. The aws:CalledVia condition must
+    include bedrock-agentcore.amazonaws.com.
+  - This permission has no kms:ViaService or encryption context condition.
+  must_include:
+  - CalledVia
+  - 'no'
+  model_answer: kms:Decrypt is allowed when the aws:CalledVia condition includes bedrock-agentcore.amazonaws.com [1]. It is
+    not restricted by any kms:ViaService or encryption context condition [2].
+  source_chunks:
+  - 35488
+  - 35490
+- id: pr-ms-0064
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Which metrics give AgentCore infrastructure cost, and where does runtime compute cost appear in Cost Explorer?
+  evidence:
+  - Use the Amazon CloudWatch GetMetricData API to retrieve CPUUsed-vCPUHours and MemoryUsed-GBHours from the AWS/Bedrock-AgentCore
+    namespace.
+  - Runtime compute cost appears separately under Amazon Bedrock AgentCore, which isn’t attributed by IAM principal.
+  must_include:
+  - CPUUsed-vCPUHours
+  - MemoryUsed-GBHours
+  - Amazon Bedrock AgentCore
+  model_answer: Infrastructure cost comes from the CPUUsed-vCPUHours and MemoryUsed-GBHours metrics in the AWS/Bedrock-AgentCore
+    namespace [1]. In Cost Explorer, runtime compute cost appears separately under Amazon Bedrock AgentCore and isn't attributed
+    by IAM principal [2].
+  source_chunks:
+  - 31969
+  - 31961
+- id: pr-pp-0065
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: If my company signs up for Anthropic's enterprise safety program but doesn't get the no-storage option, does AWS
+    keep the prompts and responses I send to those Claude versions?
+  evidence:
+  - If you enroll in EFS or Anthropic Enterprise Data Controls (EDC) without ZDR, or after your ZDR period ends, Amazon Bedrock
+    retains your inputs and outputs for those models.
+  must_include:
+  - retain
+  model_answer: Yes. If you enroll in EFS or EDC without ZDR, or after your ZDR period ends, Amazon Bedrock retains your inputs
+    and outputs for those models [1].
+  source_chunks:
+  - 13506
+- id: pr-pp-0066
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When my JavaScript graph-based bot is traced with the AWS distro, where in the recorded data does the chat text
+    end up for scoring?
+  evidence:
+  - 'ADOT (OpenTelemetry): the invoke agent span is a structural container, and the conversation content lives on the inference
+    (chat) span, in the parts-format gen_ai.input.messages and gen_ai.output.messages attributes.'
+  must_include:
+  - gen_ai.input.messages
+  - gen_ai.output.messages
+  model_answer: With ADOT, the conversation content lives on the inference (chat) span in the gen_ai.input.messages and gen_ai.output.messages
+    attributes, while the invoke agent span is just a structural container [1].
+  source_chunks:
+  - 32643
+- id: pr-ms-0067
+  kind: multi_section
+  document: bedrock-ug
+  split: validation
+  question: What is the minimum a guardrail must contain, and which confidence strength levels do its content filters classify
+    inputs and responses into?
+  evidence:
+  - A guardrail must contain at least one filter and messaging for when prompts and user responses are blocked.
+  - All user inputs and FM responses are classified across four strength levels - NONE, LOW, MEDIUM, and HIGH.
+  must_include:
+  - one filter
+  - NONE
+  - HIGH
+  model_answer: 'A guardrail must contain at least one filter plus messaging for blocked prompts and responses [1]. Content
+    filters classify inputs and responses across four levels: NONE, LOW, MEDIUM, and HIGH [2].'
+  source_chunks:
+  - 13845
+  - 13847
+- id: pr-et-0068
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Where do I add the @requires_access_token decorator when integrating AgentCore Identity with Google Drive?
+  evidence:
+  - Once you have the Google Credential Provider created in the previous step, add the @requires_access_token decorator to
+    your agent code that requires a Google access token.
+  must_include:
+  - agent code
+  model_answer: After creating the Google Credential Provider, add the @requires_access_token decorator to the agent code
+    that requires a Google access token [1].
+  source_chunks:
+  - 30422
+- id: pr-un-0070
+  kind: unanswerable
+  subkind: outside
+  document: null
+  split: teach
+  question: How many vCPUs does an Amazon EC2 m5.24xlarge instance have?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks: []
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: m5\.24xlarge'
+- id: pr-pp-0071
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: If I call my hosted assistant several times during one conversation, does it download its add-on capabilities
+    again on every call?
+  evidence:
+  - Skills are fetched once per session on the first invocation. Within a session, skills persist on disk across multiple
+    invocations.
+  must_include:
+  - once
+  - first
+  model_answer: No. They are fetched once per session on the first invocation and persist on disk across later invocations
+    in that session [1].
+  source_chunks:
+  - 27568
+- id: pr-xl-0072
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: Si uso la API Converse, ¿puedo usar etiquetas XML para indicar qué partes de mi entrada evalúan las barreras de
+    protección?
+  evidence:
+  - Input tagging with XML tags applies only to the InvokeModel and InvokeModelWithResponseStream APIs. If you are using the
+    Converse API, use the guardrailConfiguration field in the content blocks to control which parts of your messages are evaluated
+    by guardrails.
+  must_include:
+  - guardrailConfiguration
+  model_answer: No, el etiquetado XML solo aplica a InvokeModel e InvokeModelWithResponseStream; con Converse debe usar el
+    campo guardrailConfiguration en los bloques de contenido [1].
+  source_chunks:
+  - 14271
+- id: pr-pp-0074
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: My site sits inside a private network and isn't publicly reachable; what do I need to set so the crawler can get
+    to it?
+  evidence:
+  - 8. (Optional) If your website is reachable only through a VPC, then under VPC configuration, select a VPC configuration
+    that reaches your website, or choose Add VPC configuration to create one.
+  must_include:
+  - VPC
+  model_answer: Under VPC configuration, select a VPC configuration that reaches your website, or add a new one. [1]
+  source_chunks:
+  - 16074
+- id: pr-pp-0076
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: What is the bare minimum I need to fill in just to make an assistant bot exist, before it's ready to try out?
+  evidence:
+  - You can minimally create an agent that only has a name.
+  must_include:
+  - name
+  model_answer: You can create an agent with only a name. [1]
+  source_chunks:
+  - 18988
+- id: pr-xl-0077
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Qué permisos adicionales necesito si uso claves KMS administradas por el cliente con el procesamiento BDA en
+    una base de conocimiento multimodal?
+  evidence:
+  - '• Customer-managed KMS key permissions: Required when using customer-managed encryption keys with BDA processing. Includes
+    permissions for key operations and grant creation.'
+  must_include:
+  - KMS
+  - grant|concesi
+  model_answer: Necesita permisos de clave KMS administrada por el cliente, que incluyen operaciones de clave y creación de
+    grants (concesiones). [1]
+  source_chunks:
+  - 16516
+- id: pr-xl-0078
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Qué endpoint debo usar con Claude Haiku 4.5 para inferencia dentro de una sola región?
+  evidence:
+  - 'For single-Region inference, use the bedrock-mantle endpoint with the bare
+
+    model ID.'
+  must_include:
+  - bedrock-mantle
+  model_answer: Para inferencia en una sola región, use el endpoint bedrock-mantle con el ID de modelo sin prefijo. [1]
+  source_chunks:
+  - 10522
+- id: pr-pp-0080
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: For the failure-pattern analysis of live scoring, which attribute decides what my app is called, and how should
+    I set it across traffic?
+  evidence:
+  - For online evaluation insights, AgentCore uses the service.name resource attribute, configured as serviceName in the online
+    evaluation data source, as the Agent Insight applicationName. Use a consistent service name for traffic that belongs to
+    the same agent.
+  must_include:
+  - service\.name|serviceName
+  model_answer: The service.name resource attribute (serviceName) becomes the applicationName, so use a consistent service
+    name for all traffic of the same agent. [1]
+  source_chunks:
+  - 33739
+- id: pr-pp-0081
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When removing one of my own scoring rules through the web interface, what word do I have to type before it is
+    gone?
+  evidence:
+  - 6. Enter confirm to confirm the deletion.
+  must_include:
+  - confirm
+  model_answer: You must type the word "confirm" and then choose Delete to finish removing it [1].
+  source_chunks:
+  - 32938
+- id: pr-pp-0083
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: Under what grouping name do usage and failure figures appear in the AWS monitoring tool for the OpenAI-style compatible
+    address?
+  evidence:
+  - The Amazon Bedrock OpenAI-compatible endpoint (bedrock-mantle.region.api.aws) publishes customer-facing metrics to Amazon
+    CloudWatch under the AWS/BedrockMantle namespace.
+  must_include:
+  - AWS/BedrockMantle
+  model_answer: They are published to Amazon CloudWatch under the AWS/BedrockMantle namespace [1].
+  source_chunks:
+  - 14391
+- id: pr-xl-0084
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Durante cuántos días conserva Amazon Bedrock una respuesta de la Responses API cuando store está activado?
+  evidence:
+  - When store is true (the default), Amazon Bedrock retains the response, including the input and output, for 30 days.
+  must_include:
+  - '30'
+  model_answer: Amazon Bedrock conserva la respuesta, incluida la entrada y la salida, durante 30 días, y después se elimina
+    automáticamente [1].
+  source_chunks:
+  - 12424
+- id: pr-pp-0088
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: For the newer Amazon text-to-number-list service, how long a piece of writing can I feed it at once?
+  evidence:
+  - The Amazon Titan Text Embedding v2 model (amazon.titan-embed-text-v2:0) can intake up to 8,192 tokens or 50,000 characters
+    and outputs a vector of 1,024 dimensions.
+  must_include:
+  - 8,?192
+  - 50,?000
+  model_answer: It accepts up to 8,192 tokens or 50,000 characters of input [1].
+  source_chunks:
+  - 21057
+- id: pr-ms-0089
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: If my LlamaIndex agent loads a skill by reading its SKILL.md file, will the instruction-following skill evaluator
+    be able to score it, and what score does a fully followed skill get?
+  evidence:
+  - The filesystem-read signal works for any framework.
+  - It returns Fully Followed (1.0), Mostly Followed (0.75), Partially Followed (0.5), Minimally Followed (0.25), or Not Followed
+    (0.0).
+  must_include:
+  - 1\.0
+  model_answer: Yes, skill invocations are detected from a SKILL.md file read, which works for any framework including LlamaIndex
+    [1]. Builtin.SkillInstructionFollowing then scores a fully followed skill as 1.0 [2].
+  source_chunks:
+  - 32812
+  - 32810
+- id: pr-xl-0090
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Qué debo crear si quiero cifrar mis prompts con una clave administrada por el cliente en lugar de una clave administrada
+    por AWS?
+  evidence:
+  - a. Follow the steps at Creating a key policy and attach the following key policy to a KMS key to allow Amazon Bedrock
+    encrypt and decrypt a prompt with the key, replacing the values as necessary.
+  must_include:
+  - KMS
+  model_answer: Debe crear una política de clave y adjuntarla a una clave KMS para permitir que Amazon Bedrock cifre y descifre
+    el prompt con esa clave [1].
+  source_chunks:
+  - 18867
+- id: pr-xl-0091
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Cuántas funciones Lambda de análisis se usan para todas las plantillas de prompt de un agente?
+  evidence:
+  - One Lambda function is used for all the prompt templates.
+  must_include:
+  - (una|1)
+  model_answer: Se usa una sola función Lambda para todas las plantillas de prompt [1].
+  source_chunks:
+  - 19214
+- id: pr-pp-0094
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Will time-based rules still govern my agent if the entry point lives in one AWS account and the hosted code it
+    calls lives in another?
+  evidence:
+  - Temporal policies do not control requests between AgentCore Gateways and their Runtime targets when those resources reside
+    in different accounts or different AWS Regions.
+  must_include:
+  - same
+  model_answer: No; temporal policies do not control requests between gateways and Runtime targets in different accounts or
+    Regions, so all must be in the same account and Region [1].
+  source_chunks:
+  - 32197
+- id: pr-xl-0096
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Qué estructura usa la herramienta tasks para gestionar tareas y cuánto tiempo persisten?
+  evidence:
+  - The tasks tool provides a stack for managing tasks within a conversation session. You can push tasks onto the stack and
+    pop them off, making it useful for managing workflows, reminders, or hierarchical task management. Tasks persist throughout
+    the entire conversation session.
+  must_include:
+  - stack|pila
+  - sesi|session
+  model_answer: La herramienta tasks usa una pila (stack) donde se apilan y desapilan tareas [1]. Las tareas persisten durante
+    toda la sesión de conversación [1].
+  source_chunks:
+  - 12668
+- id: pr-ms-0097
+  kind: multi_section
+  document: bedrock-ug
+  split: validation
+  question: In a consolidated billing organization a recipient can accept a grant without activating it; in an all-features
+    organization, who can activate a grant for all recipient accounts at once?
+  evidence:
+  - • Alternatively, choose Accept to accept the grant but keep it in Disabled state for future activation.
+  - This action activates the grant for all recipient accounts. You can verify individual account grant statuses on the grant
+    details page by scrolling to the Grants section.
+  must_include:
+  - Disabled
+  - management
+  model_answer: Choosing Accept in a consolidated billing organization keeps the grant in Disabled state until it is activated
+    later [1]. In an organization with all features enabled, the grantor signing in to the management account (or delegated
+    administrator account) can activate the grant for all recipient accounts [2].
+  source_chunks:
+  - 21001
+  - 20999
+- id: pr-xl-0098
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Para qué recursos de Amazon Bedrock se admiten políticas basadas en recursos?
+  evidence:
+  - Amazon Bedrock supports resource-based policies for guardrails and guardrail inference profiles.
+  must_include:
+  - guardrail
+  model_answer: Amazon Bedrock admite políticas basadas en recursos para guardrails y perfiles de inferencia de guardrails
+    [1].
+  source_chunks:
+  - 13531
+- id: pr-et-0102
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: What does the CreateSession operation return in its response?
+  evidence:
+  - In the response, Amazon Bedrock returns a unique session ID and Amazon Resource Name (ARN) for the session.
+  must_include:
+  - session ID
+  - ARN
+  model_answer: CreateSession returns a unique session ID and an Amazon Resource Name (ARN) for the session [1].
+  source_chunks:
+  - 19644
+- id: pr-un-0103
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: How many breaks per hour can a human worker take during a model evaluation job?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 16860
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: breaks? per hour; maximum (number of )?breaks'
+- id: pr-pp-0109
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Is it safe to put confidential details in the extra tags I attach to stored chat entries for later lookup?
+  evidence:
+  - Event metadata is not meant to store sensitive content, as it is not encrypted with customer managed key.
+  must_include:
+  - no|not
+  model_answer: No, event metadata is not meant for sensitive content because it is not encrypted with a customer managed
+    key [1].
+  source_chunks:
+  - 28757
+- id: pr-pp-0110
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: If one of its attempts gets refused or errors out, should the assistant just try the exact same thing again?
+  evidence:
+  - "A denied or failed tool call is information: adjust your approach, do not retry it\n verbatim."
+  must_include:
+  - no|not|adjust
+  model_answer: No, a denied or failed tool call should be treated as information and the agent should adjust its approach
+    rather than retry it verbatim [1].
+  source_chunks:
+  - 27480
+- id: pr-et-0112
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: For model evaluation jobs, what CloudTrail data events does Amazon SageMaker AI log?
+  evidence:
+  - '• Amazon SageMaker AI: Data events for all human-based model evaluation jobs.'
+  must_include:
+  - human
+  model_answer: Amazon SageMaker AI logs data events for all human-based model evaluation jobs [1].
+  source_chunks:
+  - 18859
+- id: pr-xl-0113
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: validation
+  question: ¿En la política de clave KMS para cifrar un gateway de AgentCore, qué debo reemplazar en la condición kms:ViaService
+    de la declaración que permite describir la clave?
+  evidence:
+  - • Condition – In the kms:ViaService array, replace us-east-1 with the actual AWS Region for which you want to allow the
+    key to be described.
+  must_include:
+  - us-east-1
+  model_answer: Debe reemplazar us-east-1 en el array kms:ViaService por la Región de AWS real en la que quiere permitir que
+    se describa la clave [1].
+  source_chunks:
+  - 30140
+- id: pr-xl-0115
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Qué espacio de nombres de CloudWatch debo elegir para ver las métricas de bedrock-mantle?
+  evidence:
+  - 3. Choose the AWS/BedrockMantle namespace.
+  must_include:
+  - AWS/BedrockMantle
+  model_answer: Debe elegir el espacio de nombres AWS/BedrockMantle en la consola de CloudWatch [1].
+  source_chunks:
+  - 14397
+- id: pr-xl-0117
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Qué nivel de granularidad de métricas de bedrock-mantle se recomienda para el análisis de costos?
+  evidence:
+  - • Project+Model level – primary level for cost analysis, and percentile latency and token analysis.
+  must_include:
+  - Project\s*\+\s*Model|proyecto.*modelo
+  model_answer: El nivel Project+Model es el nivel principal para el análisis de costos [1].
+  source_chunks:
+  - 14395
+- id: pr-xl-0119
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿Qué valor de customerMetadataStatus puede aparecer si AgentCore no puede usar la clave KMS administrada por el
+    cliente de Agent Insights?
+  evidence:
+  - • Generated Agent Insight content can report customerMetadataStatus as CUSTOMER_KEY_UNAVAILABLE.
+  must_include:
+  - CUSTOMER_KEY_UNAVAILABLE
+  model_answer: El contenido generado puede informar customerMetadataStatus como CUSTOMER_KEY_UNAVAILABLE [1].
+  source_chunks:
+  - 33785
+- id: pr-pp-0120
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: How do I let my encryption key permissions cover every catalog of agents I own instead of naming a single one?
+  evidence:
+  - 'To allow access to all registries in your account, use StringLike with a wildcard: arn:aws:agent-registry:us-east-1:111122223333:registry/*.'
+  must_include:
+  - StringLike
+  - \*
+  model_answer: Use StringLike with a wildcard ARN such as arn:aws:agent-registry:us-east-1:111122223333:registry/* [1].
+  source_chunks:
+  - 34656
+- id: pr-xl-0122
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿Qué debo poner en el campo Bucket owner account ID si uso No authorization para sincronizar una habilidad desde
+    Amazon S3?
+  evidence:
+  - It’s required with No authorization, and the console prefills it with the account that you’re signed in to.
+  must_include:
+  - '12'
+  - obligatori
+  model_answer: 'Con No authorization el campo es obligatorio: debe contener el ID de 12 dígitos de la cuenta propietaria
+    del bucket, y la consola lo rellena con la cuenta con la que iniciaste sesión [1].'
+  source_chunks:
+  - 34165
+- id: pr-pp-0124
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: How can I switch off the step that reorders search hits when my agent queries documents through the connector?
+  evidence:
+  - 'MANAGED uses the service-managed reranker
+
+    (default). CUSTOM uses your own. NONE
+
+    disables reranking.'
+  must_include:
+  - NONE
+  model_answer: Set rerankingModelType to NONE, which disables reranking [1].
+  source_chunks:
+  - 29350
+- id: pr-et-0126
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: What do the progress counters returned by GetModelInvocationJob show for a batch job?
+  evidence:
+  - These counters show the total number of input records and how many the service has processed.
+  must_include:
+  - input records
+  - processed
+  model_answer: They show the total number of input records and how many records the service has processed so far [1].
+  source_chunks:
+  - 14584
+- id: pr-xl-0127
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Cuántos tipos de trabajo de evaluación RAG ofrece Amazon Bedrock y cuáles son?
+  evidence:
+  - Amazon Bedrock RAG evaluations offers two types of evaluation job, retrieve only and retrieve and generate.
+  must_include:
+  - (dos|2)
+  - retrieve only
+  - retrieve and generate
+  model_answer: 'Ofrece dos tipos: retrieve only y retrieve and generate, cada uno con sus propias métricas integradas [1].'
+  source_chunks:
+  - 17875
+- id: pr-pp-0128
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: In the example warning setup for my tool proxy, how often must failures happen before I get a message?
+  evidence:
+  - This alarm will trigger when the number of system errors exceeds 5 in a 5-minute period.
+  must_include:
+  - '5'
+  model_answer: The example alarm fires when system errors exceed 5 within a 5-minute period and then notifies the SNS topic
+    [1].
+  source_chunks:
+  - 31884
+- id: pr-pp-0129
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: When a supervisor bot hands work to a helper bot, what details does the step log record about the helper's reply?
+  evidence:
+  - • agentCollaboratorInvocationOutput – Contains the response from the collaborator agent or the final response. Appears
+    if the type is AGENT_COLLABORATOR and if routing is enabled for the supervisor agent.
+  must_include:
+  - AGENT_COLLABORATOR
+  model_answer: The observation includes agentCollaboratorInvocationOutput with the collaborator's response, which appears
+    when the type is AGENT_COLLABORATOR and routing is enabled for the supervisor agent [1].
+  source_chunks:
+  - 19185
+- id: pr-pp-0130
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: If a document type is listed both as something to grab and something to skip, what does the crawler do with that
+    file?
+  evidence:
+  - If a file matches both lists, it is excluded.
+  must_include:
+  - exclu
+  model_answer: The file is excluded when it matches both the inclusion and exclusion MIME type lists [1].
+  source_chunks:
+  - 16043
+- id: pr-pp-0132
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: If a throttling rule depends on a token attribute that a caller's token simply doesn't carry, does that caller
+    get slowed down by that rule?
+  evidence:
+  - If a dimension key cannot be resolved from the request (for example, toolName on a non-tool request, or a JWT claim that
+    does not exist), the gateway skips that rate limit entirely. The request is not throttled by that rate limit.
+  must_include:
+  - skip|not throttled|no
+  model_answer: No, the gateway skips that rate limit entirely, so the request is not throttled by it [1].
+  source_chunks:
+  - 30253
+- id: pr-ms-0133
+  kind: multi_section
+  document: bedrock-ug
+  split: teach
+  question: For ServiceNow ACL setup, what causes all advanced-criteria documents to be denied, and what default criterion
+    should be removed from restricted knowledge bases?
+  evidence:
+  - As a result, a missing impersonator role causes every advanced-criteria document to be denied.
+  - Remove the out-of-box "Any User" criterion from restricted knowledge bases.
+  must_include:
+  - impersonator
+  - Any User
+  model_answer: A missing impersonator role on the run-as user causes every advanced-criteria document to be denied [1]. You
+    should remove the out-of-box "Any User" can_read criterion from restricted knowledge bases [2].
+  source_chunks:
+  - 15932
+  - 15928
+- id: pr-et-0136
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which service principal must the IAM role trust policy allow for Agent Registry S3 skill synchronization?
+  evidence:
+  - The role’s trust policy must allow the agent-registry.amazonaws.com service principal.
+  must_include:
+  - agent-registry.amazonaws.com
+  model_answer: The trust policy must allow the agent-registry.amazonaws.com service principal [1].
+  source_chunks:
+  - 34700
+- id: pr-xl-0137
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: validation
+  question: ¿Si conecto AgentCore Runtime a una subred pública, obtiene acceso a internet?
+  evidence:
+  - Connecting Amazon Bedrock AgentCore Runtime and built-in tools to public subnets does not provide internet access. Always
+    use private subnets with NAT gateways for internet connectivity.
+  must_include:
+  - NAT
+  model_answer: No, conectarlo a subredes públicas no proporciona acceso a internet; debe usar subredes privadas con gateways
+    NAT [1].
+  source_chunks:
+  - 35377
+- id: pr-et-0139
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: Does the ApplyGuardrail API block content when Automated Reasoning checks find a problem?
+  evidence:
+  - Automated Reasoning checks operate in detect mode only—they return findings and feedback rather than blocking content.
+  must_include:
+  - detect
+  model_answer: No, Automated Reasoning checks operate in detect mode only, returning findings and feedback rather than blocking
+    content [1].
+  source_chunks:
+  - 13954
+- id: pr-pp-0141
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: When I bring my own model and want it locked with my own secret, what kind of secret must I make?
+  evidence:
+  - Make sure to create a symmetric encryption key.
+  must_include:
+  - symmetric
+  model_answer: You must create a symmetric encryption key in AWS KMS [1].
+  source_chunks:
+  - 13401
+- id: pr-un-0142
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: How many OptimizePrompt requests per minute can I send by default?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 18891
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: OptimizePrompt requests per minute; optimizations?
+    per minute'
+- id: pr-pp-0143
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When a shopper wants to store a card for later instead of buying now, where do they enter it?
+  evidence:
+  - For SETUP, the buyer saves a payment method on a Stripe-hosted Checkout page.
+  must_include:
+  - Stripe
+  model_answer: In that case the buyer saves the payment method on a Stripe-hosted Checkout page [1].
+  source_chunks:
+  - 31157
+- id: pr-ms-0144
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What must I do before resuming a session after StopRuntimeSession, and which IAM permission lets sessions write
+    to a shared S3 prefix mount?
+  evidence:
+  - When explicitly calling StopRuntimeSession always wait for it to complete before resuming the session.
+  - Add s3:PutObject, s3:AbortMultipartUpload, and s3:DeleteObject if sessions write to the shared prefix.
+  must_include:
+  - wait
+  - s3:PutObject
+  model_answer: Wait for StopRuntimeSession to complete before resuming so data is flushed [1]. For writes, add s3:PutObject,
+    s3:AbortMultipartUpload, and s3:DeleteObject to the execution role [2].
+  source_chunks:
+  - 28425
+  - 28414
+- id: pr-pp-0146
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: My hosted agent boots fine but every call to it errors out; what should I check about the data I send?
+  evidence:
+  - Your agent runtime invocation fails even though the container starts successfully.
+  must_include:
+  - input
+  model_answer: Make sure the request body matches what your agent code expects, for example wrapping the prompt inside an
+    "input" key rather than sending the prompt alone [1].
+  source_chunks:
+  - 28721
+- id: pr-pp-0147
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: When attaching shared network storage to my hosted agent, do I have to set up the client tools and encryption
+    certificates myself?
+  evidence:
+  - You do not need to install amazon-efs-utils, configure /etc/fstab, or manage TLS certificates. The microVM runtime handles
+    all mount operations, credential rotation, and health monitoring.
+  must_include:
+  - no|not need|do not
+  model_answer: No, you do not need to install amazon-efs-utils, configure /etc/fstab, or manage TLS certificates; the microVM
+    runtime handles mounting, credential rotation, and health monitoring [1].
+  source_chunks:
+  - 28443
+- id: pr-pp-0148
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: Is there a ready-made broad permission set I can give my role so it can hand out my trained model to other accounts?
+  evidence:
+  - You can also attach the more permissive AWSResourceManagerFullAccess managed policy to the role.
+  must_include:
+  - AWSResourceManagerFullAccess
+  model_answer: Yes, you can attach the more permissive AWSResourceManagerFullAccess managed policy to the role [1].
+  source_chunks:
+  - 13312
+- id: pr-un-0149
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What is the maximum size of a GitHub repository archive that AWS Agent Registry can synchronize for a skill package?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 34720
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum archive size; archive size limit'
+- id: pr-et-0150
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What tag does AgentCore put on the VPC Lattice resource gateway it creates for a private identity provider endpoint?
+  evidence:
+  - AgentCore uses the role to create a managed VPC Lattice resource gateway in your account, tagged with BedrockAgentCoreIdentityManaged
+  must_include:
+  - BedrockAgentCoreIdentityManaged
+  model_answer: The managed resource gateway is tagged with BedrockAgentCoreIdentityManaged [1].
+  source_chunks:
+  - 35510
+- id: pr-et-0151
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Do agents created before my Region supported the unified span destination still send spans to aws/spans by default?
+  evidence:
+  - Agents created before a Region supports the unified span destination keep the shared aws/spans log group as their default.
+  must_include:
+  - yes|keep
+  model_answer: Yes, those older agents keep the shared aws/spans log group as their default span destination [1].
+  source_chunks:
+  - 31797
+- id: pr-et-0153
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: After I launch a run with agentcore eval batch-evaluation evaluate, how do I check its status and results?
+  evidence:
+  - 'The command starts the asynchronous evaluation and returns its batch evaluation ID. Retrieve status and results with:'
+  must_include:
+  - get
+  model_answer: The evaluate command returns a batch evaluation ID, and you retrieve status and results with agentcore eval
+    batch-evaluation get --id <BATCH_EVALUATION_ID> [1].
+  source_chunks:
+  - 33112
+- id: pr-ms-0154
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: If my Memory callers authenticate with OAuth tokens, is that enough to stop one user from reading another user's
+    events, and what kind of rule can enforce it?
+  evidence:
+  - A caller can only access events where the request’s actorId equals their JWT sub claim.
+  - Any request with a valid token can still reach every actor, session, and namespace in the Memory resource.
+  must_include:
+  - sub
+  - fine-grained|FGAC
+  model_answer: No, authentication alone does not limit access, since any request with a valid token can still reach every
+    actor, session, and namespace [2]. With fine-grained access control you can require that the request's actorId equals
+    the caller's JWT sub claim [1].
+  source_chunks:
+  - 29155
+  - 29153
+- id: pr-et-0157
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: What is the maximum length of compaction.instructions?
+  evidence:
+  - Instructions can be at most 16,384 characters, and a blank value is treated as absent.
+  must_include:
+  - 16,?384
+  model_answer: compaction.instructions can be at most 16,384 characters, and a blank value is treated as absent [1].
+  source_chunks:
+  - 12574
+- id: pr-pp-0160
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: Which permission lets the document-processing service verify that my own encryption key is valid?
+  evidence:
+  - 2. kms:DescribeKey – Provides the customer managed key details to allow BDA to validate the key.
+  must_include:
+  - DescribeKey
+  model_answer: kms:DescribeKey provides the customer managed key details so BDA can validate the key [1].
+  source_chunks:
+  - 13414
+- id: pr-pp-0161
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Do I get some no-cost internet lookups each month, and are they split between the direct call and the agent integration?
+  evidence:
+  - Web search includes free queries every month, and the Web Search API and the Web Search Tool share them.
+  must_include:
+  - share|shared|both
+  model_answer: Yes, a monthly allowance of no-charge lookups is included, and it is shared between the Web Search API and
+    the Web Search Tool [1].
+  source_chunks:
+  - 31739
+- id: pr-pp-0162
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Where can my assistant pose a plain-language question and receive one summarized reply pointing to current online
+    sources?
+  evidence:
+  - Web Answer is a built-in connector for Amazon Bedrock AgentCore Gateway, now generally available in US East (N. Virginia)
+    us-east-1.
+  must_include:
+  - us-east-1|N\. Virginia
+  model_answer: This capability is available in US East (N. Virginia) us-east-1 [1].
+  source_chunks:
+  - 35783
+- id: pr-un-0164
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: How many days can a deleted action group be restored after deletion in Amazon Bedrock Agents?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 19077
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: restore (a|the) deleted action group;
+    deleted action groups? (can|may) be (restored|recovered)'
+- id: pr-pp-0165
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: If I don't specify how to grade the rewritten instructions, which three qualities get scored automatically?
+  evidence:
+  - 'The service uses a built-in generic LLM-as-judge powered by Anthropic Claude Sonnet 4.6 that evaluates three default
+    criteria: Answer Accuracy, Answer Completeness, and Expression Quality.'
+  must_include:
+  - Accuracy
+  - Completeness
+  - Expression Quality
+  model_answer: It scores Answer Accuracy, Answer Completeness, and Expression Quality, using a judge model [1].
+  source_chunks:
+  - 14998
+- id: pr-xl-0166
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿Dónde debo registrar en Okta el valor callbackUrl que devuelve CreateOauth2CredentialProvider?
+  evidence:
+  - Add the callbackUrl value returned by CreateOauth2CredentialProvider to Sign-in redirect URIs.
+  must_include:
+  - Sign-in redirect URIs
+  model_answer: Debe añadirlo a los Sign-in redirect URIs de la aplicación OIDC en la consola de Okta [1].
+  source_chunks:
+  - 30674
+- id: pr-un-0168
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum number of custom OpenTelemetry resource attributes AgentCore Runtime adds to the AgentCore.Runtime.Invoke
+    span?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 31836
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (number of )?(custom )?resource
+    attributes; resource attributes? limit'
+- id: pr-pp-0169
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: If the safety layer is given reference text saying Tokyo heads Japan and the model replies that the British capital
+    is London when asked about Japan, which measure scores poorly?
+  evidence:
+  - In this example, the content to guard is grounded but not relevant. It uses information from the grounding source but
+    does not answer the query. This would have a low relevance score.
+  must_include:
+  - relevan
+  model_answer: That reply is supported by the reference text but does not answer what was asked, so it gets a low relevance
+    score [1].
+  source_chunks:
+  - 13927
+- id: pr-et-0172
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Does setting enableResponseStreaming affect HTTP targets on an AgentCore gateway?
+  evidence:
+  - This setting applies only to MCP targets. For HTTP and inference targets, see Stream responses through the response interceptor.
+  must_include:
+  - MCP
+  model_answer: No, the setting applies only to MCP targets; HTTP and inference targets stream through the response interceptor
+    instead [1].
+  source_chunks:
+  - 30128
+- id: pr-xl-0177
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Cómo elimino un documento de una base de conocimientos usando la consola de Amazon Bedrock, una vez dentro de
+    la fuente de datos?
+  evidence:
+  - 5. In the Documents section, select a document to delete. Then choose Delete document. Review the message and confirm.
+  must_include:
+  - Delete document
+  model_answer: En la sección Documents, seleccione el documento, elija Delete document, revise el mensaje y confirme [1].
+  source_chunks:
+  - 16486
+- id: pr-et-0178
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: Does the maximum compute lifetime still apply while a turn is busy on AgentCore Runtime, and are running processes
+    preserved on replacement?
+  evidence:
+  - A maximum compute lifetime still applies while a turn is busy. Compute replacement does not preserve running processes
+    or sockets.
+  must_include:
+  - yes|still applies
+  - not preserve|no
+  model_answer: Yes, the maximum compute lifetime still applies while a turn is busy, and compute replacement does not preserve
+    running processes or sockets [1].
+  source_chunks:
+  - 19689
+- id: pr-un-0179
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum number of segments allowed in an AgentCore Memory namespace?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 28851
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum number of (namespace )?segments;
+    namespace depth'
+- id: pr-pp-0181
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: How large can the sidecar file describing attributes of one of my stored files be?
+  evidence:
+  - The file must not exceed the limit of 10 KB.
+  must_include:
+  - 10 KB
+  model_answer: The metadata file must not exceed 10 KB [1].
+  source_chunks:
+  - 16347
+- id: pr-et-0183
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which permissions does the principal need to retrieve the DNS challenge for an AWS::AgentRegistry::Publisher created
+    with CloudFormation?
+  evidence:
+  - The principal that retrieves the challenge needs the agent-registry:ListPublishers and agent-registry:GetPublisher permissions.
+  must_include:
+  - ListPublishers
+  - GetPublisher
+  model_answer: It needs the agent-registry:ListPublishers and agent-registry:GetPublisher permissions [1].
+  source_chunks:
+  - 34428
+- id: pr-un-0185
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: validation
+  question: What is the maximum size of the input dataset file I can store in S3 for an automatic model evaluation job?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 16801
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (input )?dataset file size of
+    \d+; dataset file (must|can) be (no larger|at most) \d+ ?GB'
+- id: pr-xl-0187
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: validation
+  question: ¿Cuántas entradas debe contener el arreglo certificateConfigurations al crear un destino de gateway?
+  evidence:
+  - The certificateConfigurations array must contain exactly one entry.
+  must_include:
+  - una|1
+  model_answer: El arreglo certificateConfigurations debe contener exactamente una entrada [1].
+  source_chunks:
+  - 35287
+- id: pr-pp-0188
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: Can I send requests for the quick picture-enlarging model through the worldwide routing option, or only through
+    a regional one?
+  evidence:
+  - 'us.stabil
+
+    ity.stabl
+
+    e-fast-up
+
+    scale-v1:0
+
+    Not supported'
+  must_include:
+  - not supported|no
+  model_answer: No, global inference is not supported for Stable Image Fast Upscale; use the in-Region or geo inference ID
+    us.stability.stable-fast-upscale-v1:0 [1].
+  source_chunks:
+  - 11731
+- id: pr-xl-0189
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Qué autenticación se usa para el registro y el handshake de WebSocket al adjuntar el exec server?
+  evidence:
+  - Registration and the WebSocket handshake use AWS SigV4 authentication. A session ID alone does not grant access to the
+    environment.
+  must_include:
+  - SigV4
+  model_answer: El registro y el handshake de WebSocket usan autenticación AWS SigV4, y un ID de sesión por sí solo no da
+    acceso al entorno [1].
+  source_chunks:
+  - 19678
+- id: pr-et-0190
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What error code does the gateway return if an MCP target sends an elicitation when the client didn't declare elicitation
+    capability?
+  evidence:
+  - If the target sends an elicitation anyway, the gateway returns a -32601 (Method not found) error to the target.
+  must_include:
+  - '-32601'
+  model_answer: The gateway returns a -32601 (Method not found) error to the target [1].
+  source_chunks:
+  - 29904
+- id: pr-pp-0193
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: If I want to look up agent entries shared by other companies rather than just my own company's catalog, who is
+    allowed to run that lookup?
+  evidence:
+  - AWS-authenticated. Any caller with valid AWS credentials can query it.
+  must_include:
+  - credential
+  model_answer: Public search is AWS-authenticated, so any caller with valid AWS credentials can query it [1].
+  source_chunks:
+  - 34459
+- id: pr-pp-0194
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which front-door login setups let the proxy forward my own identity to the backend service when it signs calls?
+  evidence:
+  - CALLER_IAM_CREDENTIALS is only available for gateways that have AWS_IAM or AUTHENTICATE_ONLY as the authorizer type.
+  must_include:
+  - AWS_IAM
+  - AUTHENTICATE_ONLY
+  model_answer: Forwarding the caller's identity (CALLER_IAM_CREDENTIALS) works only for gateways whose authorizer type is
+    AWS_IAM or AUTHENTICATE_ONLY [1].
+  source_chunks:
+  - 29700
+- id: pr-un-0197
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: What is the price per million input tokens for MiniMax M2.5 on Amazon Bedrock?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 10917
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: MiniMax[^.]{0,100}per million; M2\.5[^.]{0,80}\$\d'
+- id: pr-et-0198
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What should I do when creating an Amazon Pay payment connector returns an InternalServerException?
+  evidence:
+  - InternalServerException, "Failed to verify the Amazon Pay authorization token. Please retry." Retry the request. If you
+    just created the credential provider or changed the role, wait a few minutes first, because IAM changes can take time
+    to apply.
+  must_include:
+  - retry
+  model_answer: Retry the request, waiting a few minutes first if you just created the credential provider or changed the
+    role, since IAM changes take time to apply [1].
+  source_chunks:
+  - 31154
+- id: pr-et-0200
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which API does Account A use to grant a principal in Account B access to its memory resource?
+  evidence:
+  - Account A attaches a resource-based policy to the memory resource using the PutResourcePolicy API, granting specific actions
+    to a principal in Account B.
+  must_include:
+  - PutResourcePolicy
+  model_answer: Account A attaches a resource-based policy to the memory with the PutResourcePolicy API, granting specific
+    actions to the Account B principal [1].
+  source_chunks:
+  - 28880
+- id: pr-pp-0201
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: When I set up the checkout charging component from the command line and don't specify how much it may spend, what
+    cap is used?
+  evidence:
+  - Omitting the flag still enables automatic payment. The default spend limit is still "10.00".
+  must_include:
+  - '10'
+  model_answer: If you don't specify a limit, the default spend limit is "10.00" [1].
+  source_chunks:
+  - 34861
+- id: pr-un-0203
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What is the maximum number of spans per trace that the LangChain OpenTelemetry instrumentation can export to AgentCore
+    Evaluations?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 32607
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: spans per trace; maximum (number of )?spans'
+- id: pr-xl-0204
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Cómo indico el nivel de servicio prioritario para Kimi K3.1 Pro - Highspeed cuando uso la API Converse?
+  evidence:
+  - 'Converse takes
+
+    serviceTier as an object, "serviceTier": {"type": "priority"}, while
+
+    the Responses, Chat Completions, and InvokeModel APIs take "service_tier":
+
+    "priority".'
+  must_include:
+  - serviceTier
+  - priority
+  model_answer: 'En Converse, serviceTier se pasa como objeto: "serviceTier": {"type": "priority"} [1].'
+  source_chunks:
+  - 11073
+- id: pr-et-0205
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: Which API request do I send to create a guardrail that includes word policies?
+  evidence:
+  - To create a guardrail with word policies, send a CreateGuardrail request.
+  must_include:
+  - CreateGuardrail
+  model_answer: You send a CreateGuardrail request to create a guardrail with word policies [1].
+  source_chunks:
+  - 13898
+- id: pr-pp-0208
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: In the PHP sample that retrieves which AI models are offered, which part of the reply gets handed back?
+  evidence:
+  - "$response = $bedrockClient->listFoundationModels();\n    return $response['modelSummaries'];"
+  must_include:
+  - modelSummaries
+  model_answer: The PHP example returns the modelSummaries field of the response [1].
+  source_chunks:
+  - 19794
+- id: pr-et-0210
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Can JWT_PASSTHROUGH outbound authorization be used with AUTHENTICATE_ONLY inbound authorization?
+  evidence:
+  - It is not available with AUTHENTICATE_ONLY, which is SigV4-based and carries no bearer token.)
+  must_include:
+  - no|not
+  - SigV4
+  model_answer: No, token passthrough is not available with AUTHENTICATE_ONLY because that inbound type is SigV4-based and
+    carries no bearer token [1].
+  source_chunks:
+  - 29610
+- id: pr-xl-0211
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: En el flujo con AWS CLI, ¿qué comando uso para consultar cada destino del gateway hasta que esté listo, y qué
+    estado debo esperar?
+  evidence:
+  - Use the Gateway ID returned by create-gateway, and poll each target with get-gateway-target until status is READY.
+  must_include:
+  - get-gateway-target
+  - READY
+  model_answer: Debes consultar cada destino con get-gateway-target, usando el ID del Gateway devuelto por create-gateway,
+    hasta que el estado sea READY [1].
+  source_chunks:
+  - 33711
+- id: pr-xl-0214
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿Cuántos turnos suelen necesitar la mayoría de las conversaciones de soporte al cliente según los consejos para
+    escenarios dinámicos?
+  evidence:
+  - Most customer support conversations resolve in 5 to 10 turns.
+  must_include:
+  - '5'
+  - '10'
+  model_answer: La mayoría de las conversaciones de soporte al cliente se resuelven en 5 a 10 turnos, por lo que conviene
+    ajustar max_turns a ese rango [1].
+  source_chunks:
+  - 33402
+- id: pr-et-0215
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: In which header does a browser client send its OAuth bearer token when opening a WebSocket to AgentCore Runtime?
+  evidence:
+  - To support OAuth authentication from browsers, AgentCore Runtime accepts the bearer token embedded in the Sec-WebSocket-Protocol
+    header during the WebSocket handshake.
+  must_include:
+  - Sec-WebSocket-Protocol
+  model_answer: The bearer token is embedded in the Sec-WebSocket-Protocol header during the WebSocket handshake [1].
+  source_chunks:
+  - 28107
+- id: pr-un-0217
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: What score threshold does the Claude 3.5 Haiku harmfulness evaluator use before flagging a RAG response as harmful,
+    for example 0.7?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 18635
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: harmfulness threshold of 0\.7; harmfulness
+    score threshold'
+- id: pr-et-0219
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What does the kms:ViaService condition do when scoping a customer managed key for an Agent Insights Store, and
+    what value should it have?
+  evidence:
+  - • kms:ViaService – Restricts caller permissions to requests that AgentCore makes on the caller’s behalf. Specify bedrock-agentcore.<region>.amazonaws.com,
+    replacing <region> with the Store’s Region, as shown in the policy example.
+  must_include:
+  - bedrock-agentcore\.<region>\.amazonaws\.com|bedrock-agentcore\..*amazonaws\.com
+  model_answer: It restricts caller permissions to requests AgentCore makes on the caller's behalf, and you set it to bedrock-agentcore.<region>.amazonaws.com
+    using the Store's Region [1].
+  source_chunks:
+  - 33784
+- id: pr-pp-0220
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Can I swap out the underlying AI or tweak the instructions used by the built-in checker that explains why my bot
+    keeps breaking?
+  evidence:
+  - You specify only the evaluator ID. As with other built-in evaluators, you cannot modify its model or prompt.
+  must_include:
+  - no|cannot
+  model_answer: No, you only specify the evaluator ID and cannot modify its model or prompt [1].
+  source_chunks:
+  - 32859
+- id: pr-un-0221
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum number of gateway targets a single AgentCore gateway can have when connected to a Runtime
+    with guardrail policies?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 32171
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: guardrail policies per gateway target
+    limit; maximum of \d+ targets per gateway with guardrails'
+- id: pr-un-0222
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum payload size in kilobytes for a single CreateEvent call in AgentCore short-term memory?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 28755
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: CreateEvent payload size limit of \d+
+    KB; maximum CreateEvent payload of \d+ ?KB'
+- id: pr-un-0224
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: validation
+  question: How many action groups can a single Amazon Bedrock agent have in total when editing them in the Agent builder?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 19074
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: up to \d+ action groups in Agent builder;
+    Agent builder action group limit'
+- id: pr-pp-0226
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: What kind of error comes back if the service flags a picture I send as illegal imagery of minors?
+  evidence:
+  - If Amazon Bedrock detects apparent CSAM in your image inputs or outputs, Amazon Bedrock may block the request and return
+    a ValidationException (HTTP 400) error in the API response.
+  must_include:
+  - ValidationException|400
+  model_answer: Amazon Bedrock may block the request and return a ValidationException (HTTP 400) error in the API response
+    [1].
+  source_chunks:
+  - 13733
+- id: pr-un-0229
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum file size in kilobytes for a private CA certificate bundle referenced by an AgentCore Gateway
+    target?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 35284
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: certificate bundle (size|file size); maximum
+    (CA )?certificate (file )?size'
+- id: pr-un-0231
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum number of allowedPorts I can configure for an AgentCore Runtime session endpoint?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 28317
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (number of )?allowedPorts; allowedPorts[^.]{0,40}(up
+    to|at most|maximum of) \d+'
+- id: pr-et-0232
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: What does the AADSTS65001 error mean when syncing a SharePoint data source with OAuth 2.0, and how do I fix it?
+  evidence:
+  - 'The SharePoint AllSites.Read delegated permission
+
+    has not been admin-consented. In your app registration,
+
+    choose API permissions, then Grant admin consent for
+
+    [your organization]. See Step 2.'
+  must_include:
+  - AllSites.Read
+  - consent
+  model_answer: It means the SharePoint AllSites.Read delegated permission has not been admin-consented; in your app registration
+    choose API permissions, then Grant admin consent for your organization [1].
+  source_chunks:
+  - 16031
+- id: pr-et-0233
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: When running a dataset evaluation with StartBatchEvaluation, how many InvokeAgentRuntime calls are made per scenario,
+    and do scenarios run sequentially?
+  evidence:
+  - Each scenario runs in a new Runtime session, with one InvokeAgentRuntime call for each turn. Turns in a scenario run in
+    order; scenarios run in parallel.
+  must_include:
+  - turn
+  - parallel
+  model_answer: Each scenario runs in a new Runtime session with one InvokeAgentRuntime call for each turn; turns run in order,
+    while scenarios run in parallel [1].
+  source_chunks:
+  - 33140
+- id: pr-et-0238
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: In the on-behalf-of token exchange pattern, what does AgentCore Identity exchange the user's inbound token for?
+  evidence:
+  - Behind the scenes, AgentCore Identity exchanges Sarah’s inbound token for a downstream access token that carries her identity.
+  must_include:
+  - downstream access token
+  model_answer: AgentCore Identity exchanges the user's inbound token for a downstream access token that carries the user's
+    identity [1].
+  source_chunks:
+  - 30475
+- id: pr-pp-0240
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: If I pay ahead for dedicated capacity so my AI requests get handled faster, what gets set up that I then send
+    my requests to?
+  evidence:
+  - When you purchase Provisioned Throughput for a model, a provisioned model is created that can be used to carry out model
+    inference.
+  must_include:
+  - provisioned model
+  model_answer: Purchasing Provisioned Throughput creates a provisioned model that you use to carry out model inference [1].
+  source_chunks:
+  - 20275
+- id: pr-xl-0242
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: validation
+  question: ¿Sobre qué recurso debo conceder SendTaskSuccess en el rol de servicio del gateway para Step Functions?
+  evidence:
+  - Task-token operations (SendTaskSuccess, SendTaskFailure, SendTaskHeartbeat) have no resource-level permissions in IAM
+    and must be granted on "*".
+  must_include:
+  - \*
+  model_answer: Las operaciones de token de tarea como SendTaskSuccess no tienen permisos a nivel de recurso en IAM y deben
+    concederse sobre "*" [1].
+  source_chunks:
+  - 29772
+- id: pr-ms-0243
+  kind: multi_section
+  document: bedrock-ug
+  split: validation
+  question: Does the Priority tier need a reservation in advance, and how does billing for a Reserved tier reservation end?
+  evidence:
+  - Priority tier does not require prior reservation.
+  - Billing continues until you delete the Reserved Tier reservation with the help of your AWS account manager.
+  must_include:
+  - no|not
+  - account manager
+  model_answer: Priority tier does not require prior reservation [1]. Reserved tier billing continues until you delete the
+    reservation with the help of your AWS account manager [2].
+  source_chunks:
+  - 14533
+  - 14532
+- id: pr-pp-0244
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: If my own function tags each text piece with attributes that clash with the attributes set for the whole document,
+    which one wins?
+  evidence:
+  - Please note that chunk-level metadata take precedence and overwrite file-level metadata, in case of any collisions.
+  must_include:
+  - chunk
+  model_answer: Chunk-level metadata take precedence and overwrite file-level metadata when they collide [1].
+  source_chunks:
+  - 15444
+- id: pr-pp-0245
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: If I put my own front-end server before the tool hub with an alternate web address configured, what happens to
+    calls that arrive without the special address-selection header?
+  evidence:
+  - A configured domainOverride does not require every request to carry the header. Without the header, the gateway uses default.
+  must_include:
+  - default
+  model_answer: The header is not required on every request; without it, the gateway uses the default domain [1].
+  source_chunks:
+  - 29599
+- id: pr-xl-0248
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿Se puede revertir la deprecación de un registro en AWS Agent Registry?
+  evidence:
+  - • Deprecate → Terminal from any status. Cannot be undone.
+  must_include:
+  - 'no'
+  model_answer: No, la deprecación es terminal desde cualquier estado y no se puede deshacer [1].
+  source_chunks:
+  - 33991
+- id: pr-pp-0249
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: After changing the settings of an existing automated quality check for my agent in the web interface, which button
+    do I click to keep my modifications?
+  evidence:
+  - 6. Choose Update evaluation configuration to save the changes.
+  must_include:
+  - Update evaluation configuration
+  model_answer: Click Update evaluation configuration to save your changes [1].
+  source_chunks:
+  - 33009
+- id: pr-xl-0250
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: validation
+  question: ¿Cuánto tiempo total de presupuesto de calentamiento tienen los hooks de ciclo de vida warmup en AgentCore Runtime?
+  evidence:
+  - 'The two calls didn’t finish within
+
+    120 seconds.'
+  must_include:
+  - '120'
+  model_answer: Las llamadas de warmup deben terminar dentro de un presupuesto de 120 segundos [1].
+  source_chunks:
+  - 28743
+- id: pr-pp-0254
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: I submitted a narrow rule blocking one action, the call came back accepted, but later the rule ended up broken.
+    Where do I find out why it was turned down?
+  evidence:
+  - CreatePolicy returns 202 with status CREATING, and the policy then settles into CREATE_FAILED with the reason in statusReasons,
+    so poll for the terminal status.
+  must_include:
+  - statusReasons
+  model_answer: The policy moves to CREATE_FAILED and the reason is given in statusReasons, so poll until it reaches a terminal
+    status [1].
+  source_chunks:
+  - 32471
+- id: pr-et-0255
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: If I choose Sites.Selected for my SharePoint data source, what extra work do I need to do?
+  evidence:
+  - With Sites.Selected you complete an extra per-site grant in Step 5, and any sites you add later need their own grant.
+  must_include:
+  - per-site|each site|own grant
+  model_answer: With Sites.Selected you must do an extra per-site grant in Step 5, and every site added later needs its own
+    grant [1].
+  source_chunks:
+  - 16000
+- id: pr-pp-0256
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Which labels I give to my tool-routing endpoints are stored without being scrambled automatically?
+  evidence:
+  - '• The following data is not encrypted by default:
+
+
+    • Gateway names
+
+
+    • Gateway target names
+
+
+    • Gateway tool names
+
+
+    • Gateway CloudWatch logs'
+  must_include:
+  - name
+  model_answer: Gateway names, gateway target names, gateway tool names, and gateway CloudWatch logs are not encrypted by
+    default [1].
+  source_chunks:
+  - 35243
+- id: pr-xl-0257
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿Cómo puedo probar una política de control de acceso detallado para Memory sin afectar el tráfico real?
+  evidence:
+  - You can validate any of these approaches without affecting live traffic by attaching the policy in LOG_ONLY mode first
+    and reviewing the evaluation logs.
+  must_include:
+  - LOG_ONLY
+  model_answer: Puede adjuntar primero la política en modo LOG_ONLY y revisar los registros de evaluación, sin afectar el
+    tráfico en vivo [1].
+  source_chunks:
+  - 29168
+- id: pr-xl-0259
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿La autenticación OAuth 2.0 para Google Drive admite control de acceso a nivel de documento?
+  evidence:
+  - OAuth 2.0 does not support document-level access control (ACLs). To filter query results by user permissions, use service
+    account authentication.
+  must_include:
+  - 'no'
+  - service account|cuenta de servicio
+  model_answer: No, OAuth 2.0 no admite control de acceso a nivel de documento (ACLs); para filtrar por permisos de usuario,
+    use la autenticación con cuenta de servicio (service account) [1].
+  source_chunks:
+  - 15742
+- id: pr-et-0260
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: If I define an input called userData on an inline code node, how do I reference it in my Python code?
+  evidence:
+  - For example, if you define an input named userData, you can access it directly in your code as userData.
+  must_include:
+  - variable|directly
+  model_answer: Inputs are available as Python variables, so you access it directly in your code as userData [1].
+  source_chunks:
+  - 19538
+- id: pr-et-0262
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: Which logType should I set when calling PutDeliverySource for a knowledge base?
+  evidence:
+  - Set logType to APPLICATION_LOGS, which tracks the status of files during an ingestion job.
+  must_include:
+  - APPLICATION_LOGS
+  model_answer: Set logType to APPLICATION_LOGS, which tracks the status of files during an ingestion job [1].
+  source_chunks:
+  - 14417
+- id: pr-xl-0267
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Qué se crea automáticamente al guardar un prompt en Prompt management?
+  evidence:
+  - When you save your prompt, you create a draft version of it.
+  must_include:
+  - draft|borrador
+  model_answer: Al guardar el prompt se crea una versión de borrador (draft) del mismo [1].
+  source_chunks:
+  - 18894
+- id: pr-pp-0268
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: When setting up the check that verifies answers stay on topic, what else must I turn on before choosing the higher
+    protection level?
+  evidence:
+  - Standard tier requires that you enable cross-Region inference for your guardrail on the Provide guardrail details page.
+  must_include:
+  - cross-Region
+  model_answer: The Standard tier requires enabling cross-Region inference for the guardrail on the Provide guardrail details
+    page [1].
+  source_chunks:
+  - 13932
+- id: pr-pp-0270
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: If one rule set blocks an operation and another one lets it through, which one takes effect?
+  evidence:
+  - If any forbid matches, the request is denied, even when a permit matches it too.
+  must_include:
+  - den
+  model_answer: The request is denied, because any matching forbid wins even when a permit also matches [1].
+  source_chunks:
+  - 32432
+- id: pr-et-0272
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which span attribute holds the agent response in an invoke agent span from a Vercel AI SDK agent, and in what
+    shape?
+  evidence:
+  - The gen_ai.input.messages attribute holds the system prompt and conversation in the object-dict shape, and gen_ai.output.messages
+    holds the agent response in the parts-list shape.
+  must_include:
+  - gen_ai.output.messages
+  - parts-list
+  model_answer: The gen_ai.output.messages attribute holds the agent response in the parts-list shape [1].
+  source_chunks:
+  - 32722
+- id: pr-xl-0274
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Qué valores debe contener el secreto de AWS Secrets Manager para conectar ServiceNow a una base de conocimiento
+    administrada?
+  evidence:
+  - Under Authentication, select or create an AWS Secrets Manager secret containing your clientId, clientSecret, and instanceUrl.
+  must_include:
+  - clientId
+  - clientSecret
+  - instanceUrl
+  model_answer: El secreto de AWS Secrets Manager debe contener clientId, clientSecret e instanceUrl [1].
+  source_chunks:
+  - 15948
+- id: pr-pp-0275
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: Who on my team can produce the key pair bundle needed for the app login, and what do they need?
+  evidence:
+  - 'Create a self-signed certificate and a PKCS#12
+
+    (.p12) bundle with OpenSSL.'
+  must_include:
+  - OpenSSL
+  model_answer: Anyone with a local terminal can generate the self-signed certificate and .p12 bundle, as long as OpenSSL
+    is available [1].
+  source_chunks:
+  - 15999
+- id: pr-pp-0276
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When tracing is divided into separate records, where do I find the actual chat text for the top-level call to
+    my travel bot?
+  evidence:
+  - The span carries no conversation content; it lives in the correlated event record.
+  must_include:
+  - event record
+  model_answer: The outer invocation span holds no conversation content; that content is stored in the correlated event record
+    [1].
+  source_chunks:
+  - 32767
+- id: pr-pp-0277
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: How many test cases may I send at once when adding them to my evaluation collection?
+  evidence:
+  - Each request can include a maximum of 1,000 examples. The inline content limit is 5 MB.
+  must_include:
+  - 1,?000
+  model_answer: Each request can include at most 1,000 examples, with inline content limited to 5 MB [1].
+  source_chunks:
+  - 33274
+- id: pr-pp-0279
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: If my private app is reached by its numeric address but its encrypted-connection credential lists a domain, what
+    name should I configure for verification?
+  evidence:
+  - If the resource is reached by IP address but presents a certificate for a name, set tlsServerName to that name.
+  must_include:
+  - tlsServerName
+  model_answer: Set tlsServerName to the name the certificate is issued for, without a port [1].
+  source_chunks:
+  - 16124
+- id: pr-ms-0284
+  kind: multi_section
+  document: bedrock-ug
+  split: teach
+  question: How can I check content with a guardrail independently of any model, and which languages does the Classic safeguard
+    tier support?
+  evidence:
+  - To evaluate content without invoking a model, use the ApplyGuardrail operation.
+  - Provides established guardrails functionality supporting English, French, and Spanish languages.
+  must_include:
+  - ApplyGuardrail
+  - French
+  - Spanish
+  model_answer: Use the ApplyGuardrail operation to evaluate content without invoking a model [1]. The Classic tier supports
+    English, French, and Spanish [2].
+  source_chunks:
+  - 13776
+  - 13778
+- id: pr-pp-0285
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: If I only hand over the questions my users asked in the past to train a smaller copy, where do the answers used
+    for training come from?
+  evidence:
+  - If you choose to have Amazon Bedrock use only the prompts from the invocation logs, then Amazon Bedrock uses the prompts
+    to generate responses from the teacher model.
+  must_include:
+  - teacher
+  model_answer: Amazon Bedrock uses the prompts to generate responses from the teacher model and uses those responses to fine-tune
+    the student model [1].
+  source_chunks:
+  - 13019
+- id: pr-un-0288
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What is the maximum number of placeholders allowed in a single LLM-as-a-judge evaluator instruction?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 32886
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (number of )?placeholders; up
+    to \d+ placeholders'
+- id: pr-pp-0290
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: Can I attach a permissions document directly to my content safety filter to say which people may use it?
+  evidence:
+  - You can attach a resource-based policy (RBP) to Guardrails resources (guardrail or guardrail inference profile).
+  must_include:
+  - resource-based
+  model_answer: Yes, you can attach a resource-based policy to a guardrail or guardrail inference profile to grant IAM principals
+    specific actions [1].
+  source_chunks:
+  - 13828
+- id: pr-pp-0291
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: What kind of login details do I get when I take on a borrowed set of permissions instead of my own user?
+  evidence:
+  - An IAM role is an identity with specific permissions that provides temporary credentials.
+  must_include:
+  - temporar
+  model_answer: An IAM role provides temporary credentials [1].
+  source_chunks:
+  - 13521
+- id: pr-ms-0292
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Does IAM principal cost attribution include AgentCore Runtime compute cost, and does it work for agents built
+    with LangChain?
+  evidence:
+  - AgentCore Runtime compute bills under a separate service, Amazon Bedrock AgentCore, which IAM principal attribution does
+    not cover.
+  - Whether your agents use Strands, LangChain, CrewAI, or raw boto3, if the call goes through Bedrock’s bedrock-runtime API
+    (InvokeModel, Converse, ChatCompletions), the IAM role is recorded in billing.
+  must_include:
+  - not|no
+  - LangChain|framework
+  model_answer: No, runtime compute bills separately under Amazon Bedrock AgentCore and is not covered [1]. Yes, it works
+    with LangChain as long as calls go through the bedrock-runtime API [2].
+  source_chunks:
+  - 31957
+  - 31958
+- id: pr-xl-0294
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: En una política de Automated Reasoning, ¿qué debo usar para modelar estados que pueden coexistir, como ser veterano
+    y profesor a la vez?
+  evidence:
+  - When modeling states that can co-exist, use separate boolean variables instead of a single enum.
+  must_include:
+  - bool
+  model_answer: Debe usar variables booleanas separadas en lugar de un único enum [1].
+  source_chunks:
+  - 14037
+- id: pr-xl-0295
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿En qué lenguaje se escriben las políticas de Policy in AgentCore y siguen funcionando mis políticas Cedar existentes?
+  evidence:
+  - Every valid Cedar policy is also a valid Dogwood policy, so policies you already wrote in Cedar keep working without changes,
+    and Cedar is fully supported.
+  must_include:
+  - Dogwood
+  model_answer: Se escriben en Dogwood, y toda política Cedar válida también es válida en Dogwood, así que sus políticas Cedar
+    siguen funcionando sin cambios [1].
+  source_chunks:
+  - 32365
+- id: pr-un-0298
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: What numeric score from 0 to 1 does the Claude 3.5 Sonnet v2 faithfulness judge assign to the answer "most is
+    faithful"?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 17122
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: most is faithful[^\n]{0,40}0\.75; most
+    is faithful\s*=\s*0'
+- id: pr-et-0300
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: What is the default value of aspect_ratio for Stable Diffusion 3.5 Large text-to-image requests?
+  evidence:
+  - 'aspect_ratio (string) – Controls the aspect ratio of the generated image. Valid for text-to-image requests only. Enum:
+    16:9, 1:1, 21:9, 2:3, 3:2, 4:5, 5:4, 9:16, 9:21. Default 1:1.'
+  must_include:
+  - '1:1'
+  model_answer: The aspect_ratio parameter defaults to 1:1 and is valid for text-to-image requests only [1].
+  source_chunks:
+  - 20649
+- id: pr-et-0301
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: What does an OAUTH2 Dropbox data source crawl if I omit filterConfiguration?
+  evidence:
+  - The filterConfiguration field is optional. Without filters, a TEAM_ADMIN data source crawls every member's folders, including
+    folders shared with them, and every team folder. An OAUTH2 data source crawls the user's whole Dropbox.
+  must_include:
+  - whole Dropbox|entire Dropbox
+  model_answer: Without filterConfiguration, an OAUTH2 data source crawls the user's whole Dropbox [1].
+  source_chunks:
+  - 15703
+- id: pr-xl-0302
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Qué solicitud debo enviar para listar la información de mis agentes en Amazon Bedrock y a qué endpoint?
+  evidence:
+  - To list information about your agents, send a ListAgents request with an Agents for Amazon Bedrock build-time endpoint.
+  must_include:
+  - ListAgents
+  - build-time
+  model_answer: Debe enviar una solicitud ListAgents a un endpoint build-time de Agents for Amazon Bedrock [1].
+  source_chunks:
+  - 19001
+- id: pr-pp-0307
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When opening a live terminal socket connection, which resource's identifier goes into the address path, and does
+    it need special encoding?
+  evidence:
+  - Use the harness ARN, not the ARN of its managed Runtime. URL-encode the complete harness ARN before putting it in the
+    path.
+  must_include:
+  - harness
+  - encod
+  model_answer: Use the harness ARN (not the managed Runtime's ARN), and URL-encode the complete harness ARN before placing
+    it in the path [1].
+  source_chunks:
+  - 27634
+- id: pr-ms-0313
+  kind: multi_section
+  document: bedrock-ug
+  split: validation
+  question: If I enter test values for prompt variables in the console and save, are they kept, and which API field selects
+    a specific prompt version when retrieving prompt details?
+  evidence:
+  - These test values are temporary and aren't saved if you save your prompt.
+  - To get information about a specific version of the prompt, specify DRAFT or the version number in the promptVersion field.
+  must_include:
+  - not saved|aren't saved|are not
+  - promptVersion
+  model_answer: No, test values for variables are temporary and are not saved when you save the prompt [1]. To get a specific
+    version, set the promptVersion field to DRAFT or the version number in a GetPrompt request [2].
+  source_chunks:
+  - 18883
+  - 18881
+- id: pr-un-0315
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: How many document permission checks per second can real-time access verification for a OneDrive data source perform
+    before being throttled?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 15846
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: permission checks per second; verification
+    requests per second'
+- id: pr-un-0317
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What is the default retention period of the aws/spans log group that CloudWatch creates for split telemetry?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 32570
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: aws/spans log group is retained for; default
+    retention (period )?(of|for) the aws/spans'
+- id: pr-pp-0319
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Where should my shopping assistant's code take the shopper's identity from when it makes purchase calls?
+  evidence:
+  - Set the X-Amzn-Bedrock-AgentCore-Payments-User-Id header in your tool code from the signed-in buyer’s session, not from
+    model output.
+  must_include:
+  - session
+  - User-Id|UserId
+  model_answer: Set the X-Amzn-Bedrock-AgentCore-Payments-User-Id header in your tool code from the signed-in buyer’s session,
+    not from model output [1].
+  source_chunks:
+  - 30944
+- id: pr-un-0320
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: validation
+  question: On what date did GPT-6 Luna become available in the ap-southeast-6 (New Zealand) Region?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 12124
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: GPT-6 Luna (became|is now) available;
+    Luna.{0,40}launch(ed)? (on|in) '
+- id: pr-pp-0321
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: How can I make sure each user conversation with my hosted agent only sees its own files in my storage bucket when
+    attaching that bucket as a folder?
+  evidence:
+  - To write under that prefix through a mount, pass --prefix sessions/<runtimeSessionId>/ to mount-s3 so the mount root maps
+    to the session’s own prefix, rather than mounting the whole bucket at the root as the earlier example does.
+  must_include:
+  - --prefix
+  model_answer: Store each session's objects under a prefix such as sessions/<runtimeSessionId>/ and pass --prefix sessions/<runtimeSessionId>/
+    to mount-s3 so the mount root maps to that session's own prefix [1].
+  source_chunks:
+  - 28453
+- id: pr-et-0323
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What should I associate with the Resource Gateway I create via CreateResourceGateway?
+  evidence:
+  - Create a Resource Gateway in your VPC using the VPC Lattice console or the CreateResourceGateway API. Associate it with
+    the subnets and security groups that have access to your private resource.
+  must_include:
+  - subnet
+  - security group
+  model_answer: Associate the Resource Gateway with the subnets and security groups that have access to your private resource
+    [1].
+  source_chunks:
+  - 35323
+- id: pr-et-0324
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: In a CreateGatewayTarget request for a third-party MCP connector, where do I put the connector ID?
+  evidence:
+  - In targetConfiguration, specify the connector ID under mcp.connector.source.
+  must_include:
+  - mcp.connector.source
+  model_answer: Specify the connector ID in targetConfiguration under mcp.connector.source [1].
+  source_chunks:
+  - 29446
+- id: pr-pp-0325
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: When the logic validator says an answer holds only in some situations, what should my app ask the person about?
+  evidence:
+  - satisfiable – The response is correct under some conditions but not all. The claimsFalseScenario shows the conditions
+    under which the response would be incorrect. Ask the user about those specific conditions.
+  must_include:
+  - claimsFalseScenario
+  model_answer: For a satisfiable finding, use the claimsFalseScenario, which shows the conditions under which the response
+    would be incorrect, and ask the user about those specific conditions [1].
+  source_chunks:
+  - 14190
+- id: pr-pp-0327
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: How many sample inputs does each ready-made test collection contain when I run a hands-off scoring run on a foundation
+    model?
+  evidence:
+  - We have randomly down sampled each open-source dataset to include only 100 prompts.
+  must_include:
+  - '100'
+  model_answer: Each built-in dataset was randomly down sampled to include only 100 prompts [1].
+  source_chunks:
+  - 16817
+- id: pr-pp-0328
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Which processor type do hosted agents run on unless I pick otherwise, so I know which compiled packages to fetch?
+  evidence:
+  - By default, agent runtimes use the arm64 architecture.
+  must_include:
+  - arm64
+  model_answer: By default, agent runtimes use the arm64 architecture, so you download aarch64-manylinux2014 wheels [1].
+  source_chunks:
+  - 28022
+- id: pr-ms-0330
+  kind: multi_section
+  document: bedrock-ug
+  split: teach
+  question: When importing a SageMaker-trained Nova model into Bedrock, which Region must I use, and which API do I call to
+    track the new model's status?
+  evidence:
+  - To track the status of the new model, you use the GetCustomModel API operation.
+  - You must use the US East (N. Virginia) region.
+  must_include:
+  - GetCustomModel
+  - N\. Virginia|us-east-1
+  model_answer: You must perform the import in the US East (N. Virginia) Region [2]. You track the new model's status with
+    the GetCustomModel API operation [1].
+  source_chunks:
+  - 13259
+  - 13257
+- id: pr-pp-0331
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: When my document search store uses a model that turns images and video into vectors, when does it call that model
+    right away versus in the background?
+  evidence:
+  - It uses synchronous invocation when you submit a query, and asynchronous invocation when it ingests your content.
+  must_include:
+  - synchronous
+  - asynchronous
+  model_answer: It calls the model synchronously when you submit a query and asynchronously when it ingests your content [1].
+  source_chunks:
+  - 16256
+- id: pr-pp-0332
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: How are the identities of AI assistants represented under the hood in the AWS service that handles their logins
+    and secrets?
+  evidence:
+  - Agent identities are implemented as workload identities with specialized attributes that enable agent-specific capabilities
+    while helping to maintain compatibility with industry-standard workload identity patterns.
+  must_include:
+  - workload identit
+  model_answer: Agent identities are implemented as workload identities with specialized attributes that enable agent-specific
+    capabilities [1].
+  source_chunks:
+  - 30355
+- id: pr-pp-0333
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: If I sign up some of my accounts for the early trial of the special safety programs, will their prompts and outputs
+    still be discarded right away?
+  evidence:
+  - 'Joining the preview turns zero data retention (ZDR) off for the accounts or projects you add, so their content is retained:
+    in your own Amazon S3 bucket with EFS, or in Amazon-managed storage with EDC. Your other accounts keep ZDR.'
+  must_include:
+  - no|off|retain
+  model_answer: No, joining the preview turns zero data retention off for the added accounts, so their content is retained
+    (in your S3 bucket with EFS or Amazon-managed storage with EDC), while your other accounts keep ZDR [1].
+  source_chunks:
+  - 12254
+- id: pr-pp-0336
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: How many of my own placeholder names can I register for organizing an agent's stored recollections, and how long
+    can each name be?
+  evidence:
+  - You can define up to 5 namespace keys per memory resource, and up to 5 custom variables per namespaceTemplate.
+  must_include:
+  - '5'
+  - '32'
+  model_answer: You can define up to 5 namespace keys per memory resource [1]. Each key can be at most 32 characters long
+    [1].
+  source_chunks:
+  - 28955
+- id: pr-un-0339
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: validation
+  question: How many API requests per minute does the Dropbox connector make against the Dropbox API during a knowledge base
+    sync?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 15686
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: Dropbox[^.]{0,80}requests per minute;
+    Dropbox API rate limit'
+- id: pr-pp-0341
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: If I upload a spreadsheet file and don't say which columns to keep or skip as extra descriptive info, what happens
+    to the other columns?
+  evidence:
+  - If no inclusion/exclusion fields are provided, all columns are treated as metadata columns, except the content column.
+  must_include:
+  - metadata
+  model_answer: All columns except the content column are treated as metadata [1].
+  source_chunks:
+  - 15450
+- id: pr-pp-0343
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When letting my tool proxy search a hosted document store via a streaming agent-style lookup, which resource should
+    that permission be granted on?
+  evidence:
+  - bedrock:AgenticRetrieveStream — for the AgenticRetrieveStream tool. This action is not scoped to a managed knowledge base
+    resource, so grant it on *.
+  must_include:
+  - \*
+  - AgenticRetrieveStream
+  model_answer: The bedrock:AgenticRetrieveStream action is not scoped to a managed knowledge base resource, so you grant
+    it on * [1].
+  source_chunks:
+  - 29740
+- id: pr-ms-0346
+  kind: multi_section
+  document: bedrock-ug
+  split: validation
+  question: Which value of the service_tier parameter do I set to use reserved capacity, and what is the minimum input tokens-per-minute
+    I must reserve for that tier?
+  evidence:
+  - To access the service tier capability, you can set the "service_tier" optional parameter to "reserved", "priority", "default",
+    or "flex" while calling the Amazon Bedrock runtime API.
+  - '• Minimum input tokens-per-minute (TPM): 100,000'
+  must_include:
+  - reserved
+  - 100,000|100000|100 000
+  model_answer: Set the service_tier parameter to "reserved" when calling the Amazon Bedrock runtime API [1]. The Reserved
+    tier requires a minimum of 100,000 input tokens-per-minute [2].
+  source_chunks:
+  - 14536
+  - 14531
+- id: pr-pp-0347
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When my server asks the connected app to generate text and suggests which AI to use, is the app obliged to follow
+    that suggestion?
+  evidence:
+  - The client has full control over which model to use and how to handle the request. The server’s modelPreferences are hints,
+    not requirements.
+  must_include:
+  - no|not|hint
+  model_answer: No, the client has full control over which model to use; the server's modelPreferences are only hints, not
+    requirements [1].
+  source_chunks:
+  - 29969
+- id: pr-un-0352
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: What is the maximum total size of model files that a single custom model import job can read from Amazon S3?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 13060
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum total size of model files; model
+    files? (can|must) not exceed'
+- id: pr-un-0361
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: What is the maximum number of aliases I can create for a single Bedrock agent?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 18956
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: aliases per agent: \d+; maximum of \d+
+    aliases'
+- id: pr-pp-0362
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: My vector search store isn't reachable from the public internet. What change do I have to make so the AI retrieval
+    feature can reach it?
+  evidence:
+  - To allow an Amazon Bedrock knowledge base to access a private OpenSearch Serverless collection, you must edit the network
+    access policy for the OpenSearch Serverless collection to allow Amazon Bedrock as a source service.
+  must_include:
+  - network access policy
+  - source service
+  model_answer: You must edit the collection's network access policy to allow Amazon Bedrock as a source service [1].
+  source_chunks:
+  - 16442
+- id: pr-xl-0369
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Qué resultado devuelven las comprobaciones de Automated Reasoning si una política contiene la afirmación sin
+    condición eligibleForParentalLeave y la entrada dice que el usuario no es elegible?
+  evidence:
+  - Any input that says the user is not eligible would return IMPOSSIBLE because it contradicts this axiom.
+  must_include:
+  - IMPOSSIBLE
+  model_answer: Devuelve IMPOSSIBLE, porque la afirmación sin condición crea un axioma que siempre es verdadero y la entrada
+    lo contradice [1].
+  source_chunks:
+  - 14034
+- id: pr-pp-0370
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When I add an entry describing a tool server or an assistant to our company's catalog, does the service check
+    that its description is correctly formed before others can see it?
+  evidence:
+  - For MCP Server and Agent records, AWS Agent Registry validates your definitions against the MCP and A2A protocol schemas
+    respectively, ensuring correctness before records are published.
+  must_include:
+  - 'yes'
+  - A2A
+  model_answer: Yes, AWS Agent Registry validates MCP Server records against the MCP schema and Agent records against the
+    A2A protocol schema before they are published [1].
+  source_chunks:
+  - 33799
+- id: pr-et-0372
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: Which model ID should I use for GPT-6.1 Sol on bedrock-runtime?
+  evidence:
+  - Use openai.gpt-6.1-sol on Mantle and us.openai.gpt-6.1-sol on Runtime.
+  must_include:
+  - us\.openai\.gpt-6\.1-sol
+  model_answer: On bedrock-runtime use us.openai.gpt-6.1-sol, via US geographic cross-Region inference [1].
+  source_chunks:
+  - 20614
+- id: pr-un-0375
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum number of file system mounts I can attach to a single AgentCore Browser session?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 31699
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (number of )?(file system )?mounts;
+    up to \d+ mount'
+- id: pr-et-0376
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: Does botocore's total_max_attempts setting count the initial request?
+  evidence:
+  - 'Retry-setting names differ: botocore''s total_max_attempts includes the initial request, while the OpenAI and Anthropic
+    SDKs'' max_retries counts only retries.'
+  must_include:
+  - yes|includes
+  model_answer: Yes, total_max_attempts includes the initial request, unlike max_retries in the OpenAI and Anthropic SDKs,
+    which counts only retries [1].
+  source_chunks:
+  - 14812
+- id: pr-pp-0377
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: My Microsoft account requires a second login factor; which sign-in approach should I use to get the long-lived
+    token the OneDrive link needs?
+  evidence:
+  - The procedure below uses the OAuth 2.0 authorization code flow with a localhost redirect, which works for users with multi-factor
+    authentication (MFA).
+  must_include:
+  - authorization code
+  model_answer: Use the OAuth 2.0 authorization code flow with a localhost redirect, which works for users with multi-factor
+    authentication [1].
+  source_chunks:
+  - 15815
+- id: pr-ms-0383
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Which condition key restricts subnets for AgentCore resources, and which set operator should be paired with StringNotEquals
+    to allow only approved subnets?
+  evidence:
+  - To enforce that users use only specific approved subnets and security groups, use the ForAnyValue set operator with StringNotEquals
+    .
+  - bedrock-agentcore:subnets – Allow or deny one or more subnets.
+  must_include:
+  - ForAnyValue
+  - bedrock-agentcore:subnets
+  model_answer: Use the ForAnyValue set operator with StringNotEquals to deny requests with unapproved values [1]. The key
+    for subnets is bedrock-agentcore:subnets [2].
+  source_chunks:
+  - 35396
+  - 35393
+- id: pr-pp-0385
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: When I look at the record of one request my assistant handled, what details about the helper functions it called
+    will I see?
+  evidence:
+  - • Tool invocations with input/output parameters and execution times
+  must_include:
+  - input
+  - output
+  - execution time
+  model_answer: For each tool call, the record shows its input and output parameters and its execution times [1].
+  source_chunks:
+  - 31840
+- id: pr-xl-0386
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Cuándo se lanzó el modelo Stable Image Style Guide de Stability AI en Amazon Bedrock?
+  evidence:
+  - 'Model launch date: Oct 2024 EOL no sooner than: Oct 2025 Legacy period: at least 6 months'
+  must_include:
+  - '2024'
+  model_answer: El modelo Stable Image Style Guide se lanzó en octubre de 2024 (Oct 2024) [1].
+  source_chunks:
+  - 11708
+- id: pr-et-0387
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What does the optional time_of_last_update field in the /ping response contain, and when should it be set?
+  evidence:
+  - • time_of_last_update (optional) — Unix timestamp in seconds of when the status last changed. Set it only on an actual
+    status change, not on every ping.
+  must_include:
+  - Unix timestamp
+  - status change
+  model_answer: It is a Unix timestamp in seconds of when the status last changed, and you should set it only on an actual
+    status change, not on every ping [1].
+  source_chunks:
+  - 28476
+- id: pr-et-0388
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: In the example, what access does the policy on the IAM role AgentBRole allow?
+  evidence:
+  - 3. Create IAM role AgentBRole with a policy that allows access only to Provider Y
+  must_include:
+  - Provider Y
+  model_answer: AgentBRole has a policy that allows access only to Provider Y [1].
+  source_chunks:
+  - 30589
+- id: pr-ms-0390
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Which authorizer types can a PaymentManager use, and what happens if a step fails in create_payment_manager_with_connector?
+  evidence:
+  - Each PaymentManager has a name, an authorizer configuration that controls how agents authenticate to the data plane (AWS_IAM
+    or CUSTOM_JWT), and an IAM role that the service assumes at runtime.
+  - If any step fails, the method automatically rolls back previously created resources.
+  must_include:
+  - CUSTOM_JWT
+  - roll
+  model_answer: A PaymentManager's authorizer can be AWS_IAM or CUSTOM_JWT [1]. If any step fails, create_payment_manager_with_connector
+    automatically rolls back the previously created resources [2].
+  source_chunks:
+  - 30819
+  - 35119
+- id: pr-ms-0393
+  kind: multi_section
+  document: bedrock-ug
+  split: validation
+  question: In the condition node example flow, which input does the Flow input node connect to besides marketPrice and type,
+    and where can I find a template for a flow that uses conditions?
+  evidence:
+  - a. Drag a connection from the output node of the Flow input node to the retailPrice input in the condition node.
+  - You access the templates from the Amazon Bedrock Flows Samples GitHub repository.
+  must_include:
+  - retailPrice
+  - GitHub
+  model_answer: The Flow input node's output is also connected to the retailPrice input in the condition node [1]. Templates,
+    including ones using conditions, are in the Amazon Bedrock Flows Samples GitHub repository [2].
+  source_chunks:
+  - 19566
+  - 19569
+- id: pr-et-0399
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What should I do with the callbackUrl returned by CreateOauth2CredentialProvider for Zoom?
+  evidence:
+  - Return to the Zoom developer console and add the unique callback URL to your OAuth2 application’s redirect URI list.
+  must_include:
+  - redirect
+  model_answer: Add the callbackUrl to your Zoom OAuth2 application's redirect URI list in the Zoom developer console [1].
+  source_chunks:
+  - 30720
+- id: pr-pp-0400
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: If my agent quality scoring setup returns nothing, what details must I give my coding helper so it can troubleshoot?
+  evidence:
+  - You load it into your assistant, provide your AWS Region, deployment type, and optionally a session ID, and the assistant
+    walks you through a step-by-step diagnosis.
+  must_include:
+  - Region
+  - deployment type
+  model_answer: You provide your AWS Region and deployment type, and optionally a session ID, after loading the diagnostic
+    skill into the assistant [1].
+  source_chunks:
+  - 33403
+- id: pr-ms-0402
+  kind: multi_section
+  document: bedrock-ug
+  split: validation
+  question: In a multi-turn flow conversation, what completionReason value tells me the flow needs more user input, and what
+    value appears when the flow finishes with its final response?
+  evidence:
+  - If the value of completionReason in the FlowCompletionEvent event is INPUT_REQUIRED, the flow need more information before
+    it can continue.
+  - The flow also emits a FlowCompletionEvent event. The value of completionReason is SUCCESS.
+  must_include:
+  - INPUT_REQUIRED
+  - SUCCESS
+  model_answer: A completionReason of INPUT_REQUIRED means the flow needs more information before continuing [1]. When the
+    flow ends, it emits a FlowOutputEvent and a FlowCompletionEvent with completionReason SUCCESS [2].
+  source_chunks:
+  - 19617
+  - 19619
+- id: pr-et-0404
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What path pattern does /{targetName}/{path} represent for HTTP passthrough targets?
+  evidence:
+  - Use path-based routing (/{targetName}/{path}) to reach multiple external services through a single gateway.
+  must_include:
+  - path-based routing|multiple external services
+  model_answer: It is path-based routing that lets you reach multiple external services through a single gateway [1].
+  source_chunks:
+  - 29475
+- id: pr-xl-0406
+  kind: cross_lingual
+  document: bedrock-ug
+  split: teach
+  question: ¿Cuándo estuvo disponible Amazon Bedrock en la región de Europa (Fráncfort)?
+  evidence:
+  - Region expansion Amazon Bedrock is now available in Europe (Frankfur t) (eu-central-1).
+  must_include:
+  - '19'
+  - '2023'
+  model_answer: Amazon Bedrock estuvo disponible en Europa (Fráncfort, eu-central-1) el 19 de octubre de 2023 [1].
+  source_chunks:
+  - 21144
+- id: pr-et-0408
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: Can I call InvokeModelWithBidirectionalStream using an Amazon Bedrock API key?
+  evidence:
+  - InvokeModelWithBidirectionalStream cannot be used with Amazon Bedrock API keys and requires standard AWS credential-based
+    authentication, reflecting its more complex session lifecycle compared to other Bedrock Runtime operations.
+  must_include:
+  - no|cannot
+  - credential
+  model_answer: No, InvokeModelWithBidirectionalStream cannot be used with Bedrock API keys and requires standard AWS credential-based
+    authentication [1].
+  source_chunks:
+  - 12014
+- id: pr-pp-0409
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: If I want Claude to gain or lose functions partway through a chat, why shouldn't I just resend the whole list
+    of functions each turn?
+  evidence:
+  - 'Supported models add and remove tools mid-conversation through tool_addition and tool_removal content blocks on role:
+    "system" messages, instead of re-sending the full top-level tools array (which would invalidate the prompt cache).'
+  must_include:
+  - cache
+  model_answer: Re-sending the full top-level tools array would invalidate the prompt cache, so supported models instead use
+    tool_addition and tool_removal blocks on system messages [1].
+  source_chunks:
+  - 12722
+- id: pr-pp-0417
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: While my trained model is being duplicated into another geography, what state will the console show, and what
+    does it show once it's done?
+  evidence:
+  - 4. If a model is still being copied, the Status is Copying. If it's finished and ready for use, the Status is Completed.
+  must_include:
+  - Copying
+  - Completed
+  model_answer: While the copy is in progress the status shows Copying, and once it is finished and ready for use it shows
+    Completed [1].
+  source_chunks:
+  - 13332
+- id: pr-et-0419
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Which inference settings can I optionally pass with bedrockEvaluatorModelConfig?
+  evidence:
+  - Specify the modelId and, optionally, an inferenceConfig with maxTokens, temperature, topP, and stopSequences.
+  must_include:
+  - maxTokens
+  - temperature
+  - topP
+  model_answer: You specify the modelId and can optionally include an inferenceConfig with maxTokens, temperature, topP, and
+    stopSequences [1].
+  source_chunks:
+  - 32885
+- id: pr-et-0421
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: What does the UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER PII type identify, and how many digits does it have?
+  evidence:
+  - A UK Unique Taxpayer Reference (UTR) is a 10-digit number that identifies a taxpayer or a business.
+  must_include:
+  - '10'
+  model_answer: It is a UK Unique Taxpayer Reference (UTR), a 10-digit number that identifies a taxpayer or a business [1].
+  source_chunks:
+  - 13911
+- id: pr-un-0425
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: validation
+  question: What is the maximum context window in tokens for GPT-6.2 Astra on Amazon Bedrock?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 11197
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: GPT-6\.2 Astra[^.]{0,80}context window
+    of'
+- id: pr-ms-0426
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When screening a claims assistant runtime prompt with a guardrail policy, do I need a JSONPath, and what happens
+    if I combine a $-path with a bare context.input field under suppressOutput?
+  evidence:
+  - The runtime target’s prompt is a scalar string, so a bare context.input.prompt field path works and no JSONPath is needed.
+  - Do not mix a $-path and a bare context.input.* field in the same guardrail call under suppressOutput.
+  must_include:
+  - no JSONPath|not need|isn't needed|not needed
+  - reject
+  model_answer: No JSONPath is needed because the runtime prompt is a scalar string, so a bare context.input.prompt path works
+    [1]. Mixing a $-path with a bare context.input.* field under suppressOutput causes the call to be rejected immediately
+    because the paths are on different sides [2].
+  source_chunks:
+  - 32451
+  - 32449
+- id: pr-pp-0428
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: If I only want to compare two different instructions given to my bot while keeping the same code, which experiment
+    setup should I pick?
+  evidence:
+  - Use when the change is purely configuration (system prompt, model ID, or tool descriptions). Both variants run on the
+    same AgentCore Runtime with different configuration bundle versions.
+  must_include:
+  - configuration bundle
+  model_answer: Use configuration bundle variants, where both variants run on the same AgentCore Runtime with different configuration
+    bundle versions [1].
+  source_chunks:
+  - 33628
+- id: pr-un-0429
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: How long do MMDS-issued execution role credentials in an AgentCore Runtime microVM stay valid before they are
+    rotated?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 28685
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: MMDS[^.]{0,80}credentials? (expire|are
+    rotated|rotate)'
+- id: pr-pp-0430
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: If my terminal connection drops and I come back later, how much of what was printed while I was away will I get
+    to see?
+  evidence:
+  - The shell process continues running while the connection is detached. On reconnection, the service replays up to 256 KB
+    of buffered output.
+  must_include:
+  - '256'
+  model_answer: On reconnecting, the service replays up to 256 KB of buffered output produced while you were detached [1].
+  source_chunks:
+  - 27642
+- id: pr-et-0434
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which details does each CloudTrail record of an InvokeAgentRuntimeCommand call contain?
+  evidence:
+  - Each record includes caller identity, timestamp, source IP address, and response status.
+  must_include:
+  - identity
+  - timestamp
+  - IP
+  model_answer: Each CloudTrail record includes the caller identity, timestamp, source IP address, and response status [1].
+  source_chunks:
+  - 28692
+- id: pr-et-0435
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: Should I parse the explanation field in stop_details programmatically?
+  evidence:
+  - Human-readable explanation of the restriction. Not guaranteed to be stable across requests — do not parse programmatically.
+  must_include:
+  - no|not
+  model_answer: No, explanation is a human-readable text that is not guaranteed to be stable across requests, so you should
+    not parse it programmatically [1].
+  source_chunks:
+  - 20458
+- id: pr-pp-0437
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: My agent calls a tool hosted behind a serverless function web address protected by AWS sign-in; what rights must
+    its role have?
+  evidence:
+  - Callers of these URLs need both lambda:InvokeFunctionUrl and lambda:InvokeFunction.
+  must_include:
+  - InvokeFunctionUrl
+  - lambda:InvokeFunction\b
+  model_answer: The execution role needs both lambda:InvokeFunctionUrl and lambda:InvokeFunction permissions [1].
+  source_chunks:
+  - 27728
+- id: pr-un-0440
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What is the maximum value I can set for --default-spend-limit on a Payment Manager?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 30977
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (default )?spend limit; spend
+    limit cannot exceed'
+- id: pr-xl-0442
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿Qué tipo de error devuelve el gateway de AgentCore si el certificado del servidor de destino está caducado o
+    no fue emitido por la CA privada configurada?
+  evidence:
+  - The gateway returns a client-side configuration error, not a service fault.
+  must_include:
+  - client|cliente
+  - configura
+  model_answer: El handshake TLS falla y el gateway devuelve un error de configuración del lado del cliente (client-side configuration
+    error), no un fallo del servicio [1].
+  source_chunks:
+  - 35300
+- id: pr-et-0449
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: Under which CloudWatch namespace do I find the metrics published for my Bedrock agents?
+  evidence:
+  - The namespace for agent metrics in CloudWatch is AWS/Bedrock/Agents.
+  must_include:
+  - AWS/Bedrock/Agents
+  model_answer: Agent metrics are published in the CloudWatch namespace AWS/Bedrock/Agents [1].
+  source_chunks:
+  - 14438
+- id: pr-xl-0451
+  kind: cross_lingual
+  document: bedrock-agentcore-dg
+  split: teach
+  question: ¿El harness valida o filtra los parámetros additionalParams que se pasan en el campo model de InvokeHarness?
+  evidence:
+  - These parameters are passed through to the underlying model provider unchanged. The harness does not validate, filter,
+    or restrict these parameters.
+  must_include:
+  - 'no'
+  model_answer: No, el harness no valida, filtra ni restringe additionalParams; se pasan sin cambios al proveedor del modelo
+    [1].
+  source_chunks:
+  - 27693
+- id: pr-ms-0455
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: When calling a runtime session endpoint, what payload hash do I sign with SigV4 if I omit X-Amz-Content-Sha256,
+    and which header carries the token if the runtime uses an OAuth authorizer instead?
+  evidence:
+  - If you omit the header, use the SHA-256 hash of an empty payload, even when the application request has a body.
+  - For a runtime configured with an inbound OAuth authorizer, send a valid bearer token in the Authorization header.
+  must_include:
+  - empty payload
+  - Authorization
+  model_answer: Without the header you sign using the SHA-256 hash of an empty payload [1]. With an OAuth authorizer you send
+    a bearer token in the Authorization header [2].
+  source_chunks:
+  - 28610
+  - 28612
+- id: pr-et-0456
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: Which class from langgraph_checkpoint_aws.saver lets a LangGraph app store its checkpoints in Bedrock sessions?
+  evidence:
+  - For applications built on LangGraph, you can use the BedrockSessionSaver class from the langgraph_checkpoint_aws.saver
+    library.
+  must_include:
+  - BedrockSessionSaver
+  model_answer: Use the BedrockSessionSaver class, a custom implementation of the LangGraph CheckpointSaver [1].
+  source_chunks:
+  - 19636
+- id: pr-pp-0457
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: When registering my file-storage app for the agent's sign-in flow, what should I pick for letting browser or mobile
+    apps sign in without a secret?
+  evidence:
+  - 8. In the same section choose the dropdown below Allow public clients (Implicit Grant & PKCE) and choose Disallow in the
+    options.
+  must_include:
+  - Disallow
+  model_answer: Under the option for allowing public clients (Implicit Grant & PKCE), choose Disallow [1].
+  source_chunks:
+  - 30626
+- id: pr-un-0459
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: What is the maximum number of characters allowed for the vector index name when setting up a knowledge base vector
+    store?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 16275
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: vector index name (must|can) (be|contain)
+    (at most|up to|no more than) \d+; index name.{0,40}maximum (of )?\d+ characters'
+- id: pr-un-0462
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: How long is the outbound OAuth 2.0 access token valid by default in the first authenticated agent tutorial?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 30386
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: access token (is valid|expires) (for|after)
+    \d+; token lifetime of \d+'
+- id: pr-ms-0463
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: In the environment-python-bma template project, which bedrock-mantle actions does the execution role allow, and
+    what idle timeout does the Runtime get?
+  evidence:
+  - Allows bedrock-mantle:RegisterEnvironment and bedrock-mantle:ConnectEnvironment.
+  - A 30 minute idle timeout and an 8 hour maximum lifetime.
+  must_include:
+  - RegisterEnvironment
+  - ConnectEnvironment
+  - '30'
+  model_answer: The execution role policy allows bedrock-mantle:RegisterEnvironment and bedrock-mantle:ConnectEnvironment
+    [1]. The template sets a 30 minute idle timeout [2].
+  source_chunks:
+  - 28135
+  - 28133
+- id: pr-ms-0464
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: In the temporal policy examples, how long is the cool-down between disbursements, and how recent must an approval
+    be to allow a payout?
+  evidence:
+  - 'Intent: Prevent the same action from repeating within a minute of completing.'
+  - 'Here that reads: an approval completed within the last hour, and no disbursement has completed since it.'
+  must_include:
+  - minute
+  - hour
+  model_answer: The cool-down forbids repeating the action within a minute of completing it [1]. A payout requires an approval
+    completed within the last hour with no disbursement since [2].
+  source_chunks:
+  - 32492
+  - 32489
+- id: pr-un-0468
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: How many model copy jobs can run concurrently per account when copying a customized model to another Region?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 13326
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: concurrent model copy jobs; model copy
+    jobs per account'
+- id: pr-pp-0469
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: When turning a long policy manual into logic with help from a chatbot, how can I see where each resulting condition
+    originated and whether it was guessed?
+  evidence:
+  - This approach produces richer output that helps you audit which parts of the document each rule came from, how confident
+    the extraction is, and which rules are inferred rather than directly stated.
+  must_include:
+  - JSON
+  model_answer: Ask the LLM to extract the rules as structured JSON with metadata per rule, which shows the source part of
+    the document, extraction confidence, and whether each rule is inferred rather than directly stated [1].
+  source_chunks:
+  - 13993
+- id: pr-pp-0474
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: When the model searched its tool catalog on its own, should I send back a result for that automatic search call
+    in my follow-up request?
+  evidence:
+  - Don't return a tool_result for the srvtoolu_ ID. Amazon Bedrock rejects the request.
+  must_include:
+  - no|don't|do not|reject
+  model_answer: No, you must not return a tool_result for the srvtoolu_ ID, because Amazon Bedrock rejects such a request
+    [1].
+  source_chunks:
+  - 12712
+- id: pr-xl-0475
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Cuántos pares de prompt-respuesta necesito como mínimo en mis registros de invocación para que Amazon Bedrock
+    use esas respuestas en la destilación?
+  evidence:
+  - make sure that you have at least 100 prompt-response pairs generated from the model in your invocation logs that exactly
+    match with the teacher model you've chosen.
+  must_include:
+  - '100'
+  model_answer: Necesita al menos 100 pares de prompt-respuesta generados por el modelo que coincidan exactamente con el modelo
+    maestro elegido [1].
+  source_chunks:
+  - 13036
+- id: pr-et-0477
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: What is the maximum length of the negativeText field for Titan Image Generator text-to-image requests?
+  evidence:
+  - negativeText (Optional) – A text prompt to define what not to include in the image that is <= 512 characters.
+  must_include:
+  - '512'
+  model_answer: negativeText is optional and must be 512 characters or fewer [1].
+  source_chunks:
+  - 20374
+- id: pr-et-0480
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: How much downtime should I expect for the ProcessPayment API while rotating the Wallet secret?
+  evidence:
+  - Expect up to one minute of downtime for the ProcessPayment API while the Wallet secret rotates.
+  must_include:
+  - one minute|1 minute
+  model_answer: Expect up to one minute of downtime for ProcessPayment during Wallet secret rotation [1].
+  source_chunks:
+  - 31284
+- id: pr-un-0481
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: How many images per minute can Stable Image Outpaint generate by default in a single account?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 11806
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: [Oo]utpaint[^.]{0,80}per minute; [Oo]utpaint[^.]{0,80}images
+    per'
+- id: pr-et-0482
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the minimum version of openinference-instrumentation-openai-agents I should use with the evaluation service?
+  evidence:
+  - 'NOTE: Use version 1.5.0 or later. This is the earliest version tested with the evaluation service.'
+  must_include:
+  - 1\.5\.0
+  model_answer: Use version 1.5.0 or later, the earliest version tested with the evaluation service [1].
+  source_chunks:
+  - 32669
+- id: pr-et-0485
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which IAM permission do I need to call InvokeAgentRuntime?
+  evidence:
+  - To call InvokeAgentRuntime , you need bedrock-agentcore:InvokeAgentRuntime permissions.
+  must_include:
+  - bedrock-agentcore:InvokeAgentRuntime
+  model_answer: You need the bedrock-agentcore:InvokeAgentRuntime permission [1].
+  source_chunks:
+  - 28584
+- id: pr-et-0489
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: What is the default quota for Claude Opus 4.8 on bedrock-runtime, and does it have an RPM quota?
+  evidence:
+  - Default quotas for Claude Opus 4.8 are 20M input TPM and 4M output TPM on bedrock-mantle and 30M TPM on bedrock-runtime
+    for each supported region.
+  must_include:
+  - 30M
+  model_answer: Claude Opus 4.8 defaults to 30M TPM on bedrock-runtime in each supported region and has no RPM quota [1].
+  source_chunks:
+  - 10438
+- id: pr-et-0490
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which CloudWatch metric lets me monitor token use for long-term memory extraction in AgentCore Memory?
+  evidence:
+  - 'You can
+
+    monitor token use
+
+    through the Amazon
+
+    CloudWatch metric
+
+    named TokenCoun
+
+    t in the Bedrock-AgentCore
+
+    namespace.'
+  must_include:
+  - TokenCoun
+  model_answer: You monitor it with the TokenCount metric in the Bedrock-AgentCore namespace [1].
+  source_chunks:
+  - 35707
+- id: pr-ms-0491
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: For structured metadata on long-term memories, how many metadata keys can I index at most, and how should I populate
+    a key like ticket_id that must be exact?
+  evidence:
+  - Each indexed field consumes storage infrastructure capacity, and the 10-key limit reflects this.
+  - If a key must carry a specific, known value (like department or ticket_id), use STRICTLY_CONSISTENT extraction or supply
+    it via the Batch APIs.
+  must_include:
+  - '10'
+  - STRICTLY_CONSISTENT
+  model_answer: There is a 10-key limit on indexed fields [1]. For exact values like ticket_id, use STRICTLY_CONSISTENT extraction
+    or supply them via the Batch APIs [2].
+  source_chunks:
+  - 29069
+  - 29072
+- id: pr-pp-0493
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: Can I use the newer automatic conversation shrinking feature for Claude through the unified chat interface instead
+    of direct model calls?
+  evidence:
+  - It is supported on bedrock-runtime through InvokeModel, InvokeModelWithResponseStream, and CountTokens. It is not supported
+    by the Converse API.
+  must_include:
+  - no|not
+  model_answer: No, it is not supported by the Converse API; it works only through InvokeModel, InvokeModelWithResponseStream,
+    and CountTokens on bedrock-runtime [1].
+  source_chunks:
+  - 12571
+- id: pr-et-0494
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What UID/GID should I set on an access point for a non-root container used with AgentCore Runtime?
+  evidence:
+  - Set the UID/ GID to match the user your container process runs as (typically 1000:1000 for non-root containers, or 0:0
+    for root).
+  must_include:
+  - 1000:1000
+  model_answer: Set it to match your container user, typically 1000:1000 for non-root containers [1].
+  source_chunks:
+  - 28372
+- id: pr-ms-0495
+  kind: multi_section
+  document: bedrock-agentcore-dg
+  split: validation
+  question: In an AgentCore guardrail policy, how do I screen message contents nested in an array, and where should I take
+    the category names from?
+  evidence:
+  - 'Instead, write the content argument as a string literal beginning with $ , which Policy in AgentCore resolves as a JSONPath:'
+  - Bedrock Guardrails documents more sensitive-information types than Policy in AgentCore accepts, so take the category names
+    from Supported guardrails rather than from the Bedrock documentation.
+  must_include:
+  - JSONPath|\$
+  - Supported guardrails
+  model_answer: Write the content argument as a string literal starting with $, which is resolved as a JSONPath such as $.messages[*].content
+    [1]. Take category names from Supported guardrails rather than the Bedrock documentation [2].
+  source_chunks:
+  - 32447
+  - 32446
+- id: pr-pp-0498
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: After editing how my assistant's instructions are worded, what do I click so I can try the changes without leaving
+    the editing screen?
+  evidence:
+  - a. To remain in the same window so that you can dynamically update the prompt settings while testing your updated agent,
+    choose Save.
+  must_include:
+  - Save
+  model_answer: Choose Save to stay in the same window and keep updating the prompt settings while testing the agent [1].
+  source_chunks:
+  - 19215
+- id: pr-xl-0506
+  kind: cross_lingual
+  document: bedrock-ug
+  split: validation
+  question: ¿Cuántos hablantes como máximo puede etiquetar Bedrock Data Automation en una transcripción de audio y cómo se
+    etiqueta el primero?
+  evidence:
+  - This label appears within the response as "spk_" followed by a unique number for each speaker, up to 30 speakers. The
+    first speaker would be "spk_0", "spk_1" and so on.
+  must_include:
+  - '30'
+  - spk_0
+  model_answer: Se pueden etiquetar hasta 30 hablantes, y el primero aparece como "spk_0" [1].
+  source_chunks:
+  - 15151
+- id: pr-pp-0512
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Which network port must be opened outbound so my sandboxed Python environment can attach shared object-bucket
+    files?
+  evidence:
+  - Allow TCP port 2049 outbound from your code interpreter security group to your S3 Files mount target security group.
+  must_include:
+  - '2049'
+  model_answer: Allow outbound TCP port 2049 from the code interpreter security group to the S3 Files mount target security
+    group [1].
+  source_chunks:
+  - 31439
+- id: pr-pp-0513
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: My job to retrain a Claude model was rejected because automated checks think my examples break the model maker's
+    rules. What should I do?
+  evidence:
+  - If you encounter the preceding error, make sure your training dataset does not contain content that is inconsistent with
+    Anthropic's usage policies. If the issue persists, contact Support.
+  must_include:
+  - polic
+  - support
+  model_answer: Check that your training dataset contains no content inconsistent with Anthropic's usage policies, and if
+    the problem persists, contact Support [1].
+  source_chunks:
+  - 13356
+- id: pr-pp-0514
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: When I open the chat panel to try out my assistant, which version is picked if I don't change the selector?
+  evidence:
+  - '6. To choose an alias and associated version to test, use the dropdown menu at the top of the Test window. By default,
+    the TestAlias: Working draft combination is selected.'
+  must_include:
+  - TestAlias
+  - Working draft
+  model_answer: 'By default the TestAlias: Working draft combination is selected in the dropdown at the top of the Test window
+    [1].'
+  source_chunks:
+  - 19157
+- id: pr-et-0515
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: How do I fix a TRANSLATION_AMBIGUOUS finding where the same concept is assigned to different variables?
+  evidence:
+  - 'Fix: Merge the overlapping variables into a single variable with a comprehensive description. Update all rules that reference
+    the deleted variable to use the remaining one.'
+  must_include:
+  - merge
+  model_answer: Merge the overlapping variables into one variable with a comprehensive description and update all rules that
+    referenced the deleted variable to use the remaining one [1].
+  source_chunks:
+  - 14078
+- id: pr-pp-0516
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: When I fetch the catalog of scoring tools for my account, how many entries can come back on one page at most?
+  evidence:
+  - 'Filtering: The API supports pagination through nextToken and maxResults parameters (1-100 results per page).'
+  must_include:
+  - '100'
+  model_answer: Each page can return between 1 and 100 results [1].
+  source_chunks:
+  - 32925
+- id: pr-et-0517
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: What does generative_output_language do when it is set to "DEFAULT"?
+  evidence:
+  - generative_output_language indicates which language the response output will be in. When set to "DEFAULT" it will use
+    the dominant language.
+  must_include:
+  - dominant
+  model_answer: It sets the language of the response output, and with "DEFAULT" the output uses the dominant language of the
+    audio [1].
+  source_chunks:
+  - 15156
+- id: pr-et-0520
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Does ListPolicies show each policy's enforcementMode?
+  evidence:
+  - ListPolicies returns enforcementMode in each policy summary, so you can see at a glance which policies are observing and
+    which are enforcing.
+  must_include:
+  - yes|summary
+  model_answer: Yes, ListPolicies returns enforcementMode in each policy summary, showing which policies are observing and
+    which are enforcing [1].
+  source_chunks:
+  - 32289
+- id: pr-et-0522
+  kind: exact_term
+  document: bedrock-ug
+  split: teach
+  question: Can I send video input to TwelveLabs Marengo Embed 2.7 using InvokeModel?
+  evidence:
+  - InvokeModel supports text and image input only. For video and audio input, use StartAsyncInvoke.
+  must_include:
+  - 'no'
+  - StartAsyncInvoke
+  model_answer: No, InvokeModel supports only text and image input; for video and audio input you use StartAsyncInvoke [1].
+  source_chunks:
+  - 20785
+- id: pr-un-0523
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: teach
+  question: How many minutes does a OneDrive data source typically take to move from CREATING to AVAILABLE in a managed knowledge
+    base?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 15829
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: CREATING to AVAILABLE (typically|usually|within);
+    OneDrive[^.]*\d+ minutes'
+- id: pr-et-0525
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: Does AWS Agent Registry create the AWSServiceRoleForAgentRegistry role automatically before I add the KMS key
+    policy statement?
+  evidence:
+  - AWS Agent Registry does not create the role for you — you must create it yourself before adding the KMS key policy statement.
+  must_include:
+  - no|not
+  - create-service-linked-role|yourself
+  model_answer: No, AWS Agent Registry does not create the role for you; you must create it yourself (for example with aws
+    iam create-service-linked-role) before adding the KMS key policy statement [1].
+  source_chunks:
+  - 34650
+- id: pr-un-0527
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-agentcore-dg
+  split: teach
+  question: What is the maximum number of registry records the AWS Glue migration job can process per hour?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 34777
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: records per hour; Glue[^.]*throughput'
+- id: pr-pp-0528
+  kind: paraphrase
+  document: bedrock-agentcore-dg
+  split: teach
+  question: Which minimum protocol release is needed before the proxy will let backend servers ask users for input through
+    a link?
+  evidence:
+  - url modes require version 2025-11-25 or later.
+  must_include:
+  - '2025-11-25'
+  model_answer: The url elicitation modes require MCP protocol version 2025-11-25 or later [1].
+  source_chunks:
+  - 29899
+- id: pr-pp-0530
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: For a deal shared with my whole company, how do I check whether each individual member account accepted it?
+  evidence:
+  - For organization-wide grants, you can view individual account-level grant statuses by choosing the grant name to see the
+    grant details page.
+  must_include:
+  - grant name|grant details
+  model_answer: Choose the grant name to open the grant details page, which shows the individual account-level grant statuses
+    [1].
+  source_chunks:
+  - 20995
+- id: pr-et-0535
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: With Geographic cross-Region inference, where are input prompts and output results stored for abuse detection?
+  evidence:
+  - To the extent we store data for abuse detection, your input prompts and output results will be stored in the destination
+    region.
+  must_include:
+  - destination
+  model_answer: They are stored in the destination Region [1].
+  source_chunks:
+  - 14626
+- id: pr-un-0538
+  kind: unanswerable
+  subkind: near_miss
+  document: bedrock-ug
+  split: validation
+  question: How many findings can a single Automated Reasoning checks validation return at most per request?
+  evidence: []
+  must_include: []
+  model_answer: Not in the documents.
+  source_chunks:
+  - 13980
+  note: 'teacher''s search patterns, none found in the parsed text of either guide: maximum (number of )?findings per (request|validation);
+    up to \d+ findings'
+- id: pr-pp-0539
+  kind: paraphrase
+  document: bedrock-ug
+  split: teach
+  question: When bringing my own trained weights into the service, where can the files come from?
+  evidence:
+  - Select Amazon S3 bucket or Amazon SageMaker AI model to specify the import source.
+  must_include:
+  - S3
+  - SageMaker
+  model_answer: You can import the model files either from an Amazon S3 bucket or from an Amazon SageMaker AI model [1].
+  source_chunks:
+  - 13075
+- id: pr-et-0541
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: What iam:PassedToService value does the AllowPassRoleForIamBasedSynchronization statement use?
+  evidence:
+  - The AllowPassRoleForIamBasedSynchronization statement passes the role to AWS Agent Registry, so in the agent-registry
+    namespace its iam:PassedToService value is agent-registry.amazonaws.com and its iam:AssociatedResourceARN is a record
+    ARN in the agent-registry namespace.
+  must_include:
+  - agent-registry\.amazonaws\.com
+  model_answer: Its iam:PassedToService value is agent-registry.amazonaws.com [1].
+  source_chunks:
+  - 33836
+- id: pr-et-0542
+  kind: exact_term
+  document: bedrock-agentcore-dg
+  split: validation
+  question: If I upload a package via artifact.optionalValue but keep the source, what does a later triggerSynchronization
+    do?
+  evidence:
+  - A later triggerSynchronization then reads the source again and replaces your upload.
+  must_include:
+  - replace
+  model_answer: It reads the source again and replaces your uploaded package, so you should remove the source in the same
+    request [1].
+  source_chunks:
+  - 34139
+- id: pr-et-0545
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: What happens if I pass an unrecognized parameter in additionalModelRequestFields versus textInferenceConfig?
+  evidence:
+  - Any parameters not recognized in textInferneceConfig will be ignored, while any parameters not recognized in AdditionalModelRequestFields
+    will cause an exception.
+  must_include:
+  - exception
+  - ignored
+  model_answer: Unrecognized parameters in textInferenceConfig are ignored, while unrecognized parameters in additionalModelRequestFields
+    cause an exception [1].
+  source_chunks:
+  - 16697
+- id: pr-et-0546
+  kind: exact_term
+  document: bedrock-ug
+  split: validation
+  question: When I create a License Manager grant for my AWS Organization ID, in what state does it appear in member accounts
+    with all features enabled?
+  evidence:
+  - For organizations with all features enabled, grants are automatically accepted and appear in a Disabled state in each
+    member account.
+  must_include:
+  - Disabled
+  model_answer: The grant is automatically accepted and appears in a Disabled state in each member account [1].
+  source_chunks:
+  - 20990
+- id: pr-pp-0547
+  kind: paraphrase
+  document: bedrock-ug
+  split: validation
+  question: If I ask AWS for higher usage ceilings on this generative AI service, will it be approved on its own without review?
+  evidence:
+  - Quota increases aren't granted automatically.
+  must_include:
+  - no|not|aren't
+  model_answer: No, quota increases aren't granted automatically; you must submit a request [1].
+  source_chunks:
+  - 14723

@@ -1,0 +1,58 @@
+{
+  "passes": 2,
+  "requested_slots": {
+    "paraphrase": 169,
+    "exact_term": 162,
+    "near_miss": 48,
+    "multi_section": 69,
+    "cross_lingual": 58,
+    "outside": 48
+  },
+  "calls_failed": 0,
+  "drafted": 514,
+  "kept": {
+    "items": 271,
+    "by_kind": {
+      "cross_lingual": 43,
+      "exact_term": 64,
+      "multi_section": 26,
+      "paraphrase": 95,
+      "unanswerable": 43
+    },
+    "by_split": {
+      "teach": 145,
+      "validation": 126
+    },
+    "by_kind_and_split": {
+      "cross_lingual/teach": 24,
+      "cross_lingual/validation": 19,
+      "exact_term/teach": 32,
+      "exact_term/validation": 32,
+      "multi_section/teach": 5,
+      "multi_section/validation": 21,
+      "paraphrase/teach": 56,
+      "paraphrase/validation": 39,
+      "unanswerable/teach": 28,
+      "unanswerable/validation": 15
+    }
+  },
+  "dropped": {
+    "an evidence quote is not found exactly once in the parsed text": 84,
+    "a near-duplicate of another practice question": 39,
+    "the teacher marked the passage as not usable": 38,
+    "an exact-term question names no identifier of the passage": 23,
+    "an evidence quote is too short or too long": 18,
+    "the question is a near-copy of the passage": 14,
+    "the question already contains the expected fact": 9,
+    "a paraphrase question shares more than 25% of its content words with the evidence": 8,
+    "a search pattern matches in bedrock-agentcore-dg, so the guides may answer the question": 5,
+    "wrong number of evidence quotes": 2,
+    "a search pattern matches in bedrock-ug, so the guides may answer the question": 1,
+    "more similar than 0.8 to a question of the base evaluation": 1,
+    "the model answer does not satisfy must_include": 1
+  },
+  "similarity_cutoff": 0.8,
+  "duplicate_cutoff": 0.92,
+  "pool_chunks": 15282,
+  "evaluation_evidence_spans_excluded": 160
+}
