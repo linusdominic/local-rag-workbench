@@ -1,0 +1,50 @@
+version: v002
+parent: v001
+note: 'The largest answer-step losses are citations that miss the gold excerpt (34 on validation): the student cites
+  a nearby on-topic excerpt instead of the one holding the sentence (failures 4, 8, 10). There are also replies
+  that are only citation lists or that paraphrase away the key term (failures 2, 6, 8). This round turns on quote_first,
+  so code sets the citation from a copied sentence. It also adds short instructions: find and copy the answering
+  sentence, reuse its exact terms, answer yes/no and Spanish questions properly, and refuse only when the specific
+  fact is absent. The refusal rule stays out of the reminder to avoid over-refusal.'
+retrieval:
+  chunking: section
+  search: dense
+  access_path: exact
+  ef_search: 100
+  candidates: 100
+  final_k: 10
+  rrf_k: 10
+  use_cutoff: false
+  cutoff: null
+answer:
+  instructions: |-
+    You answer questions about AWS using only the numbered excerpts.
+    - Find the one sentence that answers the question directly. Prefer the excerpt that names the exact service, feature or setting asked about.
+    - Copy that sentence exactly as written.
+    - Then answer in one or two short sentences. Reuse the exact names, numbers and terms from the copied sentence.
+    - For a yes/no question, start with Yes or No, then give the reason.
+    - If the question is in Spanish, answer in Spanish, but keep AWS names and terms in English.
+    - Never invent a number or name. If no excerpt states the specific fact asked for, reply exactly: Not in the documents.
+  reminder: Copy the sentence that answers the question, then answer briefly using its exact terms.
+  quote_first: true
+  verify:
+    enabled: false
+    instructions: ''
+  examples_per_question: 0
+search:
+  rewrite:
+    enabled: false
+    instructions: ''
+    also_rerank_with_it: false
+  multi_query:
+    enabled: false
+    instructions: ''
+    hypothetical_passage: false
+  decompose:
+    enabled: false
+    instructions: ''
+  second_try:
+    enabled: false
+    instructions: ''
+vocabulary: []
+examples: []

@@ -1,0 +1,78 @@
+version: v002
+parent: v001
+note: 'The search-side failures are the largest fixable group: evidence missing from the 100 candidates (9 in this
+  batch, 20 on validation) and evidence ranked below the top 10 (20 on validation). Both concentrate on paraphrase
+  and Spanish questions, where the user''s words (''proxy'', ''functions'', ''logic validator'', ''document type'',
+  ''lock-down permissions document'') do not match the guides'' terms (''gateway'', ''tools'', ''Automated Reasoning
+  checks'', ''MIME type'', ''resource-based policy''). This round changes one step, rewrite: the student writes
+  one English query in the guides'' vocabulary, and the reranker also scores candidates against that query. General
+  vocabulary notes support the rewrite.'
+retrieval:
+  chunking: section
+  search: dense
+  access_path: exact
+  ef_search: 100
+  candidates: 100
+  final_k: 10
+  rrf_k: 10
+  use_cutoff: false
+  cutoff: null
+answer:
+  instructions: ''
+  reminder: ''
+  quote_first: false
+  verify:
+    enabled: false
+    instructions: ''
+  examples_per_question: 0
+search:
+  rewrite:
+    enabled: true
+    instructions: 'Write one English search query that uses the words the AWS guides use. Keep every identifier
+      from the question exactly as written: API names, parameter names, field names, values, versions. Replace everyday
+      words with AWS terms, using the vocabulary notes. Name the product or feature, for example AgentCore Gateway,
+      AgentCore Memory, AgentCore Runtime, knowledge base, or Automated Reasoning checks. If the question is in
+      Spanish, write the query in English. Keep it short: the key terms only, no full sentence.'
+    also_rerank_with_it: true
+  multi_query:
+    enabled: false
+    instructions: ''
+    hypothetical_passage: false
+  decompose:
+    enabled: false
+    instructions: ''
+  second_try:
+    enabled: false
+    instructions: ''
+vocabulary:
+- user_says: proxy, middle layer that forwards calls to tools
+  guide_says: AgentCore Gateway
+- user_says: functions the model can call, list of functions
+  guide_says: tools, tools array, tool use
+- user_says: protocol release, protocol version
+  guide_says: MCP protocol version (MCP-Protocol-Version)
+- user_says: ask the user for input, prompt the user through a link
+  guide_says: elicitation, url mode elicitation
+- user_says: lock-down permissions document, policy on the resource itself
+  guide_says: resource-based policy
+- user_says: allowed party, who is allowed
+  guide_says: Principal
+- user_says: its own role, the service's role
+  guide_says: execution role (for example GATEWAY_IAM_ROLE)
+- user_says: agent memory, long-term memory store
+  guide_says: AgentCore Memory, memory resource
+- user_says: logic validator, rule checker, fact checker for answers
+  guide_says: 'Automated Reasoning checks (findings: satisfiable, translationAmbiguous, impossible)'
+- user_says: document type, file type
+  guide_says: MIME type (inclusionMimeTypes, exclusionMimeTypes)
+- user_says: grab or skip, include or ignore
+  guide_says: inclusion and exclusion filters, filterConfiguration
+- user_says: reuse earlier work, avoid paying again for the same prompt
+  guide_says: prompt caching, prompt cache, cache checkpoint
+- user_says: logs, logging, log delivery
+  guide_says: vended logs, PutDeliverySource, logType, CloudWatch Logs delivery
+- user_says: session, chat, conversation container (Runtime)
+  guide_says: runtimeSessionId, microVM, session lifecycle
+- user_says: summarize old messages, shrink the context
+  guide_says: compaction, context_management
+examples: []
