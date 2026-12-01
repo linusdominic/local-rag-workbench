@@ -5,11 +5,13 @@ from __future__ import annotations
 from ragbench.retrieval import Candidate
 from ragbench.teach.playbook import Example, Playbook, Step, VocabularyNote
 from ragbench.teach.student import (
+    ATTRIBUTION_MARGIN,
     QUOTE_FORMAT,
     REWRITE_FORMAT,
     answer_reminder,
     answer_system,
     assign_citations,
+    cite_by_scores,
     example_turns,
     fuse_lists,
     locate_quote,
@@ -17,6 +19,7 @@ from ragbench.teach.student import (
     parse_multi_query,
     parse_one_query,
     parse_quote_answer,
+    split_sentences,
     step_system,
     weave,
 )
@@ -201,3 +204,32 @@ def test_a_worked_example_becomes_two_turns() -> None:
     assert example_turns(Playbook(version="v001"), example)[1]["content"] == "24 hours. [2]"
     refusal = Example("e2", "Price?", ("Jobs read input.",), (), "Not in the documents.")
     assert example_turns(Playbook(version="v001", quote_first=True), refusal)[1]["content"] == "Not in the documents."
+
+
+def test_an_answer_is_split_into_sentences_without_their_citations() -> None:
+    answer = "The default is 24 hours [1]. It can be raised to 168 hours. [2][3]\n- Set timeoutDurationInHours. [9]"
+    assert split_sentences(answer) == [
+        "The default is 24 hours.",
+        "It can be raised to 168 hours.",
+        "- Set timeoutDurationInHours.",
+    ]
+    assert split_sentences("Use version 1.2 of the API, e.g. v1.2.3, for this.") == [
+        "Use version 1.2 of the API, e.g. v1.2.3, for this."
+    ]
+    assert split_sentences("¿Cuánto dura? Dura 24 horas.") == ["¿Cuánto dura?", "Dura 24 horas."]
+    assert split_sentences("[1] [2]") == []
+
+
+def test_each_sentence_is_cited_to_its_best_excerpt_and_a_close_runner_up() -> None:
+    sentences = ["The default is 24 hours.", "Input comes from a bucket.", "A third sentence."]
+    scores = [
+        [-3.0, 4.0, 1.0],  # excerpt 2 clearly: one citation
+        [2.0, -5.0, 2.0 - ATTRIBUTION_MARGIN],  # excerpt 1, and excerpt 3 is exactly at the margin: both
+    ]
+    assert cite_by_scores(sentences, scores) == (
+        "The default is 24 hours. [2] Input comes from a bucket. [1][3] A third sentence."
+    )
+    assert cite_by_scores(["Only one excerpt."], [[0.5]]) == "Only one excerpt. [1]"
+    assert cite_by_scores(["A tie goes to the earlier excerpt."], [[1.0, 1.0, -9.0]]) == (
+        "A tie goes to the earlier excerpt. [1][2]"
+    )

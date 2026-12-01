@@ -261,6 +261,11 @@ follows what it read last.
    - quote_first: the student replies "Quote: <a sentence copied from an excerpt>" and then "Answer: ...". Code \
 finds the excerpt that contains the quoted sentence and sets the citation itself, replacing any number the student \
 wrote. Code appends the exact description of this format after your instructions, so do not describe another one.
+   - cite_by_reranker: code sets the citations after the student has answered. For each sentence of the answer \
+the reranker reads every excerpt against the question plus that sentence, and the sentence gets the number of the \
+excerpt that scores highest, and of the runner-up when it is nearly as high. This replaces whatever numbers the \
+student wrote (and the citation from a quote). It costs no call to the student and about a second of reranker \
+time. It is for the failure type "fact right, citation does not cover the evidence".
    - verify: a second pass in which the student checks its answer against the excerpt it cites (YES or NO) and \
 answers again after a NO.
    - worked examples: a bank. For each question the k examples with the most similar question are shown as earlier \
@@ -376,21 +381,21 @@ def coach_prompt(
 
 # --- one scope per round -----------------------------------------------------------------------------
 
-ANSWER_SWITCHES = ("quote_first", "verify")
+ANSWER_SWITCHES = ("quote_first", "cite_by_reranker", "verify")
 SEARCH_SWITCHES = ("rewrite", "rerank_with_rewrite", "multi_query", "hypothetical_passage", "decompose", "second_try")
 SEARCH_WORDING = ("rewrite", "multi_query", "decompose", "second_try")
 ANSWER_WORDING = ("answer", "answer_reminder", "verify")
 
 SCOPES = {
-    "answer": "the switches quote_first and verify, the answer instructions, the reminder line and the wording "
-    "of verify. No examples, no search steps.",
+    "answer": "the switches quote_first, cite_by_reranker and verify, the answer instructions, the reminder line "
+    "and the wording of verify. No examples, no search steps.",
     "search": "the switches rewrite, rerank_with_rewrite, multi_query, hypothetical_passage, decompose and "
     "second_try, the wording of those steps, and the vocabulary notes. Change one step at a time.",
     "worked examples": "worked examples to add or remove, and examples_per_question.",
 }
 # The scope of a round is ROTATION[number of coaching rounds so far % len(ROTATION)]. Search comes up
 # every second round, because most of the distance to the target is evidence that never reaches the prompt.
-ROTATION = ("answer", "search", "worked examples", "search")
+ROTATION = ("answer", "search", "answer", "search", "worked examples")
 
 
 def scope_of(coached: int) -> str:

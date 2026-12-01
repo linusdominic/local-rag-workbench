@@ -43,6 +43,7 @@ SwitchName = Literal[
     "decompose",
     "second_try",
     "quote_first",
+    "cite_by_reranker",
     "verify",
 ]
 InstructionTarget = Literal["answer", "answer_reminder", "rewrite", "multi_query", "decompose", "second_try", "verify"]

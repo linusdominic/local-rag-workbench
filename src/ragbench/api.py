@@ -195,6 +195,7 @@ def create_app(services: Services | None = None) -> FastAPI:
                     "retrieval": playbook.retrieval.label(),
                     "search_steps": playbook.search_steps_on,
                     "quote_first": playbook.quote_first,
+                    "cite_by_reranker": playbook.cite_by_reranker,
                     "verify": playbook.verify.enabled,
                     "examples": len(playbook.examples),
                     "examples_per_question": playbook.examples_per_question,

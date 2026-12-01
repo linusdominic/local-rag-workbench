@@ -178,6 +178,7 @@ def build_report() -> dict[str, Any]:
             "search_steps": playbook.search_steps_on,
             "hypothetical_passage": playbook.hypothetical_passage,
             "quote_first": playbook.quote_first,
+            "cite_by_reranker": playbook.cite_by_reranker,
             "verify": playbook.verify.enabled,
             "examples": len(playbook.examples),
             "examples_per_question": playbook.examples_per_question,

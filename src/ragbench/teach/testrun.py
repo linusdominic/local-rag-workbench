@@ -61,6 +61,7 @@ def ablated(playbook: Playbook, name: str) -> Playbook:
             answer_instructions="",
             answer_reminder="",
             quote_first=False,
+            cite_by_reranker=False,
             verify=off,
             examples_per_question=0,
         )

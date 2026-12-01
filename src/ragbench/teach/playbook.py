@@ -103,6 +103,7 @@ class Playbook:
     answer_instructions: str = ""  # empty: the base system prompt in answer.py
     answer_reminder: str = ""  # empty: the default last line for the procedure
     quote_first: bool = False
+    cite_by_reranker: bool = False  # code sets each sentence's citation with the reranker
     verify: Step = field(default_factory=Step)
     examples_per_question: int = 0
     rewrite: Step = field(default_factory=Step)
@@ -136,6 +137,7 @@ class Playbook:
             self.answer_instructions
             or self.answer_reminder
             or self.quote_first
+            or self.cite_by_reranker
             or self.verify.enabled
             or (self.examples_per_question and self.examples)
         )
@@ -266,6 +268,7 @@ def to_dict(playbook: Playbook) -> dict[str, Any]:
             "instructions": playbook.answer_instructions,
             "reminder": playbook.answer_reminder,
             "quote_first": playbook.quote_first,
+            "cite_by_reranker": playbook.cite_by_reranker,
             "verify": _step_dict(playbook.verify),
             "examples_per_question": playbook.examples_per_question,
         },
@@ -316,6 +319,7 @@ def from_dict(raw: dict[str, Any]) -> Playbook:
         answer_instructions=str(answer.get("instructions", "")),
         answer_reminder=str(answer.get("reminder", "")),
         quote_first=bool(answer.get("quote_first", False)),
+        cite_by_reranker=bool(answer.get("cite_by_reranker", False)),
         verify=_step(answer.get("verify", {})),
         examples_per_question=int(answer.get("examples_per_question", 0)),
         rewrite=_step(search.get("rewrite", {})),

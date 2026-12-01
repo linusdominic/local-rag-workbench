@@ -22,6 +22,11 @@ Answer procedure:
 
     quote_first   the model copies the sentence its answer rests on, and code gives the
                   citation to the excerpt that contains that sentence
+    cite_by_reranker
+                  code sets the citations after the answer is written: the reranker reads
+                  every excerpt against the question together with each sentence of the
+                  answer, and the sentence gets the number of the excerpt that scores
+                  highest (and of the runner-up when it is nearly as high)
     verify        a second pass: the model checks its answer against the excerpt it cites
                   and answers again when the check fails
 
@@ -63,6 +68,8 @@ from ragbench.retrieval import Candidate, SearchResult, search
 from ragbench.teach.playbook import Example, Playbook, RetrievalSettings, select_examples, word_tokens
 
 PART_CANDIDATES = 20  # how many candidates of each part of a decomposed question the reranker reads
+ATTRIBUTION_MARGIN = 1.0  # a runner-up within this many logits of the best excerpt is cited as well
+ATTRIBUTION_SENTENCES = 4  # sentences of an answer that get a citation of their own
 STEP_MAX_TOKENS = 160
 MIN_QUOTE_CHARS = 12
 FUZZY_QUOTE_SHARE = 0.6
@@ -318,6 +325,35 @@ def locate_quote(quote: str, excerpts: list[str]) -> list[int]:
     if best is None or shares[best] < FUZZY_QUOTE_SHARE:
         return []
     return [best + 1]
+
+
+_SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z\u00c0-\u00dc\u00bf\u00a1\d\"'(\[`-])|\n+")
+
+
+def split_sentences(text: str) -> list[str]:
+    """The sentences or lines of an answer, without their citation markers and without empty pieces."""
+    pieces = [_CITATION.sub("", piece).strip() for piece in _SENTENCE_END.split(text)]
+    return [piece for piece in pieces if _WORD.search(piece)]
+
+
+def cite_by_scores(sentences: list[str], scores: list[list[float]]) -> str:
+    """The answer with a citation after each sentence: the best-scoring excerpt, and a close runner-up.
+
+    `scores[i][j]` is how well excerpt j + 1 supports sentence i. Sentences beyond the ones
+    that were scored keep no citation of their own.
+    """
+    out: list[str] = []
+    for position, sentence in enumerate(sentences):
+        if position >= len(scores) or not scores[position]:
+            out.append(sentence)
+            continue
+        row = scores[position]
+        order = sorted(range(len(row)), key=lambda j: (-row[j], j))
+        cited = [order[0] + 1]
+        if len(order) > 1 and row[order[1]] >= row[order[0]] - ATTRIBUTION_MARGIN:
+            cited.append(order[1] + 1)
+        out.append(f"{sentence} " + "".join(f"[{n}]" for n in sorted(cited)))
+    return " ".join(out)
 
 
 def assign_citations(raw: str, excerpts: list[str]) -> tuple[str, list[str]]:
@@ -605,6 +641,8 @@ def _answer(run: _Run, used: list[Candidate], step: str = "answer") -> _Answered
     answer = raw
     if playbook.quote_first:
         answer, quotes = assign_citations(raw, [candidate.text_for_models for candidate in used])
+    if playbook.cite_by_reranker:
+        answer = _attribute(run, answer, used)
     return _Answered(
         answer=answer,
         raw=raw,
@@ -615,6 +653,22 @@ def _answer(run: _Run, used: list[Candidate], step: str = "answer") -> _Answered
         user_prompt=user,
         messages=messages,
     )
+
+
+def _attribute(run: _Run, answer: str, used: list[Candidate]) -> str:
+    """Citations set by code: each sentence of the answer is given to the reranker with the question."""
+    if is_refusal(answer) or not used:
+        return answer
+    sentences = split_sentences(answer)
+    if not sentences:
+        return answer
+    texts = [candidate.text_for_models for candidate in used]
+    started = time.perf_counter()
+    scores = [
+        run.deps.reranker.score(f"{run.question} {sentence}", texts) for sentence in sentences[:ATTRIBUTION_SENTENCES]
+    ]
+    run.add_time("attribute", started)
+    return cite_by_scores(sentences, scores)
 
 
 def _verify(run: _Run, answered: _Answered) -> _Answered:
@@ -640,6 +694,8 @@ def _verify(run: _Run, answered: _Answered) -> _Answered:
     answer, quotes = raw, answered.quotes
     if run.playbook.quote_first:
         answer, quotes = assign_citations(raw, [candidate.text_for_models for candidate in answered.used])
+    if run.playbook.cite_by_reranker:
+        answer = _attribute(run, answer, answered.used)
     return _Answered(
         answer=answer,
         raw=raw,

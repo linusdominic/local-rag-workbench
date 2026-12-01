@@ -160,10 +160,10 @@ def test_rounds_are_accepted_or_rejected_by_validation_and_all_of_them_are_logge
     reason = run_rounds(made, student, items(), word_tokens, LoopConfig(max_rounds=5, batch_size=6), say=lambda _: None)
     assert reason == "round limit reached: 5 coaching rounds"
     rounds = read_rounds(made.rounds_path)
-    assert [entry["scope"] for entry in rounds] == ["answer", "search", "worked examples", "search", "answer"]
+    assert [entry["scope"] for entry in rounds] == list(ROTATION)
     assert [entry["status"] for entry in rounds] == ["accepted", "rejected", "rejected", "accepted", "rejected"]
-    # quote_first 2 -> 4, rewrite 4 -> 3 (regression), a worked example 4 -> 4 (tie), second_try 4 -> 5,
-    # new wording 5 -> 5 (tie)
+    # quote_first 2 -> 4, rewrite 4 -> 3 (regression), new wording 4 -> 4 (tie), second_try 4 -> 5,
+    # a worked example 5 -> 5 (tie)
     assert [(e["validation_before"]["correct"], e["validation_after"]["correct"]) for e in rounds] == [
         (2, 4),
         (4, 3),
@@ -185,7 +185,7 @@ def test_rounds_are_accepted_or_rejected_by_validation_and_all_of_them_are_logge
     assert first["batch"]["questions"] == 6 and first["validation_before"]["questions"] == 7
     assert first["validation_before"]["practice"] == {"correct": 2, "questions": 7}
     assert first["validation_before"]["dev"] == {"correct": 0, "questions": 0}
-    assert rounds[4]["edits_dropped"] == ["wording for rewrite: outside this round's scope (answer)"]
+    assert rounds[2]["edits_dropped"] == ["wording for rewrite: outside this round's scope (answer)"]
     assert rounds[1]["batch"]["failures_shown"]  # ids of teach questions only
     assert all(
         shown.startswith("pr-pp-000") and int(shown[-1]) < 4 for e in rounds for shown in e["batch"]["failures_shown"]
@@ -264,7 +264,7 @@ def test_edits_outside_the_scope_of_a_round_are_dropped() -> None:
     assert examples.examples_per_question == 2 and examples.add_examples and examples.remove_examples
     assert not examples.switches and not examples.instructions and not examples.add_vocabulary
     assert "switch quote_first: outside this round's scope (worked examples)" in outside
-    assert [scope_of(n) for n in range(6)] == [*ROTATION, ROTATION[0], ROTATION[1]]
+    assert [scope_of(n) for n in range(7)] == [*ROTATION, ROTATION[0], ROTATION[1]]
     assert set(ROTATION) == set(SCOPES)
 
 

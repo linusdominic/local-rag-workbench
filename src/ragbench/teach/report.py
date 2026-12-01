@@ -290,7 +290,8 @@ def write_report(report: dict[str, Any], path: Path) -> None:
     out += [
         f"`teach/playbooks/{playbook['version']}.yaml`. Retrieval: {playbook['retrieval']}. Search steps on: {steps}"
         + (" (with a hypothetical passage)" if playbook["hypothetical_passage"] else "")
-        + f". Quote first: {'on' if playbook['quote_first'] else 'off'}. Second pass (verify): "
+        + f". Quote first: {'on' if playbook['quote_first'] else 'off'}. Citations set by the reranker: "
+        f"{'on' if playbook.get('cite_by_reranker') else 'off'}. Second pass (verify): "
         f"{'on' if playbook['verify'] else 'off'}. Worked examples: {playbook['examples']} in the bank, "
         f"{playbook['examples_per_question']} shown per question. Vocabulary notes: {playbook['vocabulary_notes']}.",
         "",

@@ -247,3 +247,29 @@ def test_the_reranker_can_read_against_the_rewritten_query_too(deps: Deps) -> No
     scores = [c.rerank_score for c in second.ranked]
     assert scores == sorted(scores, reverse=True)
     assert second.timings_ms["rerank"] > 0 and [q.source for q in second.queries] == ["question", "rewrite"]
+
+
+def test_code_can_set_the_citations_with_the_reranker(deps: Deps) -> None:
+    reply = "[3] The quota allows 100 widgets per account. Notes about beta mention the InvokeWidget operation [3]"
+    deps.answer_model = ScriptedStudent([reply])
+    settings = RetrievalSettings(candidates=8, final_k=4, rrf_k=60, use_cutoff=False)
+    plain = ask_taught(QUESTION, prepare(Playbook(version="v001", retrieval=settings), deps.embedder), deps)
+    assert plain.answer == reply
+    taught = ask_taught(
+        QUESTION, prepare(Playbook(version="v002", retrieval=settings, cite_by_reranker=True), deps.embedder), deps
+    )
+    reranker = OverlapReranker()
+    texts = [c.text_for_models for c in taught.used]
+    first = reranker.score(f"{QUESTION} The quota allows 100 widgets per account.", texts)
+    holder = first.index(max(first)) + 1
+    assert "Widgets per account 100" in taught.used[holder - 1].body
+    assert taught.answer.startswith("The quota allows 100 widgets per account. [")
+    assert holder in taught.checks.citations and not taught.checks.flagged
+    assert "[3] The quota" not in taught.answer  # the student's own numbers are gone
+    assert taught.answer.count("InvokeWidget operation [") == 1 and "attribute" in taught.timings_ms
+    refusal = ScriptedStudent([REFUSAL])
+    deps.answer_model = refusal
+    refused = ask_taught(
+        QUESTION, prepare(Playbook(version="v002", retrieval=settings, cite_by_reranker=True), deps.embedder), deps
+    )
+    assert refused.answer == REFUSAL and refused.checks.citations == [] and "attribute" not in refused.timings_ms

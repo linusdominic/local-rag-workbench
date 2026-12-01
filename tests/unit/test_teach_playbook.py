@@ -43,6 +43,7 @@ FULL = Playbook(
     answer_instructions="Answer from the excerpts.\nCite them.",
     answer_reminder="Write the Quote line, then the Answer line.",
     quote_first=True,
+    cite_by_reranker=True,
     verify=Step(True, "Check it."),
     examples_per_question=2,
     rewrite=Step(True, "Rewrite the question.\nUse the guides' words."),
