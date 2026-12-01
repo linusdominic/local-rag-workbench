@@ -989,4 +989,5 @@ The models are downloaded by `make models` and are not part of this repository: 
 (MIT), bge-reranker-v2-m3 (Apache-2.0) and Qwen2.5-3B-Instruct. The answer model's
 weights are under the Qwen Research License and are not redistributed here. The two
 guides are AWS documentation, downloaded from docs.aws.amazon.com by `make corpus` and
-not redistributed.
+not redistributed. The evaluation set, the practice set and the result files quote short
+passages from them as evidence; those passages remain AWS's text.
