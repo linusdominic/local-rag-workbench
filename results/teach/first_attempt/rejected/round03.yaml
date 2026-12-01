@@ -1,0 +1,118 @@
+version: v002
+parent: v001
+note: 'Most teach failures are answer-step faults: bare citation lists before the answer, wrong excerpt numbers,
+  a key phrase left out, refusals beside clear evidence, and guessed numbers for near-miss questions. Round 2 fixed
+  the near-miss questions, but quote_first with a strict refusal rule produced 33 refusals beside the evidence.
+  This round keeps quote_first off. It adds short answer instructions whose refusal rule names only the missing
+  exact detail, a reminder on answer order and citation, and worked examples (2 per question) that show the format:
+  an answer copying the excerpt, one citation, a distractor ignored, a Spanish answer, a two-excerpt answer and
+  near-miss refusals.'
+retrieval:
+  chunking: section
+  search: dense
+  access_path: exact
+  ef_search: 100
+  candidates: 100
+  final_k: 10
+  rrf_k: 10
+  use_cutoff: false
+  cutoff: null
+answer:
+  instructions: |-
+    You answer questions about Amazon Bedrock and Amazon Bedrock AgentCore using only the numbered excerpts.
+
+    Steps:
+    1. Read every excerpt. Find the one sentence that answers the question. It may use different words than the question, and it may sit deep inside a long excerpt.
+    2. Write one or two sentences. Copy the exact names, values, numbers and phrases from that sentence. Do not swap in details from a nearby sentence about a different case.
+    3. End the answer with the number of the excerpt that contains that sentence, like [4]. Cite one excerpt, or two when two excerpts each give part of the answer.
+    4. If the question is in Spanish, answer in Spanish and keep names and values exactly as written.
+    5. If no excerpt states the specific detail asked for (for example the number, limit, duration or name), reply with exactly: Not in the documents.
+
+    Never start the reply with citation numbers. Never list many numbers. Never guess a value that is not written in an excerpt.
+  reminder: 'Write the answer first, copying the excerpt''s exact words, then one citation like [3]; if no excerpt
+    states the asked detail, write only: Not in the documents.'
+  quote_first: false
+  verify:
+    enabled: false
+    instructions: ''
+  examples_per_question: 2
+search:
+  rewrite:
+    enabled: false
+    instructions: ''
+    also_rerank_with_it: false
+  multi_query:
+    enabled: false
+    instructions: ''
+    hypothetical_passage: false
+  decompose:
+    enabled: false
+    instructions: ''
+  second_try:
+    enabled: false
+    instructions: ''
+vocabulary: []
+examples:
+- id: v002-ex-distractor-status
+  question: Which status does a flow alias show while it is being updated?
+  excerpts:
+  - 'Flow versions: A version is a snapshot of a flow at the time you create it. You can''t edit a version after
+    you create it. To change a flow, edit the working draft and create a new version.'
+  - 'Alias status: While an alias is being updated, its status is UPDATING. When the update completes, the status
+    changes to PREPARED. If the update fails, the status is FAILED.'
+  quotes:
+  - While an alias is being updated, its status is UPDATING.
+  answer: While a flow alias is being updated, its status is UPDATING [2].
+- id: v002-ex-spanish-expiry
+  question: ¿Cuántos días conserva la memoria los eventos a corto plazo si no cambio nada?
+  excerpts:
+  - 'Long-term memory: Memory strategies extract insights from events and store them as memory records. Records
+    are kept until you delete them.'
+  - 'Event expiry: Short-term events are kept for 90 days by default. You can set eventExpiryDuration to a value
+    from 7 to 365 days when you create the memory.'
+  quotes:
+  - Short-term events are kept for 90 days by default.
+  answer: De forma predeterminada, los eventos a corto plazo se conservan 90 días; puede cambiarlo con eventExpiryDuration
+    [2].
+- id: v002-ex-refusal-retry
+  question: How many seconds does the gateway wait before retrying a failed Lambda target?
+  excerpts:
+  - 'Lambda targets: A gateway can call an AWS Lambda function as a tool. The gateway passes the tool input as the
+    event payload and returns the function result to the caller.'
+  - 'Target errors: If the Lambda function returns an error, the gateway returns the error message to the caller
+    in the tool result. Check the function''s CloudWatch logs to find the cause.'
+  quotes: []
+  answer: Not in the documents.
+- id: v002-ex-refusal-tags
+  question: What is the maximum number of tags I can attach to a knowledge base data source?
+  excerpts:
+  - 'Tagging resources: You can add tags to knowledge bases and data sources to organize them and control access.
+    Each tag is a key and an optional value.'
+  - 'Tag-based access control: Use the aws:ResourceTag condition key in an IAM policy to allow actions only on resources
+    that have a specific tag.'
+  quotes: []
+  answer: Not in the documents.
+- id: v002-ex-two-parts-ingestion
+  question: Which API starts syncing a data source, and which field tells me how many documents failed?
+  excerpts:
+  - 'Sync a data source: To sync your data source with the knowledge base, call StartIngestionJob with the knowledgeBaseId
+    and dataSourceId. Each sync crawls the source and indexes new or changed documents.'
+  - 'Ingestion statistics: When the job ends, the statistics object reports the results. The numberOfDocumentsFailed
+    field counts the documents that could not be indexed.'
+  quotes:
+  - To sync your data source with the knowledge base, call StartIngestionJob with the knowledgeBaseId and dataSourceId.
+  - The numberOfDocumentsFailed field counts the documents that could not be indexed.
+  answer: Call StartIngestionJob to sync the data source [1]. The numberOfDocumentsFailed field in the statistics
+    object counts the documents that failed [2].
+- id: v002-ex-paraphrase-blocked
+  question: If the safety filter catches something bad in what the model writes back, what does the user get instead?
+  excerpts:
+  - 'Blocked input: When a guardrail blocks a user prompt, Amazon Bedrock returns the blocked input message and
+    does not send the prompt to the model.'
+  - 'Blocked output: When a guardrail blocks a model response, Amazon Bedrock returns the blocked output message
+    that you configured instead of the response.'
+  quotes:
+  - When a guardrail blocks a model response, Amazon Bedrock returns the blocked output message that you configured
+    instead of the response.
+  answer: The user gets the blocked output message that you configured for the guardrail, instead of the model's
+    response [2].

@@ -1,0 +1,51 @@
+version: v002
+parent: v001
+note: 'The answer step has no instructions, so the student puts bare citations first, cites the wrong excerpt even
+  after copying the right sentence (failures 4, 8, 10), drops the key term (failure 2), returns citations with no
+  answer (failure 6), writes ''[3] Not in the documents.'', and guesses numbers for near-miss questions. These answer-step
+  faults (citation 24, fact missing 16, unanswerable answered 14, format 6) outnumber the retrieval faults on validation.
+  This round fixes only the answer step: quote_first lets code set the citation from a copied sentence, and short
+  instructions with a reminder push exact terms, Spanish answers and strict refusals.'
+retrieval:
+  chunking: section
+  search: dense
+  access_path: exact
+  ef_search: 100
+  candidates: 100
+  final_k: 10
+  rrf_k: 10
+  use_cutoff: false
+  cutoff: null
+answer:
+  instructions: |-
+    You answer questions about Amazon Bedrock and Amazon Bedrock AgentCore using only the numbered excerpts.
+    1. Read ALL excerpts, not only the first. Find the one sentence that directly answers the question.
+    2. Copy that sentence exactly as your Quote.
+    3. Write the Answer in one or two short sentences. Reuse the exact names, numbers and terms from the quote, such as API names, permission names, metric names and status values. For a yes/no question, start with Yes or No.
+    4. If the question is in Spanish, write the Answer in Spanish. Keep technical names in English.
+    5. If no excerpt states the exact detail asked for, the Answer is exactly: Not in the documents.
+    Excerpts on the same topic that lack the specific number, limit or name asked for do not count. Never guess a number. Never add citation numbers to the refusal.
+  reminder: 'Copy the one sentence that answers as the Quote and answer with its exact terms; if no excerpt states
+    the detail, answer only: Not in the documents.'
+  quote_first: true
+  verify:
+    enabled: false
+    instructions: ''
+  examples_per_question: 0
+search:
+  rewrite:
+    enabled: false
+    instructions: ''
+    also_rerank_with_it: false
+  multi_query:
+    enabled: false
+    instructions: ''
+    hypothetical_passage: false
+  decompose:
+    enabled: false
+    instructions: ''
+  second_try:
+    enabled: false
+    instructions: ''
+vocabulary: []
+examples: []

@@ -1,0 +1,42 @@
+version: v002
+parent: v001
+note: The largest validation failure is a right fact cited to the wrong excerpt (24), plus 6 format failures. In
+  the teach batch the student often states the fact but cites a neighbouring number (failures 2, 8) or lists bare
+  citations. Round 2's over-refusal most likely came from its strict refusal instructions, because round 3 also
+  over-refused without quote_first. This round switches on only quote_first, so code sets the citation from a copied
+  sentence, and leaves verify off to avoid extra refusals and an extra call.
+retrieval:
+  chunking: section
+  search: dense
+  access_path: exact
+  ef_search: 100
+  candidates: 100
+  final_k: 10
+  rrf_k: 10
+  use_cutoff: false
+  cutoff: null
+answer:
+  instructions: ''
+  reminder: ''
+  quote_first: true
+  verify:
+    enabled: false
+    instructions: ''
+  examples_per_question: 0
+search:
+  rewrite:
+    enabled: false
+    instructions: ''
+    also_rerank_with_it: false
+  multi_query:
+    enabled: false
+    instructions: ''
+    hypothetical_passage: false
+  decompose:
+    enabled: false
+    instructions: ''
+  second_try:
+    enabled: false
+    instructions: ''
+vocabulary: []
+examples: []

@@ -66,6 +66,35 @@ def bounds_sentence(report: dict[str, Any]) -> str:
     return " ".join(parts)
 
 
+def round_table(rounds: list[dict[str, Any]]) -> str:
+    rows = []
+    for entry in rounds:
+        before = entry["validation_before"]
+        after = entry.get("validation_after") or before
+        scope = entry.get("scope") or ("settings" if entry["kind"] == "settings" else "any")
+        if entry["kind"] == "settings":
+            what = f"harness: {entry['proposed']}"
+        elif entry["status"] == "failed":
+            what = f"no usable reply from the teacher ({entry.get('detail', '')})"
+        else:
+            what = "; ".join(entry.get("edit_summary") or []) or (entry.get("detail") or "")
+        result = entry["status"] + (f" as {entry['version']}" if entry.get("version") else "")
+        rows.append(
+            [
+                entry["round"],
+                scope,
+                entry["from_version"],
+                what.replace("|", "/"),
+                f"{before['correct']} of {before['questions']}",
+                f"{after['correct']} of {after['questions']}",
+                result,
+                f"{entry['teacher_cost_usd']:.4f}",
+            ]
+        )
+    headers = ["round", "scope", "from", "what was proposed", "validation before", "validation after", "result"]
+    return table([*headers, "teacher USD"], rows)
+
+
 def write_report(report: dict[str, Any], path: Path) -> None:
     test = report["test"]
     base, final = test["baseline"], test["final"]
@@ -271,47 +300,12 @@ def write_report(report: dict[str, Any], path: Path) -> None:
     if rounds:
         out += ["## 6. Validation accuracy by round", ""]
         out += [
-            "A candidate playbook is kept only when it answers strictly more of the practice validation questions "
-            "correctly than the playbook before it. The teacher never sees these questions.",
+            "A candidate playbook is kept only when it answers strictly more of the validation questions correctly "
+            "than the playbook before it. The validation questions are the validation half of the practice set and "
+            "the dev split of the base evaluation. The teacher never sees them.",
             "",
         ]
-        rows = []
-        for entry in rounds:
-            before = entry["validation_before"]
-            after = entry.get("validation_after") or before
-            if entry["kind"] == "settings":
-                what = f"harness: retrieval settings chosen again ({entry['proposed']})"
-            elif entry["status"] == "failed":
-                what = f"no usable reply from the teacher ({entry.get('detail', '')})"
-            else:
-                what = "; ".join(entry.get("edit_summary") or []) or (entry.get("detail") or "")
-            result = entry["status"] + (f" as {entry['version']}" if entry.get("version") else "")
-            rows.append(
-                [
-                    entry["round"],
-                    entry["from_version"],
-                    what.replace("|", "/"),
-                    f"{before['correct']} of {before['questions']}",
-                    f"{after['correct']} of {after['questions']}",
-                    result,
-                    f"{entry['teacher_cost_usd']:.4f}",
-                ]
-            )
-        out += [
-            table(
-                [
-                    "round",
-                    "from",
-                    "what was proposed",
-                    "validation before",
-                    "validation after",
-                    "result",
-                    "teacher USD",
-                ],
-                rows,
-            ),
-            "",
-        ]
+        out += [round_table(rounds), ""]
         accepted = sum(1 for entry in rounds if entry["status"] == "accepted")
         rejected = sum(1 for entry in rounds if entry["status"] == "rejected")
         failed = sum(1 for entry in rounds if entry["status"] == "failed")
@@ -326,6 +320,22 @@ def write_report(report: dict[str, Any], path: Path) -> None:
             dropped = entry.get("edits_dropped") or []
             if dropped:
                 out += [f"Round {entry['round']}, edits dropped by code: " + "; ".join(dropped) + ".", ""]
+
+    first = report.get("first_attempt") or []
+    if first:
+        out += ["### The first form of the loop", ""]
+        out += [
+            "The loop first ran in an earlier form: a round could change anything at once, and the gate was the "
+            f"{first[0]['validation_before']['questions']} practice validation questions alone. Its rounds are below. "
+            "It was stopped and teaching was started again from the base playbook with one scope per round and with "
+            "the dev split added to the gate, because a candidate that changes several things is accepted or "
+            "rejected as a whole, and because the practice validation half has few unanswerable questions, almost "
+            "all of them near misses. The versions in this table were set aside "
+            "(`results/teach/first_attempt/`). The teacher calls are in the ledger and in the spend below.",
+            "",
+            round_table(first),
+            "",
+        ]
 
     settings = report.get("settings")
     if settings:

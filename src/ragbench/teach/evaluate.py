@@ -135,6 +135,25 @@ def build_report() -> dict[str, Any]:
             reason = "fact right, citation does not cover the evidence"
         final_failures[reason] = final_failures.get(reason, 0) + 1
     practice_path = RESULTS_DIR / "practice.json"
+    first_attempt = [
+        {
+            key: entry.get(key)
+            for key in (
+                "round",
+                "kind",
+                "scope",
+                "status",
+                "from_version",
+                "version",
+                "proposed",
+                "edit_summary",
+                "validation_before",
+                "validation_after",
+                "teacher_cost_usd",
+            )
+        }
+        for entry in read_rounds(RESULTS_DIR / "first_attempt" / "rounds.jsonl")
+    ]
     settings_path = RESULTS_DIR / "settings.json"
     eval_path = RESULTS_DIR.parent / "eval.json"
     return {
@@ -170,6 +189,7 @@ def build_report() -> dict[str, Any]:
                 for key in (
                     "round",
                     "kind",
+                    "scope",
                     "at",
                     "status",
                     "from_version",
@@ -188,6 +208,7 @@ def build_report() -> dict[str, Any]:
             }
             for entry in read_rounds(RESULTS_DIR / "rounds.jsonl")
         ],
+        "first_attempt": first_attempt,
         "stopped": _read(STOPPED_PATH) if STOPPED_PATH.exists() else None,
         "settings": _read(settings_path) if settings_path.exists() else None,
         "practice": _read(practice_path) if practice_path.exists() else None,

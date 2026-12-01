@@ -5,8 +5,11 @@
 
 Before the first round the harness chooses the retrieval settings again (settings.py).
 That candidate and every later one pass the same gate: the playbook is kept only when it
-answers strictly more of the practice validation questions correctly than the playbook
-before it. A tie is a rejection.
+answers strictly more of the validation questions correctly than the playbook before it.
+A tie is a rejection. The validation questions are the `validation` half of the practice
+set together with the dev split of the base evaluation. The practice questions are many
+and written by the teacher; the dev questions are fewer, written by hand in the same way
+as the test questions, and refuse-or-answer behaviour is judged better on them.
 
 One round:
 
@@ -26,8 +29,9 @@ scope and code drops the rest, so that the one number validation returns can be 
 to one kind of change. (A candidate that changes the procedure, the wording and the
 examples at once is accepted or rejected as a whole, and nobody learns which part did it.)
 
-The teacher sees questions of the teach split only. It never sees a validation question,
-and nothing from the base evaluation's test split is read by this module.
+The teacher sees questions of the teach split only. It never sees a validation question
+or a dev question, and nothing from the base evaluation's test split is read by this
+module.
 
 The loop stops when validation accuracy reaches the target, at the round limit, or when
 the budget guard refuses a call. Every round, accepted or not, is a line in
@@ -221,7 +225,9 @@ context) that answers questions over two AWS guides: the Amazon Bedrock User Gui
 Developer Guide (about 15 million characters, about 20,000 chunks). You cannot change the student's weights. You \
 change its PLAYBOOK: what it is told and shown. After each proposal, code runs the student on held-out validation \
 questions that you never see and keeps your playbook only if strictly more of them are answered correctly. \
-Otherwise the proposal is discarded.
+Otherwise the proposal is discarded. About two thirds of the validation questions are practice questions like the \
+ones you are shown; the rest are hand-written questions of the base evaluation's dev split, with a larger share of \
+unanswerable questions.
 
 How an answer is scored, by code and without a judge:
 - An answerable question is correct only if the final answer (a) contains the expected fact (regular expressions), \
@@ -345,7 +351,8 @@ def coach_prompt(
         parts.append(f"THIS ROUND'S SCOPE: {scope}. You may change only {SCOPES[scope]}")
     parts += [
         f"CURRENT PLAYBOOK ({current.version}):\n{playbooks.dump(current)}",
-        "VALIDATION with the current playbook (held out; numbers only): "
+        "VALIDATION with the current playbook (held out, numbers only: practice validation questions and the "
+        "hand-written dev questions of the base evaluation): "
         f"{correct}/{len(validation)} correct = {correct / max(len(validation), 1):.1%}. "
         f"By kind: {kind_line(validation)}. "
         f"Student calls per question: {calls:.2f}.\n"
@@ -382,7 +389,7 @@ SCOPES = {
     "worked examples": "worked examples to add or remove, and examples_per_question.",
 }
 # The scope of a round is ROTATION[number of coaching rounds so far % len(ROTATION)].
-ROTATION = ("worked examples", "search", "answer procedure", "answer wording", "search")
+ROTATION = ("answer procedure", "search", "answer wording", "worked examples", "search")
 
 
 def scope_of(coached: int) -> str:
@@ -447,12 +454,21 @@ def append_round(path: Path, entry: dict[str, Any]) -> None:
         handle.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
+def validation_questions(items: Sequence[PracticeItem], extra: Sequence[Question] = ()) -> list[Question]:
+    """The questions of the gate: the practice validation half, then the base dev split."""
+    return [*(item.as_question() for item in items if item.split == "validation"), *extra]
+
+
 def validation_block(ran: Sequence[Ran]) -> dict[str, Any]:
     summary = summarize([one.outcome for one in ran])
+    practice = [one for one in ran if one.question.split == "validation"]
+    dev = [one for one in ran if one.question.split != "validation"]
     return {
         "correct": summary["accuracy"]["count"],
         "questions": summary["accuracy"]["n"],
         "accuracy": summary["accuracy"]["share"],
+        "practice": {"correct": sum(1 for one in practice if one.outcome.correct), "questions": len(practice)},
+        "dev": {"correct": sum(1 for one in dev if one.outcome.correct), "questions": len(dev)},
         "by_kind": {kind: block["accuracy"]["count"] for kind, block in summary["by_kind"].items()},
         "by_kind_questions": {kind: block["accuracy"]["n"] for kind, block in summary["by_kind"].items()},
         "evidence_in_front": summary["ceilings"]["evidence_in_front"]["count"],
@@ -500,11 +516,12 @@ def run_rounds(
     count: CountTokens,
     config: LoopConfig,
     say: Callable[[str], None] = print,
+    extra_validation: Sequence[Question] = (),
 ) -> str:
     """Coaching rounds until a stop condition. Returns the reason for stopping."""
     by_id = {item.id: item for item in items}
     teach = [item.as_question() for item in items if item.split == "teach"]
-    validation = [item.as_question() for item in items if item.split == "validation"]
+    validation = validation_questions(items, extra_validation)
     random.Random(config.seed).shuffle(teach)
     current = playbooks.latest(harness.playbook_dir)
     current_ran = evaluate(current, validation)
@@ -593,9 +610,10 @@ def settings_round(
     chosen: RetrievalSettings,
     count: CountTokens | None,
     say: Callable[[str], None] = print,
+    extra_validation: Sequence[Question] = (),
 ) -> None:
     """Put the re-chosen retrieval settings through the same gate as every other change."""
-    validation = [item.as_question() for item in items if item.split == "validation"]
+    validation = validation_questions(items, extra_validation)
     current = playbooks.latest(harness.playbook_dir)
     rounds = read_rounds(harness.rounds_path)
     current_ran = evaluate(current, validation)
@@ -634,6 +652,7 @@ def recheck_excerpts(
     counts: Sequence[int],
     count: CountTokens | None,
     say: Callable[[str], None] = print,
+    extra_validation: Sequence[Question] = (),
 ) -> None:
     """After coaching: try the other numbers of excerpts with the final playbook, each through the gate.
 
@@ -644,7 +663,8 @@ def recheck_excerpts(
         current = playbooks.latest(harness.playbook_dir)
         if final_k == current.retrieval.final_k or final_k > current.retrieval.candidates:
             continue
-        settings_round(harness, evaluate, items, replace(current.retrieval, final_k=final_k), count, say)
+        proposed = replace(current.retrieval, final_k=final_k)
+        settings_round(harness, evaluate, items, proposed, count, say, extra_validation)
 
 
 def main() -> None:
@@ -693,17 +713,16 @@ def main() -> None:
             playbooks.save(base_playbook(deps.tuned), harness.playbook_dir)
         if not harness.settings_path.exists():
             base = playbooks.load(BASE_VERSION, harness.playbook_dir)
-            validation = [item.as_question() for item in items if item.split == "validation"]
-            chosen, log = choose_settings(deps, base, [*validation, *dev], gold, evaluate)
+            chosen, log = choose_settings(deps, base, validation_questions(items, dev), gold, evaluate)
             harness.results_dir.mkdir(parents=True, exist_ok=True)
             harness.settings_path.write_text(json.dumps(log, indent=2) + "\n", encoding="utf-8")
-            settings_round(harness, evaluate, items, chosen, count)
+            settings_round(harness, evaluate, items, chosen, count, extra_validation=dev)
         if arguments.settings_only:
             print("teach: settings stage done")
             return
-        reason = run_rounds(harness, evaluate, items, count, config)
+        reason = run_rounds(harness, evaluate, items, count, config, extra_validation=dev)
         if not arguments.no_recheck and not reason.startswith("target reached"):
-            recheck_excerpts(harness, evaluate, items, EXCERPT_COUNTS, count)
+            recheck_excerpts(harness, evaluate, items, EXCERPT_COUNTS, count, extra_validation=dev)
     final = playbooks.latest(harness.playbook_dir)
     stop = {
         "at": _now(),

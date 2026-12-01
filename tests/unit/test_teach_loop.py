@@ -161,13 +161,13 @@ def test_rounds_are_accepted_or_rejected_by_validation_and_all_of_them_are_logge
     assert reason == "round limit reached: 5 coaching rounds"
     rounds = read_rounds(made.rounds_path)
     assert [entry["scope"] for entry in rounds] == list(ROTATION)
-    assert [entry["status"] for entry in rounds] == ["rejected", "rejected", "accepted", "rejected", "accepted"]
-    # a worked example 2 -> 2 (tie), rewrite 2 -> 1 (regression), quote_first 2 -> 4, new wording 4 -> 4 (tie),
+    assert [entry["status"] for entry in rounds] == ["accepted", "rejected", "rejected", "rejected", "accepted"]
+    # quote_first 2 -> 4, rewrite 4 -> 3 (regression), new wording 4 -> 4 (tie), a worked example 4 -> 4 (tie),
     # second_try 4 -> 5
     assert [(e["validation_before"]["correct"], e["validation_after"]["correct"]) for e in rounds] == [
-        (2, 2),
-        (2, 1),
         (2, 4),
+        (4, 3),
+        (4, 4),
         (4, 4),
         (4, 5),
     ]
@@ -176,19 +176,40 @@ def test_rounds_are_accepted_or_rejected_by_validation_and_all_of_them_are_logge
     assert final.quote_first and final.second_try.enabled and not final.rewrite.enabled and not final.examples
     assert final.answer_instructions == ""  # the wording round was a tie and was not kept
     assert final.parent == "v001" and rounds[4]["version"] == "v002" and rounds[4]["from_version"] == "v001"
-    assert sorted(p.name for p in made.rejected_dir.iterdir()) == ["round01.yaml", "round02.yaml", "round04.yaml"]
-    third = rounds[2]
-    assert third["kind"] == "coach" and third["edit_summary"] == [
+    assert sorted(p.name for p in made.rejected_dir.iterdir()) == ["round02.yaml", "round03.yaml", "round04.yaml"]
+    first = rounds[0]
+    assert first["kind"] == "coach" and first["edit_summary"] == [
         "quote_first on (tie the citation to the copied sentence)"
     ]
-    assert third["paired"]["only_after_correct"] == 2 and third["teacher_cost_usd"] > 0
-    assert third["batch"]["questions"] == 6 and third["validation_before"]["questions"] == 7
-    assert rounds[3]["edits_dropped"] == ["wording for rewrite: outside this round's scope (answer wording)"]
+    assert first["paired"]["only_after_correct"] == 2 and first["teacher_cost_usd"] > 0
+    assert first["batch"]["questions"] == 6 and first["validation_before"]["questions"] == 7
+    assert first["validation_before"]["practice"] == {"correct": 2, "questions": 7}
+    assert first["validation_before"]["dev"] == {"correct": 0, "questions": 0}
+    assert rounds[2]["edits_dropped"] == ["wording for rewrite: outside this round's scope (answer wording)"]
     assert rounds[1]["batch"]["failures_shown"]  # ids of teach questions only
     assert all(
         shown.startswith("pr-pp-000") and int(shown[-1]) < 4 for e in rounds for shown in e["batch"]["failures_shown"]
     )
     assert len(Ledger(tmp_path / "ledger.jsonl").entries()) == 5
+
+
+def test_the_dev_split_can_be_part_of_the_gate(tmp_path: Path) -> None:
+    made = harness(tmp_path)
+    dev = [
+        Question(
+            f"pp-90{n}", "paraphrase", None, "doc", "dev", f"DEVWORD question {n}?", (QUOTE.format(n=n),), ("24",), None
+        )
+        for n in range(3)
+    ]
+    config = LoopConfig(max_rounds=1, batch_size=6)
+    run_rounds(made, FakeStudent(), items(), word_tokens, config, say=lambda _: None, extra_validation=dev)
+    [entry] = read_rounds(made.rounds_path)
+    assert entry["validation_before"]["questions"] == 10
+    assert (
+        entry["validation_before"]["practice"]["questions"] == 7 and entry["validation_before"]["dev"]["questions"] == 3
+    )
+    request = made.teacher.teacher.requests[0]  # type: ignore[attr-defined]
+    assert "DEVWORD" not in request.user and "HELDOUTWORD" not in request.user and "TEACHWORD" in request.user
 
 
 def test_the_teacher_never_sees_a_validation_question(tmp_path: Path) -> None:
@@ -201,12 +222,12 @@ def test_the_teacher_never_sees_a_validation_question(tmp_path: Path) -> None:
         assert "TEACHWORD" in request.user  # failures of the teach split are shown
         assert "HELDOUTWORD" not in request.user and "HELDOUTWORD" not in request.system
         assert "CURRENT PLAYBOOK" in request.user and "VALIDATION" in request.user
-    assert "THIS ROUND'S SCOPE: worked examples. You may change only worked examples" in requests[0].user
+    assert "THIS ROUND'S SCOPE: answer procedure. You may change only the switches quote_first" in requests[0].user
     assert "EARLIER ROUNDS" in requests[1].user
-    assert "- round 2 [scope: search]: REJECTED (validation 2 -> 1)" in requests[2].user
-    assert "Correct by kind, before -> after: paraphrase 2 -> 1, unanswerable 0 -> 0." in requests[2].user
+    assert "- round 1 [scope: answer procedure]: ACCEPTED as v001 (validation 2 -> 4)" in requests[1].user
+    assert "- round 2 [scope: search]: REJECTED (validation 4 -> 3)" in requests[2].user
+    assert "Correct by kind, before -> after: paraphrase 4 -> 3, unanswerable 0 -> 0." in requests[2].user
     assert "Failure types on validation with that candidate: fact right, citation does not cover" in requests[2].user
-    assert "- round 3 [scope: answer procedure]: ACCEPTED as v001 (validation 2 -> 4)" in requests[3].user
 
 
 def test_edits_outside_the_scope_of_a_round_are_dropped() -> None:
@@ -253,7 +274,7 @@ def test_the_loop_stops_at_the_target_and_at_the_budget(tmp_path: Path) -> None:
     reason = run_rounds(
         made, FakeStudent(), items(), word_tokens, LoopConfig(max_rounds=9, target=0.5), say=lambda _: None
     )
-    assert reason.startswith("target reached") and len(read_rounds(made.rounds_path)) == 3  # 4 of 7 after round 3
+    assert reason.startswith("target reached") and len(read_rounds(made.rounds_path)) == 1  # 4 of 7 after round 1
 
     poor = harness(tmp_path / "b", cap=0.001)
     reason = run_rounds(poor, FakeStudent(), items(), word_tokens, LoopConfig(max_rounds=9), say=lambda _: None)
