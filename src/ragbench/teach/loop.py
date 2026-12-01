@@ -23,8 +23,8 @@ One round:
 4. code applies the edits (dropping any that break a bound), runs the candidate on the
    validation questions, and accepts or rejects it.
 
-Each round has one scope, in a fixed rotation: the answer procedure, the answer wording,
-the search steps, the worked examples. The teacher may only edit what is in the round's
+Each round has one scope, in a fixed rotation: the answer step (its procedure and its
+wording), the search steps, the worked examples. The teacher may only edit what is in the round's
 scope and code drops the rest, so that the one number validation returns can be put down
 to one kind of change. (A candidate that changes the procedure, the wording and the
 examples at once is accepted or rejected as a whole, and nobody learns which part did it.)
@@ -382,14 +382,15 @@ SEARCH_WORDING = ("rewrite", "multi_query", "decompose", "second_try")
 ANSWER_WORDING = ("answer", "answer_reminder", "verify")
 
 SCOPES = {
-    "answer procedure": "the switches quote_first and verify, and nothing else. No wording, no examples.",
-    "answer wording": "the answer instructions, the reminder line and the wording of verify. No switches, no examples.",
+    "answer": "the switches quote_first and verify, the answer instructions, the reminder line and the wording "
+    "of verify. No examples, no search steps.",
     "search": "the switches rewrite, rerank_with_rewrite, multi_query, hypothetical_passage, decompose and "
     "second_try, the wording of those steps, and the vocabulary notes. Change one step at a time.",
     "worked examples": "worked examples to add or remove, and examples_per_question.",
 }
-# The scope of a round is ROTATION[number of coaching rounds so far % len(ROTATION)].
-ROTATION = ("answer procedure", "search", "answer wording", "worked examples", "search")
+# The scope of a round is ROTATION[number of coaching rounds so far % len(ROTATION)]. Search comes up
+# every second round, because most of the distance to the target is evidence that never reaches the prompt.
+ROTATION = ("answer", "search", "worked examples", "search")
 
 
 def scope_of(coached: int) -> str:
@@ -407,8 +408,8 @@ def restrict(edits: PlaybookEdits, scope: str) -> tuple[PlaybookEdits, list[str]
             outside.append(f"{what}: outside this round's scope ({scope})")
         return allowed
 
-    switches_in = {"answer procedure": ANSWER_SWITCHES, "search": SEARCH_SWITCHES}.get(scope, ())
-    wording_in = {"answer wording": ANSWER_WORDING, "search": SEARCH_WORDING}.get(scope, ())
+    switches_in = {"answer": ANSWER_SWITCHES, "search": SEARCH_SWITCHES}.get(scope, ())
+    wording_in = {"answer": ANSWER_WORDING, "search": SEARCH_WORDING}.get(scope, ())
     examples = scope == "worked examples"
     vocabulary = scope == "search"
     per_question = edits.examples_per_question

@@ -114,10 +114,22 @@ def _edits(**changes: object) -> PlaybookEdits:
 
 # What the scripted teacher proposes for each scope, in the order the scope comes up again.
 SCRIPTED_EDITS = {
-    "answer procedure": [
+    "answer": [
         _edits(
             diagnosis="The student cites the wrong excerpt: let it quote first.",
             switches=[SwitchEdit(name="quote_first", on=True, reason="tie the citation to the copied sentence")],
+        ),
+        _edits(
+            diagnosis="Tell the student to keep identifiers as written.",
+            instructions=[
+                InstructionEdit(
+                    target="answer",
+                    text="Answer only from the numbered excerpts. Keep names and numbers exactly as they are written.",
+                    reason="exact terms",
+                ),
+                # Outside the scope on purpose: the loop has to drop it.
+                InstructionEdit(target="rewrite", text="Name the feature.", reason="not in this round's scope"),
+            ],
         ),
     ],
     "search": [
@@ -156,20 +168,6 @@ SCRIPTED_EDITS = {
             ],
         ),
     ],
-    "answer wording": [
-        _edits(
-            diagnosis="Tell the student to keep identifiers as written.",
-            instructions=[
-                InstructionEdit(
-                    target="answer",
-                    text="Answer only from the numbered excerpts. Keep names and numbers exactly as they are written.",
-                    reason="exact terms",
-                ),
-                # Outside the scope on purpose: the loop has to drop it.
-                InstructionEdit(target="rewrite", text="Name the feature.", reason="not in this round's scope"),
-            ],
-        ),
-    ],
 }
 _SCOPE = re.compile(r"^THIS ROUND'S SCOPE: ([a-z ]+)\.", flags=re.MULTILINE)
 
@@ -182,7 +180,7 @@ class _CoachScript:
 
     def __call__(self, request: TeacherRequest) -> BaseModel:
         match = _SCOPE.search(request.user)
-        scope = match.group(1) if match else "answer procedure"
+        scope = match.group(1) if match else "answer"
         options = SCRIPTED_EDITS[scope]
         turn = self.seen.get(scope, 0)
         self.seen[scope] = turn + 1

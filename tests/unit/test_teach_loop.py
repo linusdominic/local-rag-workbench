@@ -160,23 +160,23 @@ def test_rounds_are_accepted_or_rejected_by_validation_and_all_of_them_are_logge
     reason = run_rounds(made, student, items(), word_tokens, LoopConfig(max_rounds=5, batch_size=6), say=lambda _: None)
     assert reason == "round limit reached: 5 coaching rounds"
     rounds = read_rounds(made.rounds_path)
-    assert [entry["scope"] for entry in rounds] == list(ROTATION)
-    assert [entry["status"] for entry in rounds] == ["accepted", "rejected", "rejected", "rejected", "accepted"]
-    # quote_first 2 -> 4, rewrite 4 -> 3 (regression), new wording 4 -> 4 (tie), a worked example 4 -> 4 (tie),
-    # second_try 4 -> 5
+    assert [entry["scope"] for entry in rounds] == ["answer", "search", "worked examples", "search", "answer"]
+    assert [entry["status"] for entry in rounds] == ["accepted", "rejected", "rejected", "accepted", "rejected"]
+    # quote_first 2 -> 4, rewrite 4 -> 3 (regression), a worked example 4 -> 4 (tie), second_try 4 -> 5,
+    # new wording 5 -> 5 (tie)
     assert [(e["validation_before"]["correct"], e["validation_after"]["correct"]) for e in rounds] == [
         (2, 4),
         (4, 3),
         (4, 4),
-        (4, 4),
         (4, 5),
+        (5, 5),
     ]
     assert playbooks.versions(made.playbook_dir) == ["v000", "v001", "v002"]
     final = playbooks.latest(made.playbook_dir)
     assert final.quote_first and final.second_try.enabled and not final.rewrite.enabled and not final.examples
     assert final.answer_instructions == ""  # the wording round was a tie and was not kept
-    assert final.parent == "v001" and rounds[4]["version"] == "v002" and rounds[4]["from_version"] == "v001"
-    assert sorted(p.name for p in made.rejected_dir.iterdir()) == ["round02.yaml", "round03.yaml", "round04.yaml"]
+    assert final.parent == "v001" and rounds[3]["version"] == "v002" and rounds[3]["from_version"] == "v001"
+    assert sorted(p.name for p in made.rejected_dir.iterdir()) == ["round02.yaml", "round03.yaml", "round05.yaml"]
     first = rounds[0]
     assert first["kind"] == "coach" and first["edit_summary"] == [
         "quote_first on (tie the citation to the copied sentence)"
@@ -185,7 +185,7 @@ def test_rounds_are_accepted_or_rejected_by_validation_and_all_of_them_are_logge
     assert first["batch"]["questions"] == 6 and first["validation_before"]["questions"] == 7
     assert first["validation_before"]["practice"] == {"correct": 2, "questions": 7}
     assert first["validation_before"]["dev"] == {"correct": 0, "questions": 0}
-    assert rounds[2]["edits_dropped"] == ["wording for rewrite: outside this round's scope (answer wording)"]
+    assert rounds[4]["edits_dropped"] == ["wording for rewrite: outside this round's scope (answer)"]
     assert rounds[1]["batch"]["failures_shown"]  # ids of teach questions only
     assert all(
         shown.startswith("pr-pp-000") and int(shown[-1]) < 4 for e in rounds for shown in e["batch"]["failures_shown"]
@@ -222,9 +222,9 @@ def test_the_teacher_never_sees_a_validation_question(tmp_path: Path) -> None:
         assert "TEACHWORD" in request.user  # failures of the teach split are shown
         assert "HELDOUTWORD" not in request.user and "HELDOUTWORD" not in request.system
         assert "CURRENT PLAYBOOK" in request.user and "VALIDATION" in request.user
-    assert "THIS ROUND'S SCOPE: answer procedure. You may change only the switches quote_first" in requests[0].user
+    assert "THIS ROUND'S SCOPE: answer. You may change only the switches quote_first" in requests[0].user
     assert "EARLIER ROUNDS" in requests[1].user
-    assert "- round 1 [scope: answer procedure]: ACCEPTED as v001 (validation 2 -> 4)" in requests[1].user
+    assert "- round 1 [scope: answer]: ACCEPTED as v001 (validation 2 -> 4)" in requests[1].user
     assert "- round 2 [scope: search]: REJECTED (validation 4 -> 3)" in requests[2].user
     assert "Correct by kind, before -> after: paraphrase 4 -> 3, unanswerable 0 -> 0." in requests[2].user
     assert "Failure types on validation with that candidate: fact right, citation does not cover" in requests[2].user
@@ -253,11 +253,10 @@ def test_edits_outside_the_scope_of_a_round_are_dropped() -> None:
             "remove_vocabulary": [{"key": "k", "reason": "r"}],
         }
     )
-    procedure, outside = restrict(everything, "answer procedure")
-    assert [s.name for s in procedure.switches] == ["quote_first"] and not procedure.instructions
-    assert procedure.examples_per_question is None and not procedure.add_examples and len(outside) == 10
-    wording, _ = restrict(everything, "answer wording")
-    assert [i.target for i in wording.instructions] == ["answer", "verify"] and not wording.switches
+    answer, outside = restrict(everything, "answer")
+    assert [s.name for s in answer.switches] == ["quote_first"]
+    assert [i.target for i in answer.instructions] == ["answer", "verify"]
+    assert answer.examples_per_question is None and not answer.add_examples and len(outside) == 8
     search, _ = restrict(everything, "search")
     assert [s.name for s in search.switches] == ["rewrite", "rerank_with_rewrite"]
     assert [i.target for i in search.instructions] == ["rewrite"] and search.add_vocabulary and search.remove_vocabulary
@@ -265,7 +264,7 @@ def test_edits_outside_the_scope_of_a_round_are_dropped() -> None:
     assert examples.examples_per_question == 2 and examples.add_examples and examples.remove_examples
     assert not examples.switches and not examples.instructions and not examples.add_vocabulary
     assert "switch quote_first: outside this round's scope (worked examples)" in outside
-    assert [scope_of(n) for n in range(7)] == [*ROTATION, ROTATION[0], ROTATION[1]]
+    assert [scope_of(n) for n in range(6)] == [*ROTATION, ROTATION[0], ROTATION[1]]
     assert set(ROTATION) == set(SCOPES)
 
 
