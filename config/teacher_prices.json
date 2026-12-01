@@ -1,0 +1,13 @@
+{
+  "note": "US dollars per million tokens for the teacher model on the Claude API, from Anthropic's model and pricing table (table dated 2026-11-03). A 5-minute cache write costs 1.25 times the input price, a 1-hour cache write 2 times.",
+  "read_on": "2026-12-01",
+  "models": {
+    "claude-opus-5-5": {
+      "input": 4.0,
+      "output": 20.0,
+      "cache_read": 0.2,
+      "cache_write_5m": 5.0,
+      "cache_write_1h": 8.0
+    }
+  }
+}
