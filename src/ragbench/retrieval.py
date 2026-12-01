@@ -104,7 +104,17 @@ SQL_BY_MODE = {"dense": DENSE_SQL, "keyword": KEYWORD_SQL, "hybrid": HYBRID_SQL}
 # Session settings for a dense scan through the HNSW index. With a document filter the
 # index returns rows the WHERE clause rejects; the iterative scan (pgvector 0.8) keeps
 # reading the graph until the LIMIT is filled.
-HNSW_SETTINGS = ("SET LOCAL hnsw.ef_search = 100", "SET LOCAL hnsw.iterative_scan = strict_order")
+DEFAULT_EF_SEARCH = 100
+
+
+def hnsw_settings(ef_search: int = DEFAULT_EF_SEARCH) -> tuple[str, ...]:
+    """The two SET LOCAL statements for an index scan. ef_search is an integer from code, never user text."""
+    if not 1 <= ef_search <= 1000:
+        raise ValueError("ef_search must be between 1 and 1000")
+    return (f"SET LOCAL hnsw.ef_search = {int(ef_search)}", "SET LOCAL hnsw.iterative_scan = strict_order")
+
+
+HNSW_SETTINGS = hnsw_settings()
 # Session settings that force an exact scan, for the comparison against the index.
 EXACT_SETTINGS = ("SET LOCAL enable_indexscan = off", "SET LOCAL enable_bitmapscan = off")
 
@@ -165,6 +175,7 @@ def search(
     rrf_k: int,
     document: str | None = None,
     exact: bool = False,
+    ef_search: int = DEFAULT_EF_SEARCH,
 ) -> SearchResult:
     """Run one retrieval statement and return its rows in fused order."""
     if mode not in SQL_BY_MODE:
@@ -179,7 +190,7 @@ def search(
         parameters["question"] = question
     if mode == "hybrid":
         parameters["rrf_k"] = rrf_k
-    settings = EXACT_SETTINGS if exact else HNSW_SETTINGS
+    settings = EXACT_SETTINGS if exact else hnsw_settings(ef_search)
     started = time.perf_counter()
     with connection.cursor() as cursor:
         for statement in settings:

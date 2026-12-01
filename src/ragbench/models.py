@@ -46,6 +46,11 @@ class Completion:
 class AnswerModel(Protocol):
     def complete(self, system: str, user: str) -> Completion: ...
 
+    def chat(self, messages: list[dict[str, str]], max_tokens: int | None = None) -> Completion:
+        """A whole conversation (system, then user and assistant turns). The taught pipeline uses it
+        for worked examples given as earlier turns and for its short search steps."""
+        ...
+
 
 class ModelServerError(RuntimeError):
     pass
@@ -113,11 +118,19 @@ class LlamaAnswerModel:
         self._seed = seed
 
     def complete(self, system: str, user: str) -> Completion:
+        return self.chat([{"role": "system", "content": system}, {"role": "user", "content": user}])
+
+    def count(self, text: str) -> int:
+        """Tokens of the answer model's own tokenizer."""
+        payload = _post(self._client, "/tokenize", {"content": text})
+        return len(payload["tokens"])
+
+    def chat(self, messages: list[dict[str, str]], max_tokens: int | None = None) -> Completion:
         body = {
-            "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
+            "messages": messages,
             "temperature": 0.0,
             "seed": self._seed,
-            "max_tokens": self._max_tokens,
+            "max_tokens": self._max_tokens if max_tokens is None else max_tokens,
             # A cached prefix changes nothing in the text at temperature 0, but it would make
             # the generate timing depend on the previous question.
             "cache_prompt": False,

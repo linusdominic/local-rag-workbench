@@ -57,6 +57,11 @@ class OverlapReranker:
 class EchoAnswerModel:
     """Answers with the first sentence of excerpt [1] and cites it, or refuses when there is none."""
 
+    def chat(self, messages: list[dict[str, str]], max_tokens: int | None = None) -> Completion:
+        system = next((m["content"] for m in messages if m["role"] == "system"), "")
+        user = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
+        return self.complete(system, user)
+
     def complete(self, system: str, user: str) -> Completion:
         match = re.search(r"^\[1\][^\n]*\n(.+?)(?:\n\[2\]|\nQuestion:)", user, flags=re.DOTALL | re.MULTILINE)
         if match is None:

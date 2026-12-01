@@ -36,6 +36,7 @@ class RetrievalConfig:
     document: str | None = None
     abstain: bool = True
     exact: bool = False
+    ef_search: int = 100
 
     def validate(self) -> None:
         if self.search not in SEARCH_MODES:
@@ -120,6 +121,7 @@ def retrieve(question: str, config: RetrievalConfig, deps: Deps) -> RetrievalTra
         rrf_k=config.rrf_k,
         document=config.document,
         exact=config.exact,
+        ef_search=config.ef_search,
     )
     timings["search"] = result.milliseconds
     ranked = list(result.candidates)
