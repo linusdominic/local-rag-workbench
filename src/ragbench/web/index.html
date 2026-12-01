@@ -9,7 +9,7 @@
     --bg: #f6f7f9; --panel: #ffffff; --ink: #1c2330; --muted: #5d6878; --line: #d9dee6;
     --accent: #1f5fbf; --accent-ink: #ffffff; --soft: #eef2f8; --warn: #a15c00; --warn-bg: #fff4e0;
     --ok: #1d6b3a; --ok-bg: #e6f4ea; --bad: #a32020; --bad-bg: #fdecec;
-    --embed: #7a5cc2; --search: #1f8a8a; --rerank: #c27a1f; --generate: #1f5fbf;
+    --embed: #7a5cc2; --search: #1f8a8a; --rerank: #c27a1f; --generate: #1f5fbf; --steps: #b04a8c;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
@@ -17,7 +17,7 @@
       --bg: #12161d; --panel: #1a202a; --ink: #e4e8ef; --muted: #9aa5b5; --line: #2c3542;
       --accent: #6ea6f5; --accent-ink: #0d1420; --soft: #222a36; --warn: #f0b860; --warn-bg: #3a2c12;
       --ok: #7fd49b; --ok-bg: #173323; --bad: #f19090; --bad-bg: #3a1a1a;
-      --embed: #a995e6; --search: #5cc7c7; --rerank: #e6a95c; --generate: #6ea6f5;
+      --embed: #a995e6; --search: #5cc7c7; --rerank: #e6a95c; --generate: #6ea6f5; --steps: #e08fc4;
     }
   }
   * { box-sizing: border-box; }
@@ -62,7 +62,13 @@
   .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 12.5px; color: var(--muted); }
   .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
   .s-embed { background: var(--embed); } .s-search { background: var(--search); }
-  .s-rerank { background: var(--rerank); } .s-generate { background: var(--generate); }
+  .s-rerank { background: var(--rerank); } .s-generate { background: var(--generate); } .s-steps { background: var(--steps); }
+  .taught { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 10px 0; }
+  .taught h3 { margin: 0 0 6px; }
+  .taught ul { margin: 4px 0 6px; padding-left: 18px; }
+  .taught li { overflow-wrap: anywhere; }
+  .taught .src { font: 12px var(--mono); color: var(--muted); margin-right: 6px; }
+  .config.locked .base-only { opacity: .45; }
   h3 { font-size: 14px; margin: 16px 0 6px; }
   .excerpt { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
   .excerpt.cited { border-color: var(--accent); }
@@ -98,6 +104,7 @@
         <select id="document"><option value="">both guides</option></select>
       </label>
       <label><input type="checkbox" id="compare"> compare with a second configuration</label>
+      <label class="hidden" id="taught-option"><input type="checkbox" id="taught"> with and without the taught playbook, side by side</label>
       <span id="status" class="muted"></span>
     </div>
     <div class="samples" id="samples"></div>
@@ -111,6 +118,7 @@
         <label>search <select class="search"><option value="hybrid">dense + keyword</option><option value="dense">dense only</option><option value="keyword">keyword only</option></select></label>
         <label><input type="checkbox" class="rerank" checked> rerank</label>
         <label><input type="checkbox" class="abstain" checked> abstain below cut-off</label>
+        <label class="playbook-option hidden">playbook <select class="playbook"><option value="none">none (base pipeline)</option></select></label>
       </div>
       <div class="result muted">No question asked yet.</div>
     </section>
@@ -121,6 +129,7 @@
         <label>search <select class="search"><option value="hybrid">dense + keyword</option><option value="dense" selected>dense only</option><option value="keyword">keyword only</option></select></label>
         <label><input type="checkbox" class="rerank"> rerank</label>
         <label><input type="checkbox" class="abstain" checked> abstain below cut-off</label>
+        <label class="playbook-option hidden">playbook <select class="playbook"><option value="none">none (base pipeline)</option></select></label>
       </div>
       <div class="result muted">The common baseline: fixed windows per page, dense search only.</div>
     </section>
@@ -136,7 +145,8 @@ const SAMPLES = [
   "¿Qué lenguajes admite el Code Interpreter de AgentCore?",
   "What is the capital of Australia?"
 ];
-const STAGES = ["embed", "search", "rerank", "generate"];
+const STAGES = ["steps", "embed", "search", "rerank", "generate"];
+const STAGE_NAMES = { steps: "search steps (answer model)" };
 const $ = (selector, root = document) => root.querySelector(selector);
 
 function el(tag, attributes = {}, ...children) {
@@ -212,6 +222,7 @@ function renderBadges(data) {
   if (c.no_citation) add("no citation", "bad");
   if (c.only_citations) add("only citation markers", "bad");
   if (c.refusal_with_citation) add("refusal with a citation", "bad");
+  if (data.playbook) add(`playbook ${data.playbook.version}: ${data.playbook.student_calls} call(s) to the answer model`);
   add(`${data.config.chunking}, ${data.config.search}${data.config.rerank ? ", rerank" : ""}, N=${data.config.candidates}, K=${data.config.final_k}`);
   if (data.usage.prompt_tokens) add(`${data.usage.prompt_tokens} prompt tokens, ${data.usage.completion_tokens} generated`);
   return row;
@@ -224,10 +235,11 @@ function renderTiming(data) {
   const bar = el("div", { class: "bar", role: "img", "aria-label": "time per stage" });
   const legend = el("div", { class: "legend" });
   for (const stage of present) {
-    const segment = el("span", { class: `s-${stage}`, title: `${stage}: ${timings[stage].toFixed(0)} ms` });
+    const name = STAGE_NAMES[stage] || stage;
+    const segment = el("span", { class: `s-${stage}`, title: `${name}: ${timings[stage].toFixed(0)} ms` });
     segment.style.width = `${(100 * timings[stage] / total).toFixed(2)}%`;
     bar.append(segment);
-    legend.append(el("span", {}, el("i", { class: `s-${stage}` }), `${stage} ${timings[stage].toFixed(0)} ms`));
+    legend.append(el("span", {}, el("i", { class: `s-${stage}` }), `${name} ${timings[stage].toFixed(0)} ms`));
   }
   legend.append(el("span", { text: `total ${timings.total.toFixed(0)} ms` }));
   return el("div", { class: "timing" }, bar, legend);
@@ -259,9 +271,44 @@ function renderExcerpt(excerpt, position) {
   return node;
 }
 
+function renderPlaybook(data) {
+  // What the taught playbook did for this question: the queries it searched, the sentence the
+  // answer rests on, and the worked examples that were shown to the answer model.
+  const used = data.playbook;
+  const box = el("div", { class: "taught" });
+  box.append(el("h3", { text: `Playbook ${used.version}` }));
+  const extra = used.queries.filter(query => query.source !== "question");
+  if (extra.length) {
+    box.append(el("div", { class: "muted", text: "Queries the answer model wrote (the question itself is always searched):" }));
+    const list = el("ul");
+    for (const query of extra) {
+      list.append(el("li", {}, el("span", { class: "src", text: query.source }), query.text));
+    }
+    box.append(list);
+  } else {
+    box.append(el("div", { class: "muted", text: "No search step added a query." }));
+  }
+  if (used.quotes.length) {
+    box.append(el("div", { class: "muted", text: "Sentence the answer rests on (the citation follows it):" }));
+    const list = el("ul");
+    for (const quote of used.quotes) list.append(el("li", { text: quote }));
+    box.append(list);
+  }
+  box.append(el("div", { class: "muted", text: used.examples_used.length
+    ? `Worked examples shown: ${used.examples_used.join(", ")}`
+    : "No worked example was shown." }));
+  const steps = used.steps.map(step => `--- ${step.step} (${step.prompt_tokens} prompt tokens, ${step.ms.toFixed(0)} ms) ---\n${step.output}`);
+  if (steps.length) {
+    box.append(el("details", {}, el("summary", { text: `What the answer model wrote at each step (${steps.length})` }),
+      el("pre", { text: steps.join("\n\n") })));
+  }
+  return box;
+}
+
 function renderResult(data, column) {
   const out = el("div", { class: "result" });
   out.append(renderAnswer(data, column), renderBadges(data), renderTiming(data));
+  if (data.playbook) out.append(renderPlaybook(data));
   out.append(el("h3", { text: `Excerpts (${data.excerpts.length} shown, in final order)` }));
   if (!data.excerpts.length) out.append(el("p", { class: "muted", text: "Nothing was retrieved." }));
   data.excerpts.forEach((excerpt, index) => out.append(renderExcerpt(excerpt, index + 1)));
@@ -278,8 +325,62 @@ function configOf(column) {
     chunking: $(".chunking", column).value,
     search: $(".search", column).value,
     rerank: $(".rerank", column).checked,
-    abstain: $(".abstain", column).checked
+    abstain: $(".abstain", column).checked,
+    playbook: $(".playbook", column).value
   };
+}
+
+function lockConfig(column) {
+  // A playbook brings its own retrieval settings, so the four base switches do not apply with one.
+  const taught = $(".playbook", column).value !== "none";
+  $(".config", column).classList.toggle("locked", taught);
+  for (const control of column.querySelectorAll(".chunking, .search, .rerank, .abstain")) {
+    control.disabled = taught;
+    control.closest("label").classList.add("base-only");
+  }
+}
+
+async function loadPlaybooks() {
+  // An API without taught playbooks (or an older one without this route) leaves the switch hidden.
+  let data;
+  try {
+    const response = await fetch("/playbooks");
+    if (!response.ok) return;
+    data = await response.json();
+  } catch (error) {
+    return;
+  }
+  const taught = data.playbooks.filter(item => item.version !== "v000");
+  if (!taught.length) return;
+  for (const select of document.querySelectorAll(".playbook")) {
+    for (const item of data.playbooks) {
+      const steps = item.search_steps.length ? item.search_steps.join(" + ") : "no search step";
+      select.append(el("option", { value: item.version, text: `${item.version} (${steps}${item.quote_first ? ", quote first" : ""})` }));
+    }
+    select.addEventListener("change", () => lockConfig(select.closest(".col")));
+  }
+  for (const label of document.querySelectorAll(".playbook-option")) label.classList.remove("hidden");
+  $("#taught-option").classList.remove("hidden");
+  $("#taught").addEventListener("change", event => {
+    const [a, b] = ["a", "b"].map(name => $(`[data-col="${name}"]`));
+    $("#compare").checked = event.target.checked;
+    $("#compare").dispatchEvent(new Event("change"));
+    $(".playbook", a).value = "none";
+    $(".playbook", b).value = event.target.checked ? data.latest : "none";
+    if (event.target.checked) {
+      // Column A is the base system as it is evaluated: section chunks, dense + keyword, rerank, cut-off.
+      $(".chunking", a).value = "section";
+      $(".search", a).value = "hybrid";
+      $(".rerank", a).checked = true;
+      $(".abstain", a).checked = true;
+    }
+    lockConfig(a);
+    lockConfig(b);
+  });
+  if (new URLSearchParams(location.search).get("taught") === "1") {
+    $("#taught").checked = true;
+    $("#taught").dispatchEvent(new Event("change"));
+  }
 }
 
 const UNREACHABLE = location.protocol === "file:"
@@ -345,18 +446,17 @@ for (const sample of SAMPLES) {
   button.addEventListener("click", () => { $("#question").value = sample; askAll(); });
   $("#samples").append(button);
 }
-// A link can carry a question: /?q=...&compare=1 fills the box, and &run=1 asks it at once.
+// A link can carry a question: /?q=...&compare=1 fills the box, &taught=1 puts the taught playbook
+// beside the base pipeline, and &run=1 asks at once.
 const query = new URLSearchParams(location.search);
 if (query.get("compare") === "1") {
   $("#compare").checked = true;
   $("#compare").dispatchEvent(new Event("change"));
 }
+const ready = Promise.all([loadDocuments(), loadPlaybooks()]);
 if (query.get("q")) {
   $("#question").value = query.get("q");
-  if (query.get("run") === "1") loadDocuments().then(askAll);
-  else loadDocuments();
-} else {
-  loadDocuments();
+  if (query.get("run") === "1") ready.then(askAll);
 }
 </script>
 </body>

@@ -3,6 +3,7 @@
     GET  /healthz           database and model servers reachable?
     GET  /documents         the ingested documents and their chunk counts
     POST /ask               answer one question and return all the evidence
+    GET  /playbooks         the taught playbooks that /ask can answer with
     GET  /pdf/{document}    the local PDF of a known document id, so a citation can link to #page=N
     GET  /                  the web page
 
@@ -13,7 +14,7 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator, Iterator
 from contextlib import asynccontextmanager, contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
 
@@ -36,6 +37,9 @@ from ragbench.models import (
 )
 from ragbench.parse import corpus_documents
 from ragbench.pipeline import Deps, ask, default_config, load_titles, result_payload
+from ragbench.teach import playbook as playbooks
+from ragbench.teach.playbook import PLAYBOOK_DIR, PlaybookError
+from ragbench.teach.student import Prepared, ask_taught, prepare, taught_payload
 from ragbench.tuned import Tuned, load_tuned
 
 WEB_DIR = Path(__file__).parent / "web"
@@ -51,6 +55,12 @@ class AskRequest(BaseModel):
     candidates: int | None = Field(default=None, ge=1, le=100)
     final_k: int | None = Field(default=None, ge=1, le=10)
     rrf_k: int | None = Field(default=None, ge=1, le=1000)
+    playbook: str = Field(
+        default="none",
+        pattern=r"^(none|v\d{3})$",
+        description="'none' for the base pipeline, or a version from GET /playbooks. A playbook brings its own "
+        "retrieval settings, so chunking, search, rerank, abstain, candidates, final_k and rrf_k are ignored with one.",
+    )
 
 
 @dataclass
@@ -63,6 +73,14 @@ class Services:
     reranker: Reranker
     answer_model: AnswerModel
     database_url: str | None
+    playbook_dir: Path = PLAYBOOK_DIR
+    _prepared: dict[str, Prepared] = field(default_factory=dict)
+
+    def prepared(self, version: str) -> Prepared:
+        """A playbook with the embeddings of its worked examples, loaded once per version."""
+        if version not in self._prepared:
+            self._prepared[version] = prepare(playbooks.load(version, self.playbook_dir), self.embedder)
+        return self._prepared[version]
 
     @contextmanager
     def connection(self) -> Iterator[psycopg.Connection[tuple[object, ...]]]:
@@ -164,6 +182,27 @@ def create_app(services: Services | None = None) -> FastAPI:
             "defaults": {"candidates": svc.tuned.candidates, "final_k": svc.tuned.final_k, "rrf_k": svc.tuned.rrf_k},
         }
 
+    @app.get("/playbooks")
+    def list_playbooks() -> dict[str, Any]:
+        svc = current()
+        listed = []
+        for version in playbooks.versions(svc.playbook_dir):
+            playbook = playbooks.load(version, svc.playbook_dir)
+            listed.append(
+                {
+                    "version": version,
+                    "note": playbook.note,
+                    "retrieval": playbook.retrieval.label(),
+                    "search_steps": playbook.search_steps_on,
+                    "quote_first": playbook.quote_first,
+                    "verify": playbook.verify.enabled,
+                    "examples": len(playbook.examples),
+                    "examples_per_question": playbook.examples_per_question,
+                    "vocabulary_notes": len(playbook.vocabulary),
+                }
+            )
+        return {"playbooks": listed, "latest": listed[-1]["version"] if listed else None}
+
     @app.post("/ask")
     def ask_question(request: AskRequest) -> dict[str, Any]:
         svc = current()
@@ -188,6 +227,14 @@ def create_app(services: Services | None = None) -> FastAPI:
             config.validate()
         except ValueError as error:
             raise HTTPException(status_code=422, detail=str(error)) from error
+        prepared: Prepared | None = None
+        if request.playbook != "none":
+            try:
+                prepared = svc.prepared(request.playbook)
+            except PlaybookError as error:
+                raise HTTPException(status_code=404, detail=str(error)) from error
+            except ModelServerError as error:
+                raise HTTPException(status_code=503, detail=str(error)) from error
         with svc.connection() as connection:
             deps = Deps(
                 connection=connection,
@@ -198,6 +245,8 @@ def create_app(services: Services | None = None) -> FastAPI:
                 titles=load_titles(connection),
             )
             try:
+                if prepared is not None:
+                    return taught_payload(ask_taught(question, prepared, deps, request.document))
                 result = ask(question, config, deps)
             except ModelServerError as error:
                 raise HTTPException(status_code=503, detail=str(error)) from error
