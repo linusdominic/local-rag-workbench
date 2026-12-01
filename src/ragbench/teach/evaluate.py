@@ -190,6 +190,7 @@ def build_report() -> dict[str, Any]:
                 for key in (
                     "round",
                     "kind",
+                    "text",
                     "scope",
                     "at",
                     "status",

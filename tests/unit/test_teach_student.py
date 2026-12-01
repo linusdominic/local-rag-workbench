@@ -143,16 +143,18 @@ def test_the_citation_goes_to_the_excerpt_that_holds_the_quote() -> None:
     assert assign_citations("The default is 24 hours. [2]", EXCERPTS) == ("The default is 24 hours. [2]", [])
 
 
-def test_one_list_is_returned_as_it_is_and_several_are_fused() -> None:
+def test_one_list_is_returned_as_it_is_and_further_lists_only_add() -> None:
     only = [candidate(1, 1), candidate(2, 2), candidate(3, 3)]
-    assert fuse_lists([only], rrf_k=10, limit=2) == only[:2]
+    assert fuse_lists([only], limit=2) == only[:2]
     first = [candidate(1, 1), candidate(2, 2), candidate(3, 3)]
-    second = [candidate(3, 1), candidate(4, 2)]
-    fused = fuse_lists([first, second], rrf_k=10, limit=3)
-    # scores: 3 -> 1/13 + 1/11 = 0.1678; 1 -> 1/11 = 0.0909; 2 and 4 -> 1/12 each, the tie goes to the lower id
-    assert [c.chunk_id for c in fused] == [3, 1, 2]
-    assert [c.fused_rank for c in fused] == [1, 2, 3]
-    assert abs((fused[0].fused_score or 0) - (1 / 13 + 1 / 11)) < 1e-12
+    second = [candidate(3, 1), candidate(4, 2), candidate(5, 3), candidate(6, 4)]
+    third = [candidate(7, 1), candidate(4, 2)]
+    fused = fuse_lists([first, second, third], limit=3, extra_per_query=2)
+    # The question's own candidates all stay, in their order. The second query adds 4 and 5 (two new ones,
+    # 3 is already there, 6 is over its allowance), the third adds 7.
+    assert [c.chunk_id for c in fused] == [1, 2, 3, 4, 5, 7]
+    assert [c.fused_rank for c in fused] == [1, 2, 3, 4, 5, 6]
+    assert {c.chunk_id for c in first} <= {c.chunk_id for c in fused}
 
 
 def test_the_best_of_each_part_gets_a_place() -> None:

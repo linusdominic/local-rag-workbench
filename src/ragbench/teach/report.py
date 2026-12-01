@@ -69,6 +69,8 @@ def bounds_sentence(report: dict[str, Any]) -> str:
 def round_table(rounds: list[dict[str, Any]]) -> str:
     rows = []
     for entry in rounds:
+        if entry["kind"] == "note":
+            continue
         before = entry["validation_before"]
         after = entry.get("validation_after") or before
         scope = entry.get("scope") or ("settings" if entry["kind"] == "settings" else "any")
@@ -307,9 +309,9 @@ def write_report(report: dict[str, Any], path: Path) -> None:
             "",
         ]
         out += [round_table(rounds), ""]
-        accepted = sum(1 for entry in rounds if entry["status"] == "accepted")
-        rejected = sum(1 for entry in rounds if entry["status"] == "rejected")
-        failed = sum(1 for entry in rounds if entry["status"] == "failed")
+        accepted = sum(1 for entry in rounds if entry.get("status") == "accepted")
+        rejected = sum(1 for entry in rounds if entry.get("status") == "rejected")
+        failed = sum(1 for entry in rounds if entry.get("status") == "failed")
         stopped = report.get("stopped") or {}
         out += [
             f"{accepted} accepted, {rejected} rejected"
@@ -321,6 +323,11 @@ def write_report(report: dict[str, Any], path: Path) -> None:
             dropped = entry.get("edits_dropped") or []
             if dropped:
                 out += [f"Round {entry['round']}, edits dropped by code: " + "; ".join(dropped) + ".", ""]
+        notes = [entry for entry in rounds if entry["kind"] == "note"]
+        if notes:
+            out += ["Changes to the harness between rounds, as they were written into the round log:", ""]
+            out += [f"- {entry['at']}: {entry['text']}" for entry in notes]
+            out += [""]
 
     first = report.get("first_attempt") or []
     if first:

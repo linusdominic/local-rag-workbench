@@ -17,6 +17,7 @@ from ragbench.teach.loop import (
     ROTATION,
     SCOPES,
     LoopConfig,
+    append_note,
     base_playbook,
     failure_type,
     read_rounds,
@@ -341,3 +342,17 @@ def test_the_number_of_excerpts_is_checked_again_after_coaching(tmp_path: Path) 
     assert [(e["kind"], e["status"]) for e in rounds] == [("settings", "accepted"), ("settings", "rejected")]
     assert "K=8" in rounds[0]["proposed"] and "K=10" in rounds[1]["proposed"]
     assert playbooks.latest(made.playbook_dir).retrieval.final_k == 8
+
+
+def test_a_note_about_the_harness_is_shown_to_the_teacher_and_is_not_a_round(tmp_path: Path) -> None:
+    made = harness(tmp_path)
+    config = LoopConfig(max_rounds=1, batch_size=6)
+    run_rounds(made, FakeStudent(), items(), word_tokens, config, say=lambda _: None)
+    append_note(made.rounds_path, "From round 2 on the lists\nare fused differently.")
+    run_rounds(made, FakeStudent(), items(), word_tokens, LoopConfig(max_rounds=2, batch_size=6), say=lambda _: None)
+    rounds = read_rounds(made.rounds_path)
+    assert [entry["kind"] for entry in rounds] == ["coach", "note", "coach"]
+    assert [entry.get("round") for entry in rounds] == [1, None, 2]
+    assert rounds[2]["scope"] == ROTATION[1]
+    request = made.teacher.teacher.requests[1]  # type: ignore[attr-defined]
+    assert "- note from the harness: From round 2 on the lists are fused differently." in request.user

@@ -12,7 +12,9 @@ Search steps (every one is an extra call to the answer model):
                   query as well, and a candidate keeps the higher of its two scores
     multi_query   three different queries, and optionally a short passage that would
                   answer the question; every query is searched and the lists are fused
-                  before the reranker reads them against the ORIGINAL question
+                  before the reranker reads them against the ORIGINAL question. Fused
+                  means: every candidate of the original question stays, and each further
+                  query adds its 30 best candidates that are not there yet
     decompose     for a question about two things, one query per part; the best excerpts
                   of each part are kept in the prompt
     second_try    when the first pass ends in a refusal, one more search with a different
@@ -68,6 +70,7 @@ from ragbench.retrieval import Candidate, SearchResult, search
 from ragbench.teach.playbook import Example, Playbook, RetrievalSettings, select_examples, word_tokens
 
 PART_CANDIDATES = 20  # how many candidates of each part of a decomposed question the reranker reads
+EXTRA_PER_QUERY = 30  # new candidates that each query beyond the original question may add
 ATTRIBUTION_MARGIN = 1.0  # a runner-up within this many logits of the best excerpt is cited as well
 ATTRIBUTION_SENTENCES = 4  # sentences of an answer that get a citation of their own
 STEP_MAX_TOKENS = 160
@@ -520,30 +523,29 @@ class _Run:
         return ranked
 
 
-def fuse_lists(lists: list[list[Candidate]], rrf_k: int, limit: int) -> list[Candidate]:
-    """Reciprocal rank fusion of several candidate lists, cut to `limit`.
+def fuse_lists(lists: list[list[Candidate]], limit: int, extra_per_query: int = EXTRA_PER_QUERY) -> list[Candidate]:
+    """The candidates of several queries in one list: all of the first list, then what the others add.
 
-    One list comes back as it is, so a playbook with no search step retrieves exactly
-    what the base pipeline retrieves. A chunk keeps the row of the first list it was in,
-    which is the original question's list whenever it is there.
+    The first list belongs to the original question and is kept whole (up to `limit`), so
+    a search step can add the evidence to the candidates but cannot remove it. Each
+    further list adds its best `extra_per_query` chunks that are not there yet, in its own
+    order. One list comes back as it is, so a playbook with no search step retrieves
+    exactly what the base pipeline retrieves.
     """
-    if len(lists) == 1:
-        return lists[0][:limit]
-    scores: dict[int, float] = {}
-    best: dict[int, int] = {}
-    rows: dict[int, Candidate] = {}
-    for candidates in lists:
+    fused = list(lists[0][:limit])
+    seen = {candidate.chunk_id for candidate in fused}
+    for candidates in lists[1:]:
+        added = 0
         for candidate in candidates:
-            scores[candidate.chunk_id] = scores.get(candidate.chunk_id, 0.0) + 1.0 / (rrf_k + candidate.fused_rank)
-            best[candidate.chunk_id] = min(best.get(candidate.chunk_id, candidate.fused_rank), candidate.fused_rank)
-            rows.setdefault(candidate.chunk_id, candidate)
-    order = sorted(rows, key=lambda chunk_id: (-scores[chunk_id], best[chunk_id], chunk_id))[:limit]
-    fused = []
-    for position, chunk_id in enumerate(order, start=1):
-        row = rows[chunk_id]
-        row.fused_rank = position
-        row.fused_score = scores[chunk_id]
-        fused.append(row)
+            if added >= extra_per_query:
+                break
+            if candidate.chunk_id in seen:
+                continue
+            seen.add(candidate.chunk_id)
+            candidate.fused_rank = len(fused) + 1
+            candidate.fused_score = None
+            fused.append(candidate)
+            added += 1
     return fused
 
 
@@ -745,8 +747,9 @@ def ask_taught(question: str, prepared: Prepared, deps: Deps, document: str | No
         if playbook.hypothetical_passage and passage:
             lists.append(run.search("hypothetical", passage, mode="dense"))
 
-    # 2. Fuse the lists and let the reranker read the candidates against the original question.
-    ranked = run.rerank(question, fuse_lists(lists, settings.rrf_k, settings.candidates), also=second_reading)
+    # 2. Fuse the lists (the question's own candidates all stay) and let the reranker read the
+    #    candidates against the original question.
+    ranked = run.rerank(question, fuse_lists(lists, settings.candidates), also=second_reading)
 
     # 3. A question about two things: one search per part, the best of each part kept.
     parts: list[list[Candidate]] = []

@@ -251,8 +251,9 @@ writes one or two sentences that the guide might contain, which are searched by 
 excerpts of each part are guaranteed a place in the prompt.
    - second_try: only when the first pass ends in a refusal. The student writes one different query, the new \
 candidates are merged, and the question is answered again if the excerpts changed.
-   The original question is always searched as well. Every query is searched, the lists are fused, a cross-encoder \
-reranker orders the candidates against the ORIGINAL question, and the top K become the numbered excerpts.
+   The original question is always searched as well. All of its candidates are kept and every further query adds \
+its 30 best new ones, so a search step can add the evidence to the candidates and cannot remove it. A cross-encoder \
+reranker then orders all candidates against the ORIGINAL question, and the top K become the numbered excerpts.
    Vocabulary notes ("what people say -> what the guides say") are shown to the student in rewrite, multi_query and \
 second_try.
 2. The answer step.
@@ -320,6 +321,9 @@ def history_lines(rounds: Sequence[dict[str, Any]]) -> list[str]:
     """
     lines = []
     for entry in rounds:
+        if entry["kind"] == "note":
+            lines.append(f"- note from the harness: {entry['text']}")
+            continue
         before, after = entry["validation_before"], entry.get("validation_after")
         if entry["kind"] == "settings":
             what = f"the harness proposed retrieval settings: {entry['proposed']}"
@@ -454,6 +458,19 @@ def read_rounds(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
+def numbered(rounds: Sequence[dict[str, Any]]) -> int:
+    """How many rounds the log holds. Notes from the harness are entries too, but not rounds."""
+    return sum(1 for entry in rounds if entry["kind"] != "note")
+
+
+def append_note(path: Path, text: str) -> None:
+    """A dated remark in the round log, for a change to the harness itself between two rounds.
+
+    The teacher reads it with the history of earlier rounds, and the report prints it.
+    """
+    append_round(path, {"kind": "note", "at": _now(), "text": " ".join(text.split())})
+
+
 def append_round(path: Path, entry: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a", encoding="utf-8") as handle:
@@ -540,7 +557,7 @@ def run_rounds(
             return f"target reached: validation accuracy {accuracy:.3f} >= {config.target}"
         if coached >= config.max_rounds:
             return f"round limit reached: {config.max_rounds} coaching rounds"
-        round_number = len(rounds) + 1
+        round_number = numbered(rounds) + 1
         start = (coached * config.batch_size) % max(len(teach), 1)
         batch_questions = (teach + teach)[start : start + config.batch_size]
         batch = evaluate(current, batch_questions)
@@ -624,7 +641,7 @@ def settings_round(
     rounds = read_rounds(harness.rounds_path)
     current_ran = evaluate(current, validation)
     entry: dict[str, Any] = {
-        "round": len(rounds) + 1,
+        "round": numbered(rounds) + 1,
         "kind": "settings",
         "at": _now(),
         "from_version": current.version,
@@ -693,6 +710,7 @@ def main() -> None:
     )
     parser.add_argument("--settings-only", action="store_true", help="stop after the settings stage")
     parser.add_argument("--no-recheck", action="store_true", help="skip the check of K after the last round")
+    parser.add_argument("--note", help="write a remark about a change to the harness into the round log first")
     arguments = parser.parse_args()
 
     settings = load_settings()
@@ -713,6 +731,8 @@ def main() -> None:
     gold = {**locate_gold(items, texts), **{question.id: evalset.gold[question.id] for question in dev}}
     count = LlamaAnswerModel(settings.chat_url).count
     config = LoopConfig(max_rounds=arguments.rounds, batch_size=arguments.batch, effort=arguments.effort)
+    if arguments.note:
+        append_note(harness.rounds_path, arguments.note)
     with open_deps(settings, use_cache=True) as deps:
         evaluate = evaluator(deps, gold)
         if not playbooks.versions(harness.playbook_dir):
