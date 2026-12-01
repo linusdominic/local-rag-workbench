@@ -1,0 +1,99 @@
+version: v003
+parent: v002
+note: 'Search misses are the largest fixable group: 20 validation questions have the evidence among the candidates
+  but below the top 10, and 20 do not have it among the candidates. In this batch they are mostly paraphrases whose
+  everyday wording (''sidecar file'', ''okay a purchase'', ''store a card for later'', ''placeholder names'', ''private
+  network'') does not match the guides'' terms. Round 3 tried rewrite with rerank_with_rewrite, but under the old
+  fusion the rewritten query pushed the question''s own candidates out. Fusion now keeps every original candidate,
+  so this round retries that one step: a short English query in guide terms that keeps identifiers exactly, scored
+  by the reranker alongside the question, plus general vocabulary notes.'
+retrieval:
+  chunking: section
+  search: dense
+  access_path: exact
+  ef_search: 100
+  candidates: 100
+  final_k: 10
+  rrf_k: 10
+  use_cutoff: false
+  cutoff: null
+answer:
+  instructions: |-
+    You answer questions about AWS using only the numbered excerpts.
+
+    How to answer:
+    1. Find the excerpt sentence that answers the question.
+    2. Write one to three short sentences. Copy that sentence's exact terms: names, API names, numbers, limits, permissions.
+    3. Do not add details that are not written in the excerpts.
+    4. For a yes/no question, start with Yes or No and then give the reason from the excerpt.
+    5. If the question has two parts, answer each part in its own sentence.
+    6. If the question is in Spanish, answer in Spanish and keep the English technical terms.
+    7. End each sentence with the number of its excerpt, like [3].
+
+    If no excerpt states the fact that was asked, reply with exactly this sentence and nothing else, with no numbers: Not in the documents.
+  reminder: Answer in the question's language, copy the excerpt's exact terms, and end each sentence with its excerpt
+    number like [2].
+  quote_first: false
+  cite_by_reranker: true
+  verify:
+    enabled: false
+    instructions: ''
+  examples_per_question: 0
+search:
+  rewrite:
+    enabled: true
+    instructions: |-
+      Write ONE search query for the Amazon Bedrock and AgentCore guides.
+      - Copy every name, API, parameter, model and number from the question exactly.
+      - Replace everyday words with the guide terms from the vocabulary notes.
+      - If the question is in Spanish, write the query in English.
+      - Use 5 to 15 words. Write only the query, with no explanation.
+    also_rerank_with_it: true
+  multi_query:
+    enabled: false
+    instructions: ''
+    hypothetical_passage: false
+  decompose:
+    enabled: false
+    instructions: ''
+  second_try:
+    enabled: false
+    instructions: ''
+vocabulary:
+- user_says: sidecar file, file describing a document's attributes
+  guide_says: metadata file (.metadata.json), metadataAttributes
+- user_says: okay, approve, sign off on a purchase
+  guide_says: buyer approval, payment intent, version
+- user_says: store a card for later, save card, charge later
+  guide_says: SETUP, save a payment method, Stripe-hosted Checkout page
+- user_says: private network, not publicly reachable, internal site
+  guide_says: VPC configuration, VPC connectivity
+- user_says: placeholder names, custom variables for memory paths
+  guide_says: namespace keys, namespaceKeys, namespaceTemplate
+- user_says: stored recollections, remembered facts
+  guide_says: memory records, long-term memory, AgentCore Memory
+- user_says: tracing split into records, chat text in traces
+  guide_says: split telemetry, span, event record, conversation content
+- user_says: which AI models are offered, list available models
+  guide_says: ListFoundationModels, foundation models, modelSummaries
+- user_says: when did it launch, became available in a Region
+  guide_says: Document history, Region expansion, now available in
+- user_says: token usage metric, monitor tokens
+  guide_says: CloudWatch metric, Bedrock-AgentCore namespace, TokenCount
+- user_says: proxy, middle layer that forwards calls to tools
+  guide_says: AgentCore Gateway
+- user_says: functions the model can call
+  guide_says: tools, tool use, tool configuration
+- user_says: logic validator, rule checker for answers
+  guide_says: Automated Reasoning checks
+- user_says: document type, file type
+  guide_says: MIME type, inclusionMimeTypes
+- user_says: policy on the resource itself, lock-down permissions document
+  guide_says: resource-based policy
+- user_says: the service's own role
+  guide_says: execution role, service role
+- user_says: reuse earlier prompt work, avoid paying again for the same prompt
+  guide_says: prompt caching, cache checkpoint
+- user_says: policy language, rules language for agents
+  guide_says: Cedar, Dogwood, Policy in AgentCore
+examples: []

@@ -393,8 +393,9 @@ ANSWER_WORDING = ("answer", "answer_reminder", "verify")
 SCOPES = {
     "answer": "the switches quote_first, cite_by_reranker and verify, the answer instructions, the reminder line "
     "and the wording of verify. No examples, no search steps.",
-    "search": "the switches rewrite, rerank_with_rewrite, multi_query, hypothetical_passage, decompose and "
-    "second_try, the wording of those steps, and the vocabulary notes. Change one step at a time.",
+    "search": "ONE of the switches rewrite, rerank_with_rewrite, multi_query, hypothetical_passage, decompose and "
+    "second_try (code keeps the first switch you list and drops the others), the wording of the search steps, and "
+    "the vocabulary notes.",
     "worked examples": "worked examples to add or remove, and examples_per_question.",
 }
 # The scope of a round is ROTATION[number of coaching rounds so far % len(ROTATION)]. Search comes up
@@ -424,9 +425,16 @@ def restrict(edits: PlaybookEdits, scope: str) -> tuple[PlaybookEdits, list[str]
     per_question = edits.examples_per_question
     if per_question is not None and not keep(examples, f"examples per question = {per_question}"):
         per_question = None
+    switches = [e for e in edits.switches if keep(e.name in switches_in, f"switch {e.name}")]
+    if scope == "search" and len(switches) > 1:
+        # One search switch per round: the gate returns one number, and two switches make one candidate.
+        outside.extend(
+            f"switch {e.name}: a search round changes one switch, the first one listed" for e in switches[1:]
+        )
+        switches = switches[:1]
     kept = PlaybookEdits(
         diagnosis=edits.diagnosis,
-        switches=[e for e in edits.switches if keep(e.name in switches_in, f"switch {e.name}")],
+        switches=switches,
         instructions=[e for e in edits.instructions if keep(e.target in wording_in, f"wording for {e.target}")],
         examples_per_question=per_question,
         add_examples=[e for e in edits.add_examples if keep(examples, f"add example {e.id}")],

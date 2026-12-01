@@ -258,8 +258,9 @@ def test_edits_outside_the_scope_of_a_round_are_dropped() -> None:
     assert [s.name for s in answer.switches] == ["quote_first"]
     assert [i.target for i in answer.instructions] == ["answer", "verify"]
     assert answer.examples_per_question is None and not answer.add_examples and len(outside) == 8
-    search, _ = restrict(everything, "search")
-    assert [s.name for s in search.switches] == ["rewrite", "rerank_with_rewrite"]
+    search, outside = restrict(everything, "search")
+    assert [s.name for s in search.switches] == ["rewrite"]  # one search switch per round, the first one listed
+    assert "switch rerank_with_rewrite: a search round changes one switch, the first one listed" in outside
     assert [i.target for i in search.instructions] == ["rewrite"] and search.add_vocabulary and search.remove_vocabulary
     examples, outside = restrict(everything, "worked examples")
     assert examples.examples_per_question == 2 and examples.add_examples and examples.remove_examples
