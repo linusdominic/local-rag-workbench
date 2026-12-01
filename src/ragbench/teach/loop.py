@@ -270,7 +270,9 @@ How to coach this student:
 - It is small. Short, concrete, imperative wording works. Long rule lists do not. An instruction edit REPLACES the \
 text of its target, so return the complete new wording.
 - A candidate is accepted or rejected as a whole. Make one coherent change per round, so that validation can tell \
-what it was worth. After a rejection, try a different or a smaller change instead of repeating the same one.
+what it was worth. A rejected candidate is gone and the playbook is as it was before. Read what validation said \
+about it under EARLIER ROUNDS: which kinds improved, which got worse, and how the failure types moved. Then keep \
+the part that helped and drop or soften the part that hurt, instead of repeating the same candidate.
 - Every search step makes every question slower. Switch on what the failures call for.
 - Vocabulary notes are general mappings from users' words to the guides' terms, learned from the failures you are \
 shown. They are not answers to particular questions.
@@ -283,22 +285,36 @@ part as it is. Worked examples are shown only while `examples_per_question` is a
 playbook, so set it when you add the first examples. A step's wording is used only while its switch is on."""
 
 
+def _kind_shift(before: dict[str, Any], after: dict[str, Any]) -> str:
+    kinds = [kind for kind in KINDS if kind in before.get("by_kind", {})]
+    return ", ".join(f"{kind} {before['by_kind'][kind]} -> {after['by_kind'].get(kind, 0)}" for kind in kinds)
+
+
 def history_lines(rounds: Sequence[dict[str, Any]]) -> list[str]:
+    """One entry per earlier round: what was proposed, what validation said, and how the failures moved.
+
+    Numbers only. The teacher learns from a rejection which kinds of question got better
+    and which got worse, without seeing a validation question.
+    """
     lines = []
     for entry in rounds:
-        before, after = entry["validation_before"]["correct"], entry.get("validation_after", {}).get("correct")
+        before, after = entry["validation_before"], entry.get("validation_after")
         if entry["kind"] == "settings":
-            what = f"retrieval settings re-chosen by the harness: {entry['proposed']}"
+            what = f"the harness proposed retrieval settings: {entry['proposed']}"
         else:
             what = entry.get("diagnosis", "") + " Edits: " + "; ".join(entry.get("edit_summary", []))
-        if entry["status"] == "accepted":
-            lines.append(
-                f"- round {entry['round']}: ACCEPTED as {entry['version']} (validation {before} -> {after}). {what}"
-            )
-        elif entry["status"] == "rejected":
-            lines.append(f"- round {entry['round']}: REJECTED (validation {before} -> {after}). {what}")
-        else:
+        if entry["status"] not in ("accepted", "rejected") or after is None:
             lines.append(f"- round {entry['round']}: {entry['status']}. {entry.get('detail', '')}")
+            continue
+        verdict = f"ACCEPTED as {entry['version']}" if entry["status"] == "accepted" else "REJECTED"
+        lines.append(
+            f"- round {entry['round']}: {verdict} (validation {before['correct']} -> {after['correct']}). {what}"
+        )
+        if after.get("by_kind") and before.get("by_kind"):
+            lines.append(f"  Correct by kind, before -> after: {_kind_shift(before, after)}.")
+        if after.get("failure_types"):
+            listed = "; ".join(f"{name}: {count}" for name, count in after["failure_types"].items())
+            lines.append(f"  Failure types on validation with that candidate: {listed}.")
     return lines
 
 

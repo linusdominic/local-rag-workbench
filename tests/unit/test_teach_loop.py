@@ -193,6 +193,8 @@ def test_the_teacher_never_sees_a_validation_question(tmp_path: Path) -> None:
         assert "CURRENT PLAYBOOK" in request.user and "VALIDATION" in request.user
     assert "EARLIER ROUNDS" in requests[1].user and "ACCEPTED as v001 (validation 2 -> 4)" in requests[1].user
     assert "REJECTED (validation 4 -> 3)" in requests[2].user
+    assert "Correct by kind, before -> after: paraphrase 4 -> 3, unanswerable 0 -> 0." in requests[2].user
+    assert "Failure types on validation with that candidate: fact right, citation does not cover" in requests[2].user
 
 
 def test_the_loop_stops_at_the_target_and_at_the_budget(tmp_path: Path) -> None:
